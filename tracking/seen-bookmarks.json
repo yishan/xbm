@@ -448,6 +448,19 @@
       "folder": "unfiled",
       "built": "2026-11-26",
       "why": "Yishan approved the AI launch review desk: 20 sample eval cases worst first, failing run traces, a risk-grouped approval queue, checkpoints and a gated ship / hold decision, with TUFFUI's theme and motion tokens, density, RTL, run speed and failure rate on live controls."
+    },
+    {
+      "id": "2125665239408459907",
+      "title": "Animation Principles — Disney's 12 animation principles as 144 agent skills",
+      "url": "https://x.com/guiitib/status/2125665239408459907",
+      "author": "@guiitib",
+      "date": "2026-11-25",
+      "tech": "Vite + React 19 + Tailwind v4; motion 14 (useAnimate); parameters from dylantarre/animation-principles skills (MIT); components written with DeepSeek via aider",
+      "repo": "https://github.com/dylantarre/animation-principles",
+      "slug": "animation-principles",
+      "folder": "unfiled",
+      "built": "2026-11-29",
+      "why": "Yishan approved the principles lab: 12 stages, each with sliders taken from the skills' own numbers and a mechanical / principled toggle, plus a sample-data dashboard whose entrance and update motion is driven by the same anticipation, overlap, easing and exaggeration settings."
     }
   ],
   "skipped": []
