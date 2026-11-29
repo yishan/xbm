@@ -52,7 +52,8 @@ export function Dashboard(props: {
   const valueRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const linePathRef = useRef<SVGPathElement | null>(null);
   const runIdRef = useRef(0);
-  const animationsRef = useRef<Array<{ stop: () => void }>>([]);
+  const entranceAnimsRef = useRef<Array<{ stop: () => void; complete?: () => void }>>([]);
+  const updateAnimsRef = useRef<Array<{ stop: () => void }>>([]);
   const initialTextRef = useRef<Record<string, string> | null>(null);
   const initialLineRef = useRef<string>("");
 
@@ -66,13 +67,50 @@ export function Dashboard(props: {
     initialTextRef.current = Object.fromEntries(snap.kpis.map((kpi) => [kpi.id, formatKpi(kpi)]));
   }
 
-  const stopAnimations = () => {
-    animationsRef.current.forEach((animation) => animation.stop());
-    animationsRef.current = [];
+  const stopEntranceAnimations = () => {
+    entranceAnimsRef.current.forEach((animation) => animation.stop());
+    entranceAnimsRef.current = [];
   };
 
-  const pushAnimation = (animation: { stop: () => void }) => {
-    animationsRef.current.push(animation);
+  const stopUpdateAnimations = () => {
+    updateAnimsRef.current.forEach((animation) => animation.stop());
+    updateAnimsRef.current = [];
+  };
+
+  const stopAllAnimations = () => {
+    stopEntranceAnimations();
+    stopUpdateAnimations();
+  };
+
+  const finishEntranceAnimations = () => {
+    entranceAnimsRef.current.forEach((animation) => {
+      if (typeof animation.complete === "function") {
+        try {
+          animation.complete();
+        } catch {
+          animation.stop();
+        }
+      } else {
+        animation.stop();
+      }
+    });
+    entranceAnimsRef.current = [];
+    // Delayed entrance animations that never started don't reliably jump on complete(); pin the rest pose.
+    const board = scope.current;
+    if (!board) return;
+    board.querySelectorAll<HTMLElement>("[data-kpi],[data-node-pop]").forEach((el) => {
+      scopeAnimate(el, { opacity: 1, y: 0, scale: 1 }, { duration: 0 });
+    });
+    const line = board.querySelector<SVGPathElement>("[data-line-path]");
+    if (line) scopeAnimate(line, { strokeDashoffset: 0 }, { duration: 0 });
+  };
+
+  const pushEntranceAnimation = (animation: { stop: () => void; complete?: () => void }) => {
+    entranceAnimsRef.current.push(animation);
+  };
+
+  const pushUpdateAnimation = (animation: { stop: () => void }) => {
+    updateAnimsRef.current.push(animation);
   };
 
   const getParam = (id: PrincipleId, key: string) => {
@@ -90,7 +128,7 @@ export function Dashboard(props: {
     if (!board) return;
 
     runIdRef.current += 1;
-    stopAnimations();
+    stopAllAnimations();
 
     const speed = state.speed;
     const slowEff = effective("slowinout", state.values.slowinout, state.modes.slowinout);
@@ -113,15 +151,15 @@ export function Dashboard(props: {
 
     // ----- initial pose, duration 0 -----
     const kpiEls = Array.from(board.querySelectorAll<HTMLElement>("[data-kpi]"));
-    kpiEls.forEach((el) => pushAnimation(scopeAnimate(el, { opacity: 0, y: 12, scale: 1 }, { duration: 0 })));
+    kpiEls.forEach((el) => pushEntranceAnimation(scopeAnimate(el, { opacity: 0, y: 12, scale: 1 }, { duration: 0 })));
 
     const barEls = Array.from(board.querySelectorAll<HTMLElement>("[data-bar]"));
-    barEls.forEach((el) => pushAnimation(scopeAnimate(el, { scaleY: 0 }, { duration: 0 })));
+    barEls.forEach((el) => pushEntranceAnimation(scopeAnimate(el, { scaleY: 0 }, { duration: 0 })));
 
-    pushAnimation(scopeAnimate("[data-line-path]", { strokeDashoffset: 1 }, { duration: 0 }));
+    pushEntranceAnimation(scopeAnimate("[data-line-path]", { strokeDashoffset: 1 }, { duration: 0 }));
 
     const nodePops = Array.from(board.querySelectorAll<HTMLElement>("[data-node-pop]"));
-    nodePops.forEach((el) => pushAnimation(scopeAnimate(el, { opacity: 0, y: 12, scale: 1 }, { duration: 0 })));
+    nodePops.forEach((el) => pushEntranceAnimation(scopeAnimate(el, { opacity: 0, y: 12, scale: 1 }, { duration: 0 })));
 
     // ----- entrance animations, all started together -----
     const animationPromises: Promise<void>[] = [];
@@ -155,7 +193,7 @@ export function Dashboard(props: {
           times,
         }
       );
-      pushAnimation(anim);
+      pushEntranceAnimation(anim);
       animationPromises.push(anim.finished.catch(() => {}));
     });
 
@@ -163,7 +201,7 @@ export function Dashboard(props: {
       const targetScaleY = snap.bars[i].value / BAR_MAX;
       const delay = (groupGapMs / speed / 1000) + (i * 40 / speed / 1000);
       const anim = scopeAnimate(el, { scaleY: targetScaleY }, { duration: durationSec, delay, ease });
-      pushAnimation(anim);
+      pushEntranceAnimation(anim);
       animationPromises.push(anim.finished.catch(() => {}));
     });
 
@@ -173,7 +211,7 @@ export function Dashboard(props: {
       { strokeDashoffset: 0 },
       { duration: lineDrawSec, delay: lineDelaySec, ease }
     );
-    pushAnimation(lineAnim);
+    pushEntranceAnimation(lineAnim);
     animationPromises.push(lineAnim.finished.catch(() => {}));
 
     snap.nodes.forEach((node) => {
@@ -183,7 +221,7 @@ export function Dashboard(props: {
 
       const delay = (3 * groupGapMs + node.level * levelGapMs) / speed / 1000;
       const anim = scopeAnimate(pop, { opacity: 1, y: 0, scale: 1 }, { duration: durationSec, delay, ease });
-      pushAnimation(anim);
+      pushEntranceAnimation(anim);
       animationPromises.push(anim.finished.catch(() => {}));
     });
 
@@ -229,7 +267,7 @@ export function Dashboard(props: {
 
   useEffect(() => {
     return () => {
-      stopAnimations();
+      stopAllAnimations();
       if (debounceRef.current !== undefined) window.clearTimeout(debounceRef.current);
     };
   }, []);
@@ -239,6 +277,9 @@ export function Dashboard(props: {
     const prev = snapshot(tick);
     const next = snapshot(nextTick);
     setTick(nextTick);
+
+    // Complete any running entrance so the update starts from the final entrance pose.
+    finishEntranceAnimations();
 
     if (reduced) {
       next.kpis.forEach((kpi) => {
@@ -268,7 +309,7 @@ export function Dashboard(props: {
 
     runIdRef.current += 1;
     const thisRun = runIdRef.current;
-    stopAnimations();
+    stopUpdateAnimations();
 
     const board = scope.current;
     if (!board) return;
@@ -296,7 +337,7 @@ export function Dashboard(props: {
           valueEl.textContent = formatKpi({ ...target, value: v });
         },
       });
-      pushAnimation(anim);
+      pushUpdateAnimation(anim);
     });
 
     // Bars
@@ -306,7 +347,7 @@ export function Dashboard(props: {
       if (!barEl) return;
       const delay = (i * staggerMs) / speed / 1000;
       const anim = scopeAnimate(barEl, { scaleY: newScale }, { duration: updateMs / 1000, delay, ease });
-      pushAnimation(anim);
+      pushUpdateAnimation(anim);
     });
 
     // Line morph
@@ -314,9 +355,9 @@ export function Dashboard(props: {
       const oldPath = lineToPath(prev.line);
       const newPath = lineToPath(next.line);
       const setAnim = scopeAnimate(linePathRef.current, { d: oldPath }, { duration: 0 });
-      pushAnimation(setAnim);
+      pushUpdateAnimation(setAnim);
       const anim = scopeAnimate(linePathRef.current, { d: newPath }, { duration: updateMs / 1000, ease });
-      pushAnimation(anim);
+      pushUpdateAnimation(anim);
     }
 
     // Hot node pop
@@ -334,7 +375,7 @@ export function Dashboard(props: {
           ? [0, 0.35, 1]
           : [0, 0.2, 0.55, 1];
         const anim = scopeAnimate(hotEl, { scale: keyframes }, { duration: updateMs / 1000, ease, times });
-        pushAnimation(anim);
+        pushUpdateAnimation(anim);
       }
     }
 
@@ -343,7 +384,7 @@ export function Dashboard(props: {
       const loadEl = board.querySelector<HTMLElement>(`[data-node-id="${node.id}"] [data-load]`);
       if (loadEl) {
         const anim = scopeAnimate(loadEl, { scaleX: node.load }, { duration: updateMs / 1000, ease });
-        pushAnimation(anim);
+        pushUpdateAnimation(anim);
       }
     });
   }

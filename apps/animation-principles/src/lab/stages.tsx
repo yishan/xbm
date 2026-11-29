@@ -261,42 +261,45 @@ function StagingStage({ values, mode, replay, speed, reduced }: StageProps): Rea
         const dim = 1 - v.dim / 100;
         const focusScale = v.focusScale;
 
-        for (let i = 0; i < 5; i++) {
-          await animate(`.staging-subject-${i}`, { opacity: 0, scale: 0.92 }, { duration: 0 }).finished.catch(() => {});
-          if (cancelled) return;
-        }
+        await Promise.all(
+          Array.from({ length: 5 }, (_, i) =>
+            animate(`.staging-subject-${i}`, { opacity: 0, scale: 0.92 }, { duration: 0 }).finished.catch(() => {})
+          )
+        );
+        if (cancelled) return;
 
         if (reduced) {
-          for (let i = 0; i < 5; i++) {
-            const endOpacity = i === 2 ? 1 : dim;
-            const endScale = i === 2 ? focusScale : dim === 1 ? 1 : 0.92;
-            await animate(`.staging-subject-${i}`, { opacity: endOpacity, scale: endScale }, { duration: 0 }).finished.catch(() => {});
-            if (cancelled) return;
-          }
+          await Promise.all(
+            Array.from({ length: 5 }, (_, i) => {
+              const endOpacity = i === 2 ? 1 : dim;
+              const endScale = i === 2 ? focusScale : dim === 1 ? 1 : 0.92;
+              return animate(`.staging-subject-${i}`, { opacity: endOpacity, scale: endScale }, { duration: 0 }).finished.catch(() => {});
+            })
+          );
+          if (cancelled) return;
           return;
         }
 
         const durationMs = 300 / speed;
         const staggerMs = mode === "mechanical" ? 0 : 30 / speed;
 
-        for (let i = 0; i < 5; i++) {
+        const animations = Array.from({ length: 5 }, (_, i) => {
           const isFocus = i === 2;
           const endOpacity = isFocus ? 1 : dim;
           const endScale = isFocus ? focusScale : dim === 1 ? 1 : 0.92;
           const delay = staggerMs * (mode === "mechanical" ? 0 : i === 2 ? 0 : i > 2 ? i - 1 : i + 1);
 
-          const c = animate(`.staging-subject-${i}`, {
+          return animate(`.staging-subject-${i}`, {
             opacity: endOpacity,
             scale: endScale,
           }, {
             duration: durationMs / 1000,
             delay: delay / 1000,
             ease: mode === "mechanical" ? "linear" : EASE.standard,
-          });
-
-          await c.finished.catch(() => {});
-          if (cancelled) return;
-        }
+          }).finished.catch(() => {});
+        });
+        await Promise.all(animations);
+        if (cancelled) return;
       } catch {}
     }
 
@@ -401,31 +404,36 @@ function OverlapStage({ values, mode, replay, speed, reduced }: StageProps): Rea
       try {
         const travel = Math.max(0, scope.current.clientWidth - 64 - 48);
 
-        for (let i = 0; i < 3; i++) {
-          await animate(`.overlap-subject-${i}`, { x: 0 }, { duration: 0 }).finished.catch(() => {});
-          if (cancelled) return;
-        }
+        await Promise.all(
+          Array.from({ length: 3 }, (_, i) =>
+            animate(`.overlap-subject-${i}`, { x: 0 }, { duration: 0 }).finished.catch(() => {})
+          )
+        );
+        if (cancelled) return;
 
         if (reduced) {
-          for (let i = 0; i < 3; i++) {
-            await animate(`.overlap-subject-${i}`, { x: travel * 0.7 }, { duration: 0 }).finished.catch(() => {});
-            if (cancelled) return;
-          }
+          await Promise.all(
+            Array.from({ length: 3 }, (_, i) =>
+              animate(`.overlap-subject-${i}`, { x: travel * 0.7 }, { duration: 0 }).finished.catch(() => {})
+            )
+          );
+          if (cancelled) return;
           return;
         }
 
         const durationMs = 420 / speed;
         const staggerMs = mode === "mechanical" ? 0 : v.delayPerLevel / speed;
         const settleMs = 180 / speed;
+        const targetX = travel * 0.7;
 
-        for (let i = 0; i < 3; i++) {
-          const targetX = travel * 0.7;
+        const runBar = async (i: number) => {
+          const delaySec = (i * staggerMs) / 1000;
 
           if (v.settle > 0 && mode !== "mechanical") {
             const overshootX = targetX * (1 + v.settle / 100);
             const first = animate(`.overlap-subject-${i}`, { x: overshootX }, {
               duration: durationMs / 1000,
-              delay: (i * staggerMs) / 1000,
+              delay: delaySec,
               ease: EASE.standard,
             });
             await first.finished.catch(() => {});
@@ -440,13 +448,16 @@ function OverlapStage({ values, mode, replay, speed, reduced }: StageProps): Rea
           } else {
             const c = animate(`.overlap-subject-${i}`, { x: targetX }, {
               duration: durationMs / 1000,
-              delay: mode === "mechanical" ? 0 : (i * staggerMs) / 1000,
+              delay: mode === "mechanical" ? 0 : delaySec,
               ease: mode === "mechanical" ? "linear" : EASE.standard,
             });
             await c.finished.catch(() => {});
             if (cancelled) return;
           }
-        }
+        };
+
+        await Promise.all(Array.from({ length: 3 }, (_, i) => runBar(i)));
+        if (cancelled) return;
       } catch {}
     }
 
@@ -631,15 +642,18 @@ function SecondaryStage({ values, mode, replay, speed, reduced }: StageProps): R
         const ampDeg = (v.amplitude / 100) * 40;
         const lagMs = v.lag / speed;
 
-        await animate(".primary-block", { scale: 1 }, { duration: 0 }).finished.catch(() => {});
-        if (cancelled) return;
-        await animate(".secondary-dot", { rotate: 0 }, { duration: 0 }).finished.catch(() => {});
+        await Promise.all([
+          animate(".primary-block", { scale: 1 }, { duration: 0 }).finished.catch(() => {}),
+          animate(".secondary-dot", { rotate: 0 }, { duration: 0 }).finished.catch(() => {}),
+        ]);
         if (cancelled) return;
 
         if (reduced) {
-          await animate(".primary-block", { scale: 1.08 }, { duration: 0 }).finished.catch(() => {});
+          await Promise.all([
+            animate(".primary-block", { scale: 1 }, { duration: 0 }).finished.catch(() => {}),
+            animate(".secondary-dot", { rotate: 0 }, { duration: 0 }).finished.catch(() => {}),
+          ]);
           if (cancelled) return;
-          await animate(".secondary-dot", { rotate: ampDeg }, { duration: 0 }).finished.catch(() => {});
           return;
         }
 
@@ -659,26 +673,20 @@ function SecondaryStage({ values, mode, replay, speed, reduced }: StageProps): R
           }
         );
 
-        if (mode === "mechanical" || v.amplitude === 0) {
-          const dot = animate(".secondary-dot", { rotate: 0 }, {
-            duration: secondaryDurationMs / 1000,
-            ease: "linear",
-          });
-          await Promise.all([main.finished, dot.finished]).catch(() => {});
-          if (cancelled) return;
-          return;
-        }
+        const tagAnimation =
+          mode === "mechanical" || v.amplitude === 0
+            ? animate(".secondary-dot", { rotate: 0 }, {
+                duration: secondaryDurationMs / 1000,
+                ease: "linear",
+              })
+            : animate(".secondary-dot", { rotate: [0, ampDeg, -ampDeg, ampDeg, -ampDeg, 0] }, {
+                duration: secondaryDurationMs / 1000,
+                ease: "linear",
+                times: [0, 0.2, 0.4, 0.6, 0.8, 1],
+                delay: lagMs / 1000,
+              });
 
-        const rotatePoints = [0, ampDeg, -ampDeg, ampDeg, -ampDeg, 0];
-        const dotTimes = [0, 0.2, 0.4, 0.6, 0.8, 1];
-        const dot = animate(".secondary-dot", { rotate: rotatePoints }, {
-          duration: secondaryDurationMs / 1000,
-          ease: "linear",
-          times: dotTimes,
-          delay: lagMs / 1000,
-        });
-
-        await Promise.all([main.finished, dot.finished]).catch(() => {});
+        await Promise.all([main.finished, tagAnimation.finished]).catch(() => {});
         if (cancelled) return;
       } catch {}
     }
@@ -695,15 +703,28 @@ function SecondaryStage({ values, mode, replay, speed, reduced }: StageProps): R
     <div ref={scope} className="relative h-40 overflow-hidden rounded-xl bg-surface-inset flex items-center justify-center">
       <div className="relative">
         <div
-          className={`primary-block h-10 w-16 rounded-lg ${
+          className={`primary-block relative h-10 w-16 rounded-lg ${
             mode === "mechanical" ? "bg-muted-subject" : "bg-brand"
           }`}
-        />
-        <div
-          className={`secondary-dot absolute -top-1 -end-1 size-2 rounded-full ${
-            mode === "mechanical" ? "bg-muted-subject" : "bg-brand"
-          }`}
-        />
+        >
+          <div
+            className={`secondary-dot absolute -top-3.5 end-3 ${
+              mode === "mechanical" ? "bg-muted-subject" : "bg-brand"
+            }`}
+            style={{
+              width: 3,
+              height: 14,
+              borderRadius: 9999,
+              transformOrigin: "50% 100%",
+            }}
+          >
+            <div
+              className={`absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full ${
+                mode === "mechanical" ? "bg-muted-subject" : "bg-brand"
+              }`}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -726,15 +747,17 @@ function TimingStage({ values, mode, replay, speed, reduced }: StageProps): Reac
         const heavyMs = (v.baseMs * v.mass) / speed;
         const lightMs = mode === "mechanical" ? v.baseMs / speed : (v.baseMs * 0.5) / speed;
 
-        await animate(".timing-heavy", { x: 0 }, { duration: 0 }).finished.catch(() => {});
-        if (cancelled) return;
-        await animate(".timing-light", { x: 0 }, { duration: 0 }).finished.catch(() => {});
+        await Promise.all([
+          animate(".timing-heavy", { x: 0 }, { duration: 0 }).finished.catch(() => {}),
+          animate(".timing-light", { x: 0 }, { duration: 0 }).finished.catch(() => {}),
+        ]);
         if (cancelled) return;
 
         if (reduced) {
-          await animate(".timing-heavy", { x: travel }, { duration: 0 }).finished.catch(() => {});
-          if (cancelled) return;
-          await animate(".timing-light", { x: travel }, { duration: 0 }).finished.catch(() => {});
+          await Promise.all([
+            animate(".timing-heavy", { x: travel }, { duration: 0 }).finished.catch(() => {}),
+            animate(".timing-light", { x: travel }, { duration: 0 }).finished.catch(() => {}),
+          ]);
           return;
         }
 
@@ -958,33 +981,37 @@ function AppealStage({ values, mode, replay, speed, reduced }: StageProps): Reac
           [0.2, 1.6, 0.6, 1],
         ];
 
-        for (let i = 0; i < 4; i++) {
-          await animate(`.appeal-tile-${i}`, { y: 12, opacity: 0 }, { duration: 0 }).finished.catch(() => {});
-          if (cancelled) return;
-        }
+        await Promise.all(
+          Array.from({ length: 4 }, (_, i) =>
+            animate(`.appeal-tile-${i}`, { y: 12, opacity: 0 }, { duration: 0 }).finished.catch(() => {})
+          )
+        );
+        if (cancelled) return;
 
         if (reduced) {
-          for (let i = 0; i < 4; i++) {
-            await animate(`.appeal-tile-${i}`, { y: 0, opacity: 1 }, { duration: 0 }).finished.catch(() => {});
-            if (cancelled) return;
-          }
+          await Promise.all(
+            Array.from({ length: 4 }, (_, i) =>
+              animate(`.appeal-tile-${i}`, { y: 0, opacity: 1 }, { duration: 0 }).finished.catch(() => {})
+            )
+          );
+          if (cancelled) return;
           return;
         }
 
-        for (let i = 0; i < 4; i++) {
+        const animations = Array.from({ length: 4 }, (_, i) => {
           const blendDuration = baseDurationMs + (chaoticDurations[i] - baseDurationMs) * (1 - v.consistency / 100);
           const useChaoticEase = i < Math.round(4 * (1 - v.polish / 100));
           const ease = useChaoticEase ? chaoticEases[i] : baseEase;
           const delayMs = mode === "mechanical" ? 0 : i * baseStaggerMs;
 
-          const c = animate(`.appeal-tile-${i}`, { y: 0, opacity: 1 }, {
+          return animate(`.appeal-tile-${i}`, { y: 0, opacity: 1 }, {
             duration: blendDuration / 1000,
             delay: delayMs / 1000,
             ease,
-          });
-          await c.finished.catch(() => {});
-          if (cancelled) return;
-        }
+          }).finished.catch(() => {});
+        });
+        await Promise.all(animations);
+        if (cancelled) return;
       } catch {}
     }
 
