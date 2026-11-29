@@ -62,6 +62,7 @@ export const DRIVES: Record<string, Drive> = {
   "mdxcn": { feature: "switch the figure to Tree", steps: [{ css: 'role=radio[name="Tree"]' }], expectText: /APP/ },
   "monohud": { feature: "raise the alert to Red", steps: [{ css: 'role=radio[name="Red"]' }], expectText: /Alert red/ },
   "tuffui": { feature: "hold the launch from the decision panel", steps: [{ role: "button", name: /^Hold$/ }], expectText: /On hold/ },
+  "animation-principles": { feature: "open 数据大屏动效 and update the sample data", steps: [{ role: "tab", name: "数据大屏动效" }, { role: "button", name: /^Update data$/ }], expectText: /12,861/ },
 }
 
 // ---------- sensitive-info scan ----------
