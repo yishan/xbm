@@ -4,7 +4,7 @@ A gallery of offline single-page HTML answers rendered by the upstream `am` CLI 
 
 ## Sub-features
 
-- `page-pick` opens one of the 7 rendered pages from the list
+- `page-pick` opens one of the 9 rendered pages from the list
 - `theme-pick` switches render theme (Blueprint / Card / Long-read)
 - `compare` shows 草稿 vs 页面 side by side
 - `raw-links` opens `/answer-me-with-html/pages/*.html` and `drafts/*.md` directly
@@ -12,7 +12,7 @@ A gallery of offline single-page HTML answers rendered by the upstream `am` CLI 
 ## How to get to it (user POV)
 
 - Open `https://li.yishan.app/answer-me-with-html/` (or the gallery card on `https://li.yishan.app/`), locally `http://127.0.0.1:<port>/answer-me-with-html/` from `dist/`.
-- Choose a numbered entry (`01 xbm demo pipeline` … `07`) in the list.
+- Choose a numbered entry (`01 xbm demo pipeline` … `09`) in the list.
 
 ## Driving it with scripts/verify.ts
 
