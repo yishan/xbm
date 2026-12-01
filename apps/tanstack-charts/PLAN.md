@@ -2,9 +2,12 @@
 
 ## Goal
 
-Show what TanStack Charts 1.0 (`@tanstack/charts` + its React adapter) can do in one responsive dashboard page built from real data: the xbm gallery's own merge history and two cited articles about agent cost.
+Show what TanStack Charts 1.5 (`@tanstack/charts` + its React adapter) can do in one responsive dashboard page built from real data: the xbm gallery's own merge history and two cited articles about agent cost.
 
 ## Single-user MVP
+
+2026-12-01: added **Cumulative launches (UTC)** using 1.5's `scaleUtc`, `motionLite`, and tooltip `showDelay` / `hideDelay`.
+
 
 In:
 - One dashboard page with 5 charts plus a small stats strip:

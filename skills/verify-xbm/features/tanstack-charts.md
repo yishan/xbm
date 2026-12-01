@@ -1,6 +1,6 @@
 # TanStack Charts
 
-Six responsive SVG charts on TanStack Charts 1.1, including a launch timeline with a brushX date-range brush.
+Seven responsive SVG charts on TanStack Charts 1.5, including a launch timeline with a brushX date-range brush and a UTC cumulative chart with motionLite and delayed tooltips.
 
 ## Sub-features
 
@@ -8,6 +8,7 @@ Six responsive SVG charts on TanStack Charts 1.1, including a launch timeline wi
 - `series` Show New demo / Demo update / Fix / Infra
 - `brush` brushX range + Reset range
 - `theme` Toggle dark mode
+- `utc-launches` Cumulative launches (UTC): scaleUtc axis, motionLite entrance, tooltip showDelay 150ms / hideDelay 100ms
 
 ## How to get to it (user POV)
 
