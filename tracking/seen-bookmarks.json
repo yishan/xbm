@@ -147,6 +147,11 @@
           "date": "2026-11-01",
           "version": "upstream 78d5074",
           "changes": "跟进上游用 pele 渲染 Mermaid：新增第 10 页流程图「一个任务里的 bot 分工」（通用示意），内联 SVG，明暗主题跟随幻灯片"
+        },
+        {
+          "date": "2026-12-01",
+          "version": "skill v0.14.0",
+          "changes": "跟进 SlideBlocks skill v0.14.0 视觉改版：用更大圆角、浮动阴影和入场动效重新渲染原有「Personal Agent 的发展现状」十页，文案不变。"
         }
       ]
     },

@@ -16,7 +16,7 @@ export function DefinitionSlide({ slide, index, total }: SlideProps<DefinitionSl
             {slide.contrasts.map((contrast) => (
               <div
                 key={contrast.label}
-                className="rounded-[16px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[24px] shadow-[var(--sb-shadow)]"
+                className="rounded-[28px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[24px] shadow-[var(--sb-shadow)]"
               >
                 <div className="text-[17px] font-semibold text-[color:var(--sb-accent)]">
                   {contrast.label}
@@ -29,7 +29,7 @@ export function DefinitionSlide({ slide, index, total }: SlideProps<DefinitionSl
           </div>
         </div>
 
-        <div className="flex h-full flex-col justify-center rounded-[16px] bg-[var(--sb-accent-soft)] p-[32px]">
+        <div className="flex h-full flex-col justify-center rounded-[28px] bg-[var(--sb-accent-soft)] p-[32px]">
           <div className="mb-[8px] text-[18px] font-semibold text-[color:var(--sb-heading)]">
             {slide.criteriaLabel}
           </div>

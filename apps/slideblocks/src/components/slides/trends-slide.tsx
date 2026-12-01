@@ -12,7 +12,7 @@ export function TrendsSlide({ slide, index, total }: SlideProps<TrendsSlideData>
           {slide.items.map((item, i) => (
             <div
               key={item.name}
-              className="flex h-full flex-col rounded-[16px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[24px] shadow-[var(--sb-shadow)]"
+              className="flex h-full flex-col rounded-[28px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[24px] shadow-[var(--sb-shadow)]"
             >
               <div className="flex items-start justify-between">
                 <span className="text-[64px] font-semibold leading-[1] tabular-nums text-[color:var(--sb-accent-2)] opacity-40">

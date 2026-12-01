@@ -34,7 +34,7 @@ export function SlideStage({ children }: { children: ReactNode }) {
     >
       {size ? (
         <div
-          className="absolute rounded-[18px] overflow-hidden"
+          className="absolute rounded-[32px] overflow-hidden"
           style={{
             width: 1280,
             height: 720,

@@ -1,5 +1,8 @@
 # SlideBlocks — plan
 
+Visual restyle to SlideBlocks skill v0.14.0 (radii, floating shadows, entrance motion). Deck copy unchanged.
+
+
 ## Goal
 
 Show what a SlideBlocks-style deck looks like as a small web slide viewer: one 10-slide Chinese deck on 「Personal Agent 的发展现状」 with block layouts, keyboard navigation, an overview grid and a light/dark theme.

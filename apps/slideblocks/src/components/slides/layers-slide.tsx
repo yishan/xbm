@@ -27,7 +27,7 @@ export function LayersSlide({ slide, index, total }: SlideProps<LayersSlideData>
                 <div
                   key={layer.name + String(i)}
                   style={{ width: SLAB_WIDTHS[i % SLAB_WIDTHS.length] }}
-                  className="flex h-[60px] items-center gap-[12px] rounded-[12px] border border-[color:var(--sb-accent)] bg-[var(--sb-accent-soft)] px-[18px] shadow-[var(--sb-shadow)]"
+                  className="flex h-[60px] items-center gap-[12px] rounded-[32px] border border-[color:var(--sb-accent)] bg-[var(--sb-accent-soft)] px-[18px] shadow-[var(--sb-shadow)]"
                 >
                   <Icon size={22} className="shrink-0 text-[color:var(--sb-accent)]" />
                   <span className="truncate text-[22px] font-semibold text-[color:var(--sb-heading)]">

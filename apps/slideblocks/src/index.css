@@ -130,43 +130,50 @@
 }
 /* --- SlideBlocks-style deck tokens (applied on .sb-slide) --- */
 .sb-slide {
-  --sb-bg: #fbfaf7;
-  --sb-fg: #1c1d22;
-  --sb-heading: #0f1115;
-  --sb-muted: #5f6370;
-  --sb-subtle: #f1efe9;
-  --sb-card: #ffffff;
-  --sb-border: #e3e0d8;
-  --sb-accent: #2f5bea;
-  --sb-accent-soft: #e6ecfd;
+  --sb-bg: #f6f3ec;
+  --sb-fg: #1a1b1f;
+  --sb-heading: #0c0d11;
+  --sb-muted: #5a5e6a;
+  --sb-subtle: #ece7dc;
+  --sb-card: #fffcf7;
+  --sb-border: #e4dfd3;
+  --sb-accent: #1f4ad8;
+  --sb-accent-soft: #e4ebfb;
   --sb-accent-fg: #ffffff;
-  --sb-accent-2: #0f9d76;
-  --sb-accent-2-soft: #dff4ec;
-  --sb-warn: #c2410c;
-  --sb-warn-soft: #fdeee4;
-  --sb-shadow: 0 1px 2px rgb(15 17 21 / 0.04), 0 8px 24px rgb(15 17 21 / 0.06);
-  background: var(--sb-bg);
+  --sb-accent-2: #0b8a6a;
+  --sb-accent-2-soft: #d9f3ea;
+  --sb-warn: #b42318;
+  --sb-warn-soft: #fde8e3;
+  --sb-shadow: 0 1px 1px rgb(20 16 8 / 0.04), 0 8px 16px rgb(20 16 8 / 0.05), 0 24px 48px rgb(20 16 8 / 0.10);
+  --sb-radius: 28px;
+  background:
+    radial-gradient(1200px 480px at 10% -10%, rgb(31 74 216 / 0.07), transparent 55%),
+    var(--sb-bg);
   color: var(--sb-fg);
   font-family: var(--font-sans);
   line-height: 1.5;
 }
 
 .dark .sb-slide {
-  --sb-bg: #111318;
-  --sb-fg: #e6e7eb;
-  --sb-heading: #f5f6f8;
-  --sb-muted: #9aa0ad;
-  --sb-subtle: #1a1d24;
-  --sb-card: #181b22;
-  --sb-border: #2a2e38;
-  --sb-accent: #7c9bff;
-  --sb-accent-soft: #1d2643;
+  --sb-bg: #0e1015;
+  --sb-fg: #eceef3;
+  --sb-heading: #f7f8fb;
+  --sb-muted: #a0a6b4;
+  --sb-subtle: #171a22;
+  --sb-card: #161922;
+  --sb-border: #2c3140;
+  --sb-accent: #8aa6ff;
+  --sb-accent-soft: #1a2342;
   --sb-accent-fg: #0b0d12;
-  --sb-accent-2: #38d1a2;
-  --sb-accent-2-soft: #12302a;
-  --sb-warn: #fb923c;
-  --sb-warn-soft: #34200f;
-  --sb-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --sb-accent-2: #3ad7a8;
+  --sb-accent-2-soft: #10332c;
+  --sb-warn: #ff9b4a;
+  --sb-warn-soft: #3a210f;
+  --sb-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 10px 20px rgb(0 0 0 / 0.32), 0 28px 56px rgb(0 0 0 / 0.45);
+  --sb-radius: 28px;
+  background:
+    radial-gradient(1200px 480px at 10% -10%, rgb(138 166 255 / 0.12), transparent 55%),
+    var(--sb-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -187,4 +194,15 @@
   --pele-surface-alt: var(--sb-accent-soft);
   --pele-accent: var(--sb-accent);
   --pele-font: var(--font-sans);
+}
+
+@keyframes sb-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.992); }
+  to { opacity: 1; transform: none; }
+}
+.sb-slide {
+  animation: sb-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-slide { animation: none; }
 }

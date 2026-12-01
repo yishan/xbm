@@ -8,7 +8,7 @@ export function DiagramSlide({ slide, index, total }: SlideProps<DiagramSlideDat
     <SlideShell index={index} total={total} title={slide.title} kicker="Diagram">
       <div data-testid="slide-diagram" className="grid h-full w-full grid-rows-[minmax(0,1fr)_auto] gap-[24px]">
         <div
-          className="sb-pele grid min-h-0 place-items-center rounded-[16px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[28px] shadow-[var(--sb-shadow)]"
+          className="sb-pele grid min-h-0 place-items-center rounded-[28px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[28px] shadow-[var(--sb-shadow)]"
           data-slideblocks-asset-id="A12"
           data-slideblocks-render-route="diagram:mermaid"
           role="img"

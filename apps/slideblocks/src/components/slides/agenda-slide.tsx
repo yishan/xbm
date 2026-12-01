@@ -12,7 +12,7 @@ export function AgendaSlide({ slide, index, total }: SlideProps<AgendaSlideData>
             <div
               key={`${slide.id}-agenda-${i}`}
               className={cn(
-                "flex flex-col rounded-[16px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[24px] shadow-[var(--sb-shadow)]",
+                "flex flex-col rounded-[28px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[24px] shadow-[var(--sb-shadow)]",
                 i === 0 && "bg-[var(--sb-accent-soft)]",
               )}
             >

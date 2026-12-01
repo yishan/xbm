@@ -41,7 +41,7 @@ export function ClosingSlide({ slide, index, total }: SlideProps<ClosingSlideDat
         </ol>
 
         <div className="flex flex-col">
-          <div className="rounded-[20px] bg-[var(--sb-accent)] p-[40px] text-[color:var(--sb-accent-fg)] shadow-[var(--sb-shadow)]">
+          <div className="rounded-[32px] bg-[var(--sb-accent)] p-[40px] text-[color:var(--sb-accent-fg)] shadow-[var(--sb-shadow)]">
             <Quote className="h-[32px] w-[32px] opacity-70" />
             <div className="mt-[20px] text-[30px] font-medium leading-[1.45]">
               {slide.callout}

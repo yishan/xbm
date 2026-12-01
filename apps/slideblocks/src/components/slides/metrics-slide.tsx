@@ -20,7 +20,7 @@ export function MetricsSlide({ slide, index, total }: SlideProps<MetricsSlideDat
             <div
               key={i}
               className={cn(
-                "flex flex-col justify-between rounded-[16px] border p-[22px] shadow-[var(--sb-shadow)]",
+                "flex flex-col justify-between rounded-[28px] border p-[22px] shadow-[var(--sb-shadow)]",
                 isHighlighted
                   ? "border-[color:var(--sb-accent)] bg-[var(--sb-accent-soft)]"
                   : "border-[color:var(--sb-border)] bg-[var(--sb-card)]",
