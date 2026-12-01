@@ -155,7 +155,7 @@
       "title": "TanStack Charts",
       "url": "https://x.com/tan_stack/status/2107141729111736483",
       "date": "2026-10-05",
-      "tech": "TanStack Charts 1.0 (@tanstack/charts 1.0.0, React adapter @tanstack/charts/react)",
+      "tech": "TanStack Charts 1.5 (@tanstack/charts 1.5.0, React adapter @tanstack/charts/react)",
       "site": "https://tanstack.com/charts",
       "repo": "https://github.com/TanStack/charts",
       "slug": "tanstack-charts",
@@ -167,6 +167,11 @@
           "date": "2026-10-15",
           "version": "1.1.0",
           "changes": "升级 @tanstack/charts 1.0.0 → 1.1.0：新增「Demo launch timeline」，用 1.1 的 brushX 选择首发日期范围，两个手柄上标出起止日期"
+        },
+        {
+          "date": "2026-12-01",
+          "version": "1.5.0",
+          "changes": "升级 @tanstack/charts 1.1.0 → 1.5.0：新增「Cumulative launches (UTC)」图，使用 scaleUtc 时间轴、motionLite 入场、tooltip 150ms 显示 / 100ms 隐藏延迟。"
         }
       ]
     },
