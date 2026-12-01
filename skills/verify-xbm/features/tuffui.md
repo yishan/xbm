@@ -11,6 +11,7 @@ AI launch review desk built from real TUFFUI registry components: eval results g
 - `approvals` ToolApprovalQueue "Permission requests" (5 pending, grouped by risk; approve / deny / undo)
 - `checkpoints` CheckpointTimeline "Checkpoints" (scrub, restore with confirm)
 - `decision` gates Pass rate ≥ 85% / No regressions / Approvals cleared / Worst 3 reviewed; Ship (disabled until every gate passes), Hold, Undo
+- `multi-agent` 「多 agent 一次运行」（示例数据）：SubagentSplit 三线（Retriever / Writer / Checker，Checker 默认 needs-input），RunReceipt，BudgetGuard（November 2026 日消耗与 cap）
 
 ## How to get to it (user POV)
 

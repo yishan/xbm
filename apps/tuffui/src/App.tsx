@@ -29,6 +29,7 @@ import type { Decision } from "./review/Decision";
 import { Deck } from "./review/Deck";
 import { TopBar } from "./review/TopBar";
 import { CasePanel } from "./review/CasePanel";
+import { MultiAgentRun } from "./review/MultiAgentRun";
 
 export default function App() {
   const [state, set, reset] = useHashState();
@@ -281,6 +282,8 @@ export default function App() {
               />
             </div>
           </div>
+
+          <MultiAgentRun />
 
           <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span>示例数据</span>
