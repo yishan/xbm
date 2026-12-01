@@ -4,7 +4,7 @@ Open sample markdown docs, see a live preview (Mermaid diagrams), switch Split /
 
 ## Sub-features
 
-- `doc-pick` Tech README / API Notes / Architecture Brief
+- `doc-pick` Tech README / API Notes / Architecture Brief / OpenAPI Catalog
 - `view-mode` Split, Source, Preview
 - `export` PDF (Cloudflare Worker), HTML, DOCX/EPUB mocks
 

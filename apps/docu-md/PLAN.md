@@ -2,6 +2,9 @@
 
 ## Goal
 
+Updated 2026-12-01 for markdown-viewer v6.1.0 features, re-implemented on the existing permissive stack (no GPLv3 engine, no Redoc): OpenAPI fence rendering and validation, reference-style links/images resolved across split blocks, HTML comments hidden in the preview. New sample doc: OpenAPI Catalog (示例数据).
+
+
 A single-page, single-user showcase of the **docu.md product experience**: open sample markdown docs, see a polished live preview (rich MD + Mermaid diagrams), toggle themes, and mock one-click export — without vendoring any GPLv3 rendering engine.
 
 Source pick: X post [kiwiflysky/status/2075195594797453646](https://x.com/kiwiflysky/status/2075195594797453646). Site: [docu.md](https://docu.md/). Inspiration repo (do not copy): [markdown-viewer/markdown-viewer-extension](https://github.com/markdown-viewer/markdown-viewer-extension) (GPLv3).
