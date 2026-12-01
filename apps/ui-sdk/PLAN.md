@@ -9,7 +9,7 @@
 - 行为实验室：负责人、状态、环境三列。弹出层、单选/多选、键入定位、焦点回收可开关。检查器读真实 DOM 的槽位、ARIA 和焦点。
 - 组装：示例需求板。请求为「按负责人筛选」「多选标签」「拖动调整优先级」。旁边是对应 primitive 源码。
 - 外观：圆角、密度、动效。跟随系统明暗，可改浅色或深色。
-- 依赖钉死 `@ui-sdk/react` 与 `@ui-sdk/core` 的 `0.1.0-beta.2`。`bunfig` 只排除这两个包名。
+- 依赖钉死 `@ui-sdk/react` 与 `@ui-sdk/core` 的 `0.1.0-beta.19`（2026-12-01 从 beta.2 升级，满足 3 天门槛，已去掉 bunfig 例外）。新增命令面板（示例数据）演示 Select virtualFocus、inline Dialog 与 Combobox highlight()。
 
 ## 不做
 

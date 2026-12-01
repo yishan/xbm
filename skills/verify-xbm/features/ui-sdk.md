@@ -1,6 +1,6 @@
 # UI SDK
 
-Behavior lab for `@ui-sdk/core` 0.1.0-beta.2. Toggles popup, selection, typeahead and focus recovery, and assembles a sample requirements board. Samples are 示例数据.
+Behavior lab for `@ui-sdk/core` 0.1.0-beta.19. Toggles popup, selection, typeahead and focus recovery, and assembles a sample requirements board. Samples are 示例数据.
 
 ## Sub-features
 
@@ -10,6 +10,7 @@ Behavior lab for `@ui-sdk/core` 0.1.0-beta.2. Toggles popup, selection, typeahea
 - `tags` 多选标签
 - `rank` 拖动调整优先级, keyboard grab and pointer drag
 - `style` 圆角, 密度, 动效, 系统 / 浅色 / 深色
+- `palette` 命令面板: inline Dialog, Select virtualFocus, Combobox highlight()
 
 ## How to get to it (user POV)
 
@@ -32,4 +33,4 @@ Preconditions:
 - `selectPreset` is not a public export. Popup content is `role="dialog"`; the list inside is `role="listbox"`.
 - `createFocusRecovery` does not steal focus from another control. 移出焦点项 keeps the option focused with `pointerdown` `preventDefault`.
 - Popup placement uses `transform`. The demo animates opacity only.
-- `@ui-sdk/react` and `@ui-sdk/core` are pinned to `0.1.0-beta.2`. `bunfig.toml` excludes those two package names from the 3-day age gate.
+- `@ui-sdk/react` and `@ui-sdk/core` are pinned to `0.1.0-beta.19`. The 3-day age exception was removed because this version is old enough.

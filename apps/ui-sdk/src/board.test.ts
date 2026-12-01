@@ -32,15 +32,15 @@ describe("requirements board", () => {
 })
 
 describe("pinned UI SDK", () => {
-  test("package.json pins 0.1.0-beta.2 exactly and the source uses the behaviors", () => {
+  test("package.json pins 0.1.0-beta.19 exactly and the source uses the behaviors", () => {
     const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
       dependencies: Record<string, string>
     }
-    expect(pkg.dependencies["@ui-sdk/core"]).toBe("0.1.0-beta.2")
-    expect(pkg.dependencies["@ui-sdk/react"]).toBe("0.1.0-beta.2")
+    expect(pkg.dependencies["@ui-sdk/core"]).toBe("0.1.0-beta.19")
+    expect(pkg.dependencies["@ui-sdk/react"]).toBe("0.1.0-beta.19")
     const bunfig = readFileSync(join(root, "bunfig.toml"), "utf8")
     expect(bunfig).toContain('minimumReleaseAge = 259200')
-    expect(bunfig).toContain('minimumReleaseAgeExcludes = ["@ui-sdk/react", "@ui-sdk/core"]')
+    expect(bunfig).not.toContain('minimumReleaseAgeExcludes')
     const field = readFileSync(join(root, "src/primitives/field.ts"), "utf8")
     const rank = readFileSync(join(root, "src/primitives/rank.ts"), "utf8")
     for (const name of behaviorsFor("owner")) expect(field).toContain(name)
