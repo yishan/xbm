@@ -10,6 +10,7 @@ import "highlight.js/styles/github-dark.min.css";
 
 import { MermaidBlock } from "@/components/MermaidBlock";
 import { ArchitectureSvg } from "@/components/ArchitectureSvg";
+import { OpenApiBlock, isOpenApiFence } from "@/components/OpenApiBlock";
 import { cn } from "@/lib/utils";
 
 type MarkdownViewProps = {
@@ -62,6 +63,10 @@ function MarkdownContent({ source }: { source: string }) {
 
           if (match?.[1] === "mermaid") {
             return <MermaidBlock code={content.replace(/\n$/, "")} />;
+          }
+
+          if (isOpenApiFence(match?.[1], content)) {
+            return <OpenApiBlock code={content.replace(/\n$/, "")} />;
           }
 
           const isInline = !className && !content.includes("\n");
@@ -167,7 +172,7 @@ function MarkdownContent({ source }: { source: string }) {
           </h3>
         ),
         img: ({ node: _node, ...props }) => (
-          <img className="max-w-full rounded" {...props} />
+          <img className="my-2 max-h-16 max-w-full rounded" {...props} />
         ),
       }}
     >
@@ -176,7 +181,18 @@ function MarkdownContent({ source }: { source: string }) {
   );
 }
 
+/** Keep reference-style link and image definitions so they still resolve when the doc is split into blocks. */
+function collectReferenceDefs(source: string): string {
+  const defs = source.match(/^\[[^\]]+\]:\s+\S.*$/gm);
+  return defs ? defs.join("\n") : "";
+}
+
+function stripHtmlComments(source: string): string {
+  return source.replace(/<!--[\s\S]*?-->/g, "");
+}
+
 export function MarkdownView({ source }: MarkdownViewProps) {
+  const defs = collectReferenceDefs(source);
   const segments = source.split(ARCHITECTURE_MARKER);
 
   return (
@@ -184,12 +200,19 @@ export function MarkdownView({ source }: MarkdownViewProps) {
       className="markdown-body space-y-3 text-[15px] leading-relaxed text-foreground"
       data-testid="markdown-view"
     >
-      {segments.map((segment, index) => (
-        <Fragment key={index}>
-          {segment.trim().length > 0 && <MarkdownContent source={segment} />}
-          {index < segments.length - 1 && <ArchitectureSvg />}
-        </Fragment>
-      ))}
+      {segments.map((segment, index) => {
+        const withoutComments = stripHtmlComments(segment);
+        const withDefs =
+          defs && !withoutComments.includes(defs)
+            ? `${withoutComments.trimEnd()}\n\n${defs}`
+            : withoutComments;
+        return (
+          <Fragment key={index}>
+            {withoutComments.trim().length > 0 && <MarkdownContent source={withDefs} />}
+            {index < segments.length - 1 && <ArchitectureSvg />}
+          </Fragment>
+        );
+      })}
     </div>
   );
 }
