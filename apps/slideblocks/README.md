@@ -1,6 +1,6 @@
 # SlideBlocks
 
-A 10-slide Chinese web deck on 「Personal Agent 的发展现状」 in SlideBlocks-style block layouts — title, agenda, comparison, timeline, capability diagram, product grid, metric cards and closing — with keyboard navigation, a slide overview grid and light/dark themes.
+A 10-slide Chinese web deck on 「Personal Agent 的发展现状」 in SlideBlocks-style block layouts — title, agenda, comparison, timeline, capability diagram, product grid, metric cards and closing — with keyboard navigation, a slide overview grid and light/dark themes. The visual language follows SlideBlocks skill v0.14.0: larger rounded corners, floating shadows, a soft paper ground and a short entrance motion (skipped when reduced-motion is set).
 
 > Layouts inspired by **[UniUni2000/slideblocks-skill](https://github.com/UniUni2000/slideblocks-skill)** (MIT License) — an agent skill that turns papers, docs and web pages into Slidev presentations. This demo is an original, smaller React re-implementation of the look for the xbm nightly gallery. It does not use Slidev or copy the upstream sample decks or their images. Live upstream sample: https://uniuni2000.github.io/slideblocks-skill/#/1
 

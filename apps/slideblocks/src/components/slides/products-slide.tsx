@@ -10,7 +10,7 @@ export function ProductsSlide({ slide, index, total }: SlideProps<ProductsSlideD
           {slide.items.map((item, i) => (
             <div
               key={item.name}
-              className="flex min-h-0 flex-col overflow-hidden rounded-[16px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[20px] shadow-[var(--sb-shadow)]"
+              className="flex min-h-0 flex-col overflow-hidden rounded-[28px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[20px] shadow-[var(--sb-shadow)]"
               style={{
                 borderTopWidth: "3px",
                 borderTopColor: i < 2 ? "var(--sb-accent)" : "var(--sb-border)",

@@ -1,6 +1,6 @@
 # SlideBlocks
 
-A 10-slide Chinese web deck on Personal Agent 的发展现状 with keyboard navigation, overview and theme.
+A 10-slide Chinese web deck on Personal Agent 的发展现状 with keyboard navigation, overview and theme, restyled to the SlideBlocks skill v0.14 look (larger radii, floating shadows, entrance motion).
 
 ## Sub-features
 

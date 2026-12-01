@@ -37,14 +37,14 @@ export function TimelineSlide({ slide, index, total }: SlideProps<TimelineSlideD
                 <div
                   className={
                     isLast
-                      ? "mt-[14px] flex flex-col gap-[10px] rounded-[16px] bg-[var(--sb-accent-soft)] p-[12px]"
+                      ? "mt-[14px] flex flex-col gap-[10px] rounded-[28px] bg-[var(--sb-accent-soft)] p-[12px]"
                       : "mt-[14px] flex flex-col gap-[10px]"
                   }
                 >
                   {events.map((event) => (
                     <div
                       key={`${event.year}-${event.date}-${event.text}`}
-                      className="rounded-[12px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] px-[14px] py-[10px]"
+                      className="rounded-[32px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] px-[14px] py-[10px]"
                     >
                       <div className="text-[14px] font-semibold tabular-nums text-[color:var(--sb-accent)]">
                         {event.date}

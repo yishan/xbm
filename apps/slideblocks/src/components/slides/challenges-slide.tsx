@@ -40,9 +40,9 @@ export function ChallengesSlide({ slide, index, total }: SlideProps<ChallengesSl
             return (
               <div
                 key={i}
-                className="flex items-center gap-[16px] rounded-[14px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[20px] shadow-[var(--sb-shadow)]"
+                className="flex items-center gap-[16px] rounded-[24px] border border-[color:var(--sb-border)] bg-[var(--sb-card)] p-[20px] shadow-[var(--sb-shadow)]"
               >
-                <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[12px] bg-[var(--sb-warn-soft)]">
+                <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[32px] bg-[var(--sb-warn-soft)]">
                   <Icon size={26} color="var(--sb-warn)" />
                 </div>
                 <div className="min-w-0">
