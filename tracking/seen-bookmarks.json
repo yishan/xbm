@@ -417,7 +417,14 @@
       "slug": "ui-sdk",
       "folder": "unfiled",
       "built": "2026-11-14",
-      "why": "Yishan approved the UI SDK behavior lab: toggle popup, selection, typeahead and focus recovery, and assemble a sample requirements board control from those behaviors."
+      "why": "Yishan approved the UI SDK behavior lab: toggle popup, selection, typeahead and focus recovery, and assemble a sample requirements board control from those behaviors.",
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "version": "0.1.0-beta.19",
+          "changes": "升级 @ui-sdk/react 与 @ui-sdk/core 0.1.0-beta.2 → 0.1.0-beta.19（不用尚未满 3 天的 beta.23）；去掉 bunfig 发布期例外；新增「命令面板」区块（示例数据）：inline Dialog、Select virtualFocus 分组，打开或换组时用 Combobox 的 highlight() 定位到第一项"
+        }
+      ]
     },
     {
       "id": "2121975538931912959",

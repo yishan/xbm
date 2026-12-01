@@ -4,6 +4,7 @@ import { CodePanel } from "./ui/CodePanel"
 import { FieldControl, type FieldItem } from "./ui/FieldControl"
 import { Inspector } from "./ui/Inspector"
 import { RankList } from "./ui/RankList"
+import { CommandPalette } from "./ui/CommandPalette"
 
 type Theme = "system" | "light" | "dark"
 type Density = "compact" | "regular" | "loose"
@@ -277,6 +278,7 @@ export default function App() {
           <CodePanel ask={ask} />
         </div>
       </section>
+      <CommandPalette />
     </div>
   )
 }
