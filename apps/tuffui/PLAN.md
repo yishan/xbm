@@ -7,6 +7,7 @@ Pick: TUFFUI (https://x.com/yurygok/status/2120061404615192598), approved 2026-1
 - Control deck (TUFFUI Segmented / Slider): Accent, Base, Duration, Bounce, Density, Direction (LTR/RTL), Run speed, Failure rate.
 - Row 1: `EvalResults` (20 sample cases, worst first; failure rate reshapes pass / fail / regressed live) + `CasePanel` (`RunTrace` flame / breakdown replaying the selected case at Run speed).
 - Row 2: `ToolApprovalQueue` (5 requests grouped by risk), `CheckpointTimeline` (5 prompt checkpoints, restore), Decision (gates + Ship / Hold / Undo).
+- Row 3: 「多 agent 一次运行」（示例数据）with `SubagentSplit`, `RunReceipt`, and `BudgetGuard` from the 2026-11-30 TUFFUI registry items. No new npm packages.
 - State in the URL hash (non-default keys only); approvals, checkpoints, decision and reviewed cases are session state.
 
 ## Constraints
