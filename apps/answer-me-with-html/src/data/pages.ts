@@ -85,6 +85,14 @@ export const PAGES: DemoPage[] = [
     exampleData: true,
     catalogThemes: true,
   },
+  {
+    id: '09-pr-merge',
+    title: '一个 PR 从提交到合并（state + steps · v0.6）',
+    summary: '用 state 状态图和 steps 逐步讲解一条虚构 PR 从提交到合并；点状态或步骤会互相同步高亮。',
+    components: ['state', 'steps'],
+    source: '示例数据（虚构的登录页深色模式 PR）',
+    exampleData: true,
+  },
 ]
 
 export const pageUrl = (id: string, theme?: ThemeId) =>

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Render drafts/*.md with the upstream `am` CLI (QingYunA/answer-me-with-html v0.5.10, MIT)
+# Render drafts/*.md with the upstream `am` CLI (QingYunA/answer-me-with-html v0.6.4, MIT)
 # into public/pages/<id>.html. Each page embeds all 3 themes x light/dark (root data-theme / data-mode),
 # so one render per draft is enough; the gallery switches them through the iframe. Output is committed, so the root build does not need the CLI.
 # usage: AM_SRC=/path/to/answer-me-with-html bash scripts/render-pages.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-AM_SRC=${AM_SRC:-/workspace/amwh-0.5.10}
+AM_SRC=${AM_SRC:-/workspace/amwh-0.6.4}
 export AM_NO_UPDATE_CHECK=1
 export AM_HOME=$(mktemp -d)
 # Catalog themes (comic / manga / pop, v0.5.3) come from the upstream marketplace folder.

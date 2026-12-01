@@ -38,7 +38,7 @@ export default function App() {
         <p className="text-sm text-muted-foreground break-words">
           Agent 只写一份短 Markdown
           草稿，上游 am CLI 把它渲染成带时序图、对比表、时间线的离线单页
-          HTML。这里用 v0.5.10 渲染了 8 页：5 页关于 xbm 自己的说明，v0.5 的 er 和「标注」两页示例，以及 v0.5.5 chart 代码块的「周报数字」页（示例数据，可切换 comic / manga / pop 主题，页面工具栏 A− / A+ 调字号）。
+          HTML。这里用 v0.6.4 渲染了 9 页：5 页关于 xbm 自己的说明，v0.5 的 er 和「标注」两页示例，v0.5.5 chart 代码块的「周报数字」页（示例数据，可切换 comic / manga / pop 主题，页面工具栏 A− / A+ 调字号），以及 v0.6 的 state + steps 讲解「一个 PR 从提交到合并」（示例数据）。
         </p>
         <p className="text-xs text-muted-foreground">
           上游：

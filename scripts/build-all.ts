@@ -173,6 +173,11 @@ function htmlFiles(dir: string): string[] {
   return out
 }
 
+/** Pages that already ship a Content-Security-Policy meta (am-rendered HTML in answer-me-with-html). */
+function hasCspMeta(html: string): boolean {
+  return /http-equiv=["']Content-Security-Policy["']/i.test(html)
+}
+
 /** Inject HOME_LINK_SNIPPET into every HTML file under dist/<slug>/ (idempotent; skips files without </body>). */
 function injectHomeLink(slug: string): number {
   let n = 0
@@ -184,7 +189,9 @@ function injectHomeLink(slug: string): number {
       console.log(`[build-all] ${slug}: no </body>, skipped home link in ${relative(OUT, file)}`)
       continue
     }
-    writeFileSync(file, html.slice(0, i) + HOME_LINK_SNIPPET + "\n" + html.slice(i))
+    // am pages hash-lock script-src; drop the analytics scripts, keep the pill (style + anchor only).
+    const snippet = hasCspMeta(html) ? HOME_LINK_SNIPPET.replace(ANALYTICS_SNIPPET, "") : HOME_LINK_SNIPPET
+    writeFileSync(file, html.slice(0, i) + snippet + "\n" + html.slice(i))
     n++
   }
   return n
@@ -330,6 +337,8 @@ function copySkulletAssets() {
 
 function injectSkullet(html: string): string {
   if (html.includes('id="xbm-skullet-boot"')) return html
+  // Hash-only CSP pages (am render) cannot load /_skullet/* or extra inline scripts.
+  if (hasCspMeta(html)) return html
   let out = html
   const head = out.toLowerCase().lastIndexOf("</head>")
   if (head >= 0) out = out.slice(0, head) + SKULLET_HEAD + out.slice(head)
