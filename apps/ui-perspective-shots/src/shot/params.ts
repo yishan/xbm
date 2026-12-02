@@ -223,6 +223,15 @@ export function withValue(
   };
 }
 
+export function effectiveDefaults(preset: PresetId): Record<ParamKey, number> {
+  const p = PRESETS.find((entry) => entry.id === preset) ?? PRESETS[0]!;
+  return {
+    ...DEFAULTS.values,
+    tilt: p.tilt,
+    rotation: p.rotation,
+  };
+}
+
 export function parseHash(hash: string): ShotState {
   let state: ShotState = {
     ...DEFAULTS,
@@ -267,13 +276,14 @@ export function toHash(s: ShotState): string {
 
   if (sameSubject && samePreset && sameValues) return "";
 
+  const defaults = effectiveDefaults(s.preset);
   const params = new URLSearchParams();
 
   if (!sameSubject) params.set("s", s.subject);
   if (!samePreset) params.set("v", s.preset);
 
   for (const p of PARAMS) {
-    if (s.values[p.key] !== DEFAULTS.values[p.key]) {
+    if (s.values[p.key] !== defaults[p.key]) {
       params.set(p.key, String(s.values[p.key]));
     }
   }

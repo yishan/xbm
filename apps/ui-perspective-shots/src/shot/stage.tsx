@@ -28,6 +28,7 @@ export type StageProps = {
   state: ShotState;
   playing: boolean;
   reduced: boolean;
+  dark: boolean;
   timeRef: RefObject<number>;
 };
 
@@ -86,8 +87,12 @@ export function shotAt(state: ShotState, t: number, reduced: boolean): Shot {
   return { cam, focus, index };
 }
 
-export function stillEntry(state: ShotState, t: number): string {
-  const shot = shotAt(state, t, false);
+export function stillEntry(
+  state: ShotState,
+  t: number,
+  reduced: boolean,
+): string {
+  const shot = shotAt(state, t, reduced);
   const cam = shot.cam;
   const focus = shot.focus;
   const scale = blurScale(state.values.aperture);
@@ -119,6 +124,19 @@ export function stillEntry(state: ShotState, t: number): string {
   return JSON.stringify(entry, null, 2);
 }
 
+function applyTheme(frame: HTMLIFrameElement | null, dark: boolean) {
+  try {
+    const root = frame?.contentDocument?.documentElement;
+    if (!root) return;
+
+    root.classList.toggle("dark", dark);
+    root.classList.toggle("light", !dark);
+    root.style.colorScheme = dark ? "dark" : "light";
+  } catch {
+    // Same-origin access may throw; leave the iframe theme unchanged.
+  }
+}
+
 export function subjectUrl(id: SubjectId): string {
   if (id === "board") return "";
   return import.meta.env.DEV
@@ -126,10 +144,13 @@ export function subjectUrl(id: SubjectId): string {
     : new URL(`../${id}/`, document.baseURI).href;
 }
 
-export function Stage({ state, playing, reduced, timeRef }: StageProps) {
+export function Stage({ state, playing, reduced, dark, timeRef }: StageProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const grainCanvasRef = useRef<HTMLCanvasElement>(null);
   const grainFrameRef = useRef(0);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const darkRef = useRef(dark);
+  const themeTimeoutsRef = useRef<number[]>([]);
 
   const [scale, setScale] = useState(0);
   const [t, setT] = useState(0);
@@ -158,6 +179,21 @@ export function Stage({ state, playing, reduced, timeRef }: StageProps) {
     tRef.current = t;
     timeRef.current = t;
   }, [t, timeRef]);
+
+  useEffect(() => {
+    darkRef.current = dark;
+  }, [dark]);
+
+  useEffect(() => {
+    applyTheme(iframeRef.current, dark);
+  }, [dark, state.subject]);
+
+  useEffect(() => {
+    return () => {
+      themeTimeoutsRef.current.forEach((id) => window.clearTimeout(id));
+      themeTimeoutsRef.current = [];
+    };
+  }, [state.subject]);
 
   useEffect(() => {
     if (!playing || reduced) return;
@@ -200,6 +236,15 @@ export function Stage({ state, playing, reduced, timeRef }: StageProps) {
   const label =
     SUBJECTS.find((entry) => entry.id === state.subject)?.label ??
     state.subject;
+
+  const handleIframeLoad = () => {
+    const frame = iframeRef.current;
+    applyTheme(frame, darkRef.current);
+    themeTimeoutsRef.current.push(
+      window.setTimeout(() => applyTheme(iframeRef.current, darkRef.current), 300),
+      window.setTimeout(() => applyTheme(iframeRef.current, darkRef.current), 1200),
+    );
+  };
 
   return (
     <div
@@ -255,6 +300,7 @@ export function Stage({ state, playing, reduced, timeRef }: StageProps) {
                 ) : (
                   <iframe
                     key={state.subject}
+                    ref={iframeRef}
                     src={subjectUrl(state.subject)}
                     title={label}
                     width={BOARD_W}
@@ -263,6 +309,7 @@ export function Stage({ state, playing, reduced, timeRef }: StageProps) {
                     aria-hidden="true"
                     loading="lazy"
                     className="block border-0 bg-background pointer-events-none"
+                    onLoad={handleIframeLoad}
                   />
                 )}
               </div>

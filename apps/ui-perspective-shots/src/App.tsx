@@ -60,7 +60,7 @@ export default function App() {
   }, []);
 
   const handleCopyShot = async () => {
-    const text = stillEntry(state, timeRef.current);
+    const text = stillEntry(state, timeRef.current, reduced);
     try {
       await navigator.clipboard.writeText(text);
       setFeedback("Copied");
@@ -127,6 +127,7 @@ export default function App() {
               state={state}
               playing={playing}
               reduced={reduced}
+              dark={dark}
               timeRef={timeRef}
             />
 

@@ -7,3 +7,4 @@ Then hand glue, build-all, verify, Playwright 1280/390 light/dark/reduced, emil 
 - s02b: board type fixes against engine.swap's numeric return.
 - s05: emil-ui-review fixes (preset labels, live region placement, copy failure, drift hidden under reduced motion, aria-labelledby, footer spacing, 批次 titles).
 - s06: shot reframing (UI on three frame edges), five batch cards, 44px touch targets for the select and footer link.
+- s07 / s07b: Codex fixes — hash overrides relative to the selected preset, Copy shot uses the reduced-motion camera, gallery iframes follow the stage theme (re-applied after the subject's own mount effects).
