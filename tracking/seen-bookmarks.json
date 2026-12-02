@@ -497,6 +497,19 @@
       "folder": "unfiled",
       "built": "2026-11-29",
       "why": "Yishan approved the principles lab: 12 stages, each with sliders taken from the skills' own numbers and a mechanical / principled toggle, plus a sample-data dashboard whose entrance and update motion is driven by the same anticipation, overlap, easing and exaggeration settings."
+    },
+    {
+      "id": "2126692843309658478",
+      "title": "ui-perspective-shots — film a product's real UI on a tilted plane (depth of field, light falloff, grain, camera drift)",
+      "url": "https://x.com/pritamux/status/2126692843309658478",
+      "author": "@pritamux",
+      "date": "2026-11-28",
+      "tech": "Vite + React 19 + Tailwind v4; CSS 3D camera rig, backdrop-filter depth of field, light/vignette gradients and grain canvas ported from the upstream engine.js (MIT); components written with DeepSeek via aider",
+      "repo": "https://github.com/pritamux/ui-perspective-shots",
+      "slug": "ui-perspective-shots",
+      "folder": "unfiled",
+      "built": "2026-12-03",
+      "why": "Yishan approved the shot stage: a sample-data 需求收件看板 (or another gallery demo) filmed on a tilted plane with sliders for tilt, rotation, focal length, aperture, light falloff, grain and drift, using the upstream camera language of constant-speed pans and hard cuts."
     }
   ],
   "skipped": []
