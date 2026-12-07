@@ -64,6 +64,7 @@ export const DRIVES: Record<string, Drive> = {
   "tuffui": { feature: "hold the launch from the decision panel", steps: [{ role: "button", name: /^Hold$/ }], expectText: /On hold/ },
   "animation-principles": { feature: "open 数据大屏动效 and update the sample data", steps: [{ role: "tab", name: "数据大屏动效" }, { role: "button", name: /^Update data$/ }], expectText: /12,861/ },
   "ui-perspective-shots": { feature: "switch the camera preset to Columns", steps: [{ css: 'role=radio[name="Columns"]' }], expectText: /59°/ },
+  "heatwave": { feature: "open 大屏热度 and start a new batch", steps: [{ role: "tab", name: "大屏热度" }, { role: "button", name: "新批次" }], expectText: /批次 #\d+ 已生成/ },
 }
 
 // ---------- sensitive-info scan ----------
