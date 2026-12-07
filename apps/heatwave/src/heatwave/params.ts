@@ -399,6 +399,17 @@ export function readPlay(params: URLSearchParams): PlayState {
     else if (raw === "0") overrides[key] = false;
   }
 
+  const sourceRaw = params.get("source");
+  if (sourceRaw !== null && sourceRaw.trim() !== "") {
+    const source = SOURCES.find((s) => s.id === sourceRaw);
+    if (source) {
+      const defaultSource = presetProps(preset, "dark").source;
+      if (source.id !== defaultSource) {
+        overrides.source = source.id;
+      }
+    }
+  }
+
   const colorsRaw = params.get("colors");
   if (colorsRaw !== null && colorsRaw.trim() !== "") {
     const colors = parseHexSegments(colorsRaw);
@@ -436,6 +447,7 @@ export function writePlay(state: PlayState, params: URLSearchParams): void {
     "colors",
     "bg",
     "class",
+    "source",
     ...NUM_PARAMS.map((p) => p.key),
     ...BOOL_KEYS,
   ];
@@ -469,6 +481,12 @@ export function writePlay(state: PlayState, params: URLSearchParams): void {
       const cls = value as string;
       const index = CLASS_OPTIONS.findIndex((option) => option.id === cls);
       if (index >= 0) params.set("class", String(index));
+      continue;
+    }
+
+    if (key === "source") {
+      const source = value as Source;
+      params.set("source", source);
       continue;
     }
 
