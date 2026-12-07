@@ -510,6 +510,19 @@
       "folder": "unfiled",
       "built": "2026-12-03",
       "why": "Yishan approved the shot stage: a sample-data 需求收件看板 (or another gallery demo) filmed on a tilted plane with sliders for tilt, rotation, focal length, aperture, light falloff, grain and drift, using the upstream camera language of constant-speed pans and hard cuts."
+    },
+    {
+      "id": "2128226663309906368",
+      "title": "Heatwave — React Bits WebGL background: arcs of heat rising from one point, warming around the cursor, a heat wave on click",
+      "url": "https://x.com/davidhaz/status/2128226663309906368",
+      "author": "@davidhaz",
+      "date": "2026-12-02",
+      "tech": "Vite + React 19 + Tailwind v4; React Bits Heatwave WebGL2 shader (MIT + Commons Clause, notice kept) with added pulse/heatEase props; components written with DeepSeek via aider",
+      "repo": "https://github.com/DavidHDev/react-bits",
+      "slug": "heatwave",
+      "folder": "unfiled",
+      "built": "2026-12-07",
+      "why": "Yishan approved the Heatwave playground: all 23 props on sliders, switches and a palette editor, plus a 大屏热度 screen where a sample-data 需求收件看板 drives the heat and each new batch sends a ripple."
     }
   ],
   "skipped": []
