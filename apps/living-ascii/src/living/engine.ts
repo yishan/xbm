@@ -351,6 +351,7 @@ export class LivingEngine {
     this.field.uniforms.uLean.value = this.settings.lean;
     this.post.ascii.drawMat.uniforms.uWeight.value = this.settings.weight;
     this.post.ascii.drawMat.uniforms.uPaperOn.value = this.settings.paper ? 1 : 0;
+    this.post.finalMat.uniforms.uPaperOn.value = this.settings.paper ? 1 : 0;
   }
 
   private rebuild(): void {
@@ -478,15 +479,28 @@ export function recordLoop(
 
   const chunks: Blob[] = [];
   const previousOnFrame = engine.onFrame;
-  const duration = engine.settings.loop * 1000;
-  const start = performance.now();
 
   let finished = false;
   let cancelled = false;
+  let hasDrawn = false;
+  let previousPhase: number | null = null;
   let resolveDone!: (blob: Blob) => void;
   let rejectDone!: (reason?: unknown) => void;
 
+  const handleVisibility = () => {
+    if (document.hidden) {
+      if (recorder.state === "recording") recorder.pause();
+    } else if (
+      !cancelled &&
+      !finished &&
+      recorder.state === "paused"
+    ) {
+      recorder.resume();
+    }
+  };
+
   const cleanup = () => {
+    document.removeEventListener("visibilitychange", handleVisibility);
     engine.onFrame = previousOnFrame;
     stream.getTracks().forEach((track) => track.stop());
   };
@@ -514,17 +528,21 @@ export function recordLoop(
   engine.onFrame = (phase: number): void => {
     if (cancelled || finished) return;
 
-    const elapsed = performance.now() - start;
-    onProgress?.(Math.min(1, elapsed / duration));
+    onProgress?.(phase);
 
-    if (elapsed >= duration) {
+    if (hasDrawn && previousPhase !== null && phase < previousPhase) {
       finished = true;
+      previousOnFrame?.(phase);
       recorder.stop();
+      return;
     }
 
+    previousPhase = phase;
+    hasDrawn = true;
     previousOnFrame?.(phase);
   };
 
+  document.addEventListener("visibilitychange", handleVisibility);
   recorder.start();
 
   const cancel = (): void => {

@@ -59,9 +59,17 @@ export function Standby({
   const cancelRequestedRef = useRef(false);
   const priorPlayingRef = useRef(true);
   const lastProgressUpdateRef = useRef(0);
+  const mountedRef = useRef(true);
 
   const announce = useCallback((text: string) => {
     setAnnouncement((prev) => ({ id: prev.id + 1, text }));
+  }, []);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
 
   const togglePlaying = useCallback(() => {
@@ -119,6 +127,8 @@ export function Standby({
       })
       .finally(() => {
         cancelRecordingRef.current = null;
+        if (!mountedRef.current || engineRef.current !== engine) return;
+
         setRecording(false);
         setRecordProgress(0);
 

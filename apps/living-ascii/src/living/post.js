@@ -11,6 +11,8 @@ import { AsciiStrokes } from './ascii.js';
 const FINAL_FS = /* glsl */`
   uniform sampler2D tScene;
   uniform float uFrame;
+  uniform float uPaperOn;
+  uniform vec3 uPaper;
   varying vec2 vUv;
   float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   void main() {
@@ -18,7 +20,14 @@ const FINAL_FS = /* glsl */`
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
     c = mix(vec3(l), c, 1.2) * 1.06;
     vec2 v = (vUv - 0.5) * vec2(1.15, 0.85);
-    c *= 1.0 - 0.22 * pow(clamp(dot(v, v) * 2.4, 0.0, 1.0), 1.6);
+    if (uPaperOn > 0.5) {
+      // xbm: paper treatment
+      c = uPaper - (uPaper - c) * 0.82;
+      c = mix(c, uPaper, 0.4 * pow(clamp(dot(v, v) * 2.4, 0.0, 1.0), 1.6));
+    } else {
+      // xbm: original dark vignette
+      c *= 1.0 - 0.22 * pow(clamp(dot(v, v) * 2.4, 0.0, 1.0), 1.6);
+    }
     c += (hash(gl_FragCoord.xy + uFrame * 17.31) - 0.5) * 0.02;   // film grain
     gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
   }`;
@@ -28,7 +37,13 @@ export function makePost(renderer, W, H, field) {
   const dirRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
   const ascii = new AsciiStrokes(renderer, W, H);
   const finalMat = new THREE.ShaderMaterial({
-    uniforms: { tScene: { value: rt.texture }, uFrame: { value: 0 } },
+    uniforms: {
+      tScene: { value: rt.texture },
+      uFrame: { value: 0 },
+      // xbm: paper uniforms for light strands mode
+      uPaperOn: { value: 0 },
+      uPaper: { value: new THREE.Vector3(0.955, 0.945, 0.92) },
+    },
     vertexShader: QUAD_VS, fragmentShader: FINAL_FS, depthTest: false, depthWrite: false,
   });
   const quadScene = new THREE.Scene();
@@ -48,6 +63,7 @@ export function makePost(renderer, W, H, field) {
   return {
     rt,
     ascii,
+    finalMat,
     renderScene(frame) {
       finalMat.uniforms.uFrame.value = frame % 997;
       renderer.setRenderTarget(rt);

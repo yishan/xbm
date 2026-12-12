@@ -125,6 +125,7 @@ export function Playground({
   const stageRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const engineRef = useRef<LivingEngine | null>(null);
+  const renderedSampleRef = useRef<SampleId>(sample);
 
   const [engineReady, setEngineReady] = useState(false);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
@@ -222,6 +223,7 @@ export function Playground({
       } else {
         setImageChoice(choice);
         onSampleChange(choice);
+        renderedSampleRef.current = choice;
         engineRef.current?.setSource(makeSample(choice));
         setAnnouncement("Image loaded");
       }
@@ -404,10 +406,16 @@ export function Playground({
   }, [engineReady, playing]);
 
   useEffect(() => {
-    if (imageChoice !== "upload") {
-      setImageChoice(sample);
-    }
-  }, [sample]);
+    if (!engineReady || sample === renderedSampleRef.current) return;
+
+    const engine = engineRef.current;
+    if (!engine) return;
+
+    renderedSampleRef.current = sample;
+    setImageChoice(sample);
+    engine.setSource(makeSample(sample));
+    setAnnouncement("Image loaded");
+  }, [engineReady, sample]);
 
   useEffect(() => {
     const handlePaste = (event: ClipboardEvent) => {
