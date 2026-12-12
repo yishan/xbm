@@ -106,6 +106,7 @@ export class LivingEngine {
     ) {
       this.maxPixels = Math.min(this.maxPixels, 300_000);
       this.software = true;
+      this.playing = false;
     }
 
     document.addEventListener("visibilitychange", this.handleVisibilityChange);

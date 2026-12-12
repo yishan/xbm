@@ -331,6 +331,10 @@ export function Playground({
 
       created = new LivingEngine(canvas);
       engineRef.current = created;
+      if (created.isSoftware) {
+        setPlaying(false);
+        playingRef.current = false;
+      }
       created.setReduced(reduced);
       created.setSettings({ ...params, paper: theme === "light" });
       const stage = stageRef.current;

@@ -47,6 +47,7 @@ export function Standby({
   const [recording, setRecording] = useState(false);
   const [recordProgress, setRecordProgress] = useState(0);
   const [unsupported, setUnsupported] = useState(false);
+  const [engineReady, setEngineReady] = useState(false);
   const [announcement, setAnnouncement] = useState<{ id: number; text: string }>(
     { id: 0, text: "" }
   );
@@ -147,6 +148,12 @@ export function Standby({
 
     engineRef.current = engine;
 
+    if (engine.isSoftware) {
+      setPlaying(false);
+    }
+
+    setEngineReady(true);
+
     return () => {
       cancelRecordingRef.current?.();
       engine.dispose();
@@ -156,7 +163,7 @@ export function Standby({
 
   useEffect(() => {
     const engine = engineRef.current;
-    if (!engine || unsupported) return;
+    if (!engine || !engineReady || unsupported) return;
 
     engine.setReduced(reduced);
     engine.setSettings({
@@ -196,7 +203,7 @@ export function Standby({
     );
     engine.setSource(canvas);
     engine.start();
-  }, [source, frame, text, loop, mode, reduced, playing, unsupported]);
+  }, [source, frame, text, loop, mode, reduced, playing, unsupported, engineReady]);
 
   useEffect(() => {
     const screen = screenRef.current;
