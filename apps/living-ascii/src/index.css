@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(0.978 0.004 140);
+  --foreground: oklch(0.2 0.01 140);
+  --surface: oklch(0.95 0.006 140);
+  --surface-inset: oklch(1 0 140);
+  --surface-raised: oklch(0.915 0.008 140);
+  --border: oklch(0.2 0.01 140 / 0.1);
+  --muted-foreground: oklch(0.46 0.014 140);
+  --brand: oklch(0.5 0.12 145);
+  --brand-foreground: oklch(0.99 0 0);
+  --stage: oklch(0.99 0.003 140);
+  --ring: oklch(0.2 0.01 140 / 0.55);
+}
+
+.dark {
+  --background: oklch(0.15 0.006 140);
+  --foreground: oklch(0.97 0.004 140);
+  --surface: oklch(0.2 0.008 140);
+  --surface-inset: oklch(0.17 0.006 140);
+  --surface-raised: oklch(0.26 0.01 140);
+  --border: oklch(1 0 140 / 0.08);
+  --muted-foreground: oklch(0.72 0.012 140);
+  --brand: oklch(0.82 0.13 135);
+  --brand-foreground: oklch(0.18 0.02 140);
+  --stage: oklch(0.1 0.006 140);
+  --ring: oklch(0.97 0.004 140 / 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-stage: var(--stage);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+button,
+a,
+input,
+select,
+[role="radio"] {
+  touch-action: manipulation;
+}
+
+input[type="range"] {
+  accent-color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+canvas.pixelated {
+  image-rendering: pixelated;
+}

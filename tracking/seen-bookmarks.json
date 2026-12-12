@@ -523,6 +523,19 @@
       "folder": "unfiled",
       "built": "2026-12-07",
       "why": "Yishan approved the Heatwave playground: all 23 props on sliders, switches and a palette editor, plus a 大屏热度 screen where a sample-data 需求收件看板 drives the heat and each new batch sends a ripple."
+    },
+    {
+      "id": "2130876183000883370",
+      "title": "living-ascii — a still image becomes a seamless ASCII loop: ~160k three.js shader strands sway and every character turns with the strand beneath it",
+      "url": "https://x.com/aiiii498/status/2130876183000883370",
+      "author": "@aiiii498",
+      "date": "2026-12-10",
+      "tech": "Vite + React 19 + Tailwind v4 + three 0.169.0; living-ascii renderer and GLSL shaders vendored (MIT, notice kept) with Drift/Lean/Weight uniforms and a paper mode; procedural sample images; components written with DeepSeek via aider",
+      "repo": "https://github.com/yusen-dev/living-ascii",
+      "slug": "living-ascii",
+      "folder": "unfiled",
+      "built": "2026-12-13",
+      "why": "Yishan approved the living-ascii pick: a 调参台 to drop in an image and tune the strands and glyphs, plus a 展屏待机 screen that turns sample-data hall images and text marks into idle loops for exhibit screens, with PNG and WebM export."
     }
   ],
   "skipped": []
