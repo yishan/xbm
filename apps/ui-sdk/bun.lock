@@ -8,8 +8,8 @@
         "@fontsource-variable/ibm-plex-sans": "5.2.8",
         "@fontsource/ibm-plex-mono": "5.2.7",
         "@tailwindcss/vite": "4.3.4",
-        "@ui-sdk/core": "0.1.0-beta.19",
-        "@ui-sdk/react": "0.1.0-beta.19",
+        "@ui-sdk/core": "0.1.0-beta.25",
+        "@ui-sdk/react": "0.1.0-beta.25",
         "@vercel/analytics": "2.0.1",
         "react": "19.2.0",
         "react-dom": "19.2.0",
@@ -139,9 +139,9 @@
 
     "@types/react-dom": ["@types/react-dom@19.2.3", "", { "peerDependencies": { "@types/react": "^19.2.0" } }, "sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ=="],
 
-    "@ui-sdk/core": ["@ui-sdk/core@0.1.0-beta.19", "", {}, "sha512-4OoLU8aRmNcY5m1ncJXxk7hfLI3qnhOUBD37ksaMKlEsjj7qMbqEe+NO4rijhJii3U/xrS4Iar4ZiA+GtvANZg=="],
+    "@ui-sdk/core": ["@ui-sdk/core@0.1.0-beta.25", "", {}, "sha512-hKF2mFYdD+nzW8j6M38wXeLPWz/EP1D3DsoXN0XEjnRxTXNgTJvoAiL+MOl7xoqMPqMGQAeKx2shNeRB0xh7yg=="],
 
-    "@ui-sdk/react": ["@ui-sdk/react@0.1.0-beta.19", "", { "peerDependencies": { "@types/react": ">=19.2.10", "@ui-sdk/core": "^0.1.0-beta.19", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-+2qHX6IaP4Akkj4Scq4FFmvuq7WPN/hSTx8/qWh9lBwuG1ovlVIDiBA7bFLGcJHazklv0boKqWaT2hTWLfIJdA=="],
+    "@ui-sdk/react": ["@ui-sdk/react@0.1.0-beta.25", "", { "peerDependencies": { "@types/react": ">=19.2.10", "@ui-sdk/core": "^0.1.0-beta.25", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-v6gJ/VvMJRU0ZjKA6NJ5tqICrembZ4WC8VMY+Yzc+SbnWAZvM3WqKs8v1Q9/UqnWdTaGE4Gfdm8OcgPdfJS+cw=="],
 
     "@vercel/analytics": ["@vercel/analytics@2.0.1", "", { "peerDependencies": { "@remix-run/react": "^2", "@sveltejs/kit": "^1 || ^2", "next": ">= 13", "nuxt": ">= 3", "react": "^18 || ^19 || ^19.0.0-rc", "svelte": ">= 4", "vue": "^3", "vue-router": "^4" }, "optionalPeers": ["@remix-run/react", "@sveltejs/kit", "next", "nuxt", "react", "svelte", "vue", "vue-router"] }, "sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g=="],
 
