@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef } from "react"
-import { REQUIREMENTS, type Requirement } from "../board"
+import { REQUIREMENTS } from "../board"
 import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox"
 import { Toolbar, ToolbarButton } from "@ui-sdk/react/toolbar"
 import { Toggle } from "@ui-sdk/react/toggle"
@@ -92,14 +92,20 @@ function scrollForRow(index: number, scrollTop: number, height: number, row: num
 type TriggerRow = { value: string; label: string }
 
 export function BatchPanel() {
-  const [rows, setRows] = useState<Requirement[]>(REQUIREMENTS)
+  const [present, setPresent] = useState<Set<string>>(
+    () => new Set(REQUIREMENTS.map((r) => r.id))
+  )
   const [selected, setSelected] = useState<Set<string>>(() => new Set(["entry", "filter"]))
   const [bold, setBold] = useState<Set<string>>(() => new Set(["entry"]))
   const [durationSeconds, setDurationSeconds] = useState(6)
   const [date, setDate] = useState<string | undefined>(undefined)
   const [scrollTop, setScrollTop] = useState(0)
   const scrollerRef = useRef<HTMLDivElement>(null)
-  const preArchiveRowsRef = useRef<Requirement[] | null>(null)
+
+  const rows = useMemo(
+    () => REQUIREMENTS.filter((item) => present.has(item.id)),
+    [present]
+  )
 
   const toaster = useMemo(() => createToaster(), [])
 
@@ -144,19 +150,25 @@ export function BatchPanel() {
 
   function handleArchive() {
     if (selected.size === 0) return
-    preArchiveRowsRef.current = rows
-    const count = selected.size
-    setRows((prev) => prev.filter((item) => !selected.has(item.id)))
+    const archivedIds = [...selected]
+    const count = archivedIds.length
+
+    setPresent((prev) => {
+      const next = new Set(prev)
+      for (const id of archivedIds) next.delete(id)
+      return next
+    })
     setSelected(new Set())
     toaster(`已归档 ${count} 项`, {
       duration: durationSeconds * 1000,
       action: {
         label: "撤销",
         onAction: () => {
-          if (preArchiveRowsRef.current) {
-            setRows(preArchiveRowsRef.current)
-            preArchiveRowsRef.current = null
-          }
+          setPresent((prev) => {
+            const next = new Set(prev)
+            for (const id of archivedIds) next.add(id)
+            return next
+          })
         },
       },
     })
@@ -270,6 +282,11 @@ export function BatchPanel() {
               <li
                 key={item.id}
                 className={selected.has(item.id) ? "selected" : ""}
+                onClick={(event) => {
+                  const target = event.target as HTMLElement
+                  if (target.closest('[data-slot="checkbox"]')) return
+                  toggleSelected(item.id)
+                }}
               >
                 <Checkbox
                   checked={selected.has(item.id)}

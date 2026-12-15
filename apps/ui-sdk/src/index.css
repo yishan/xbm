@@ -802,9 +802,10 @@ tr[data-current] td {
   display: flex;
   align-items: center;
   gap: var(--gap);
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
   border-bottom: 1px solid var(--line);
+  cursor: pointer;
 }
 
 .batch-list li:last-child {
