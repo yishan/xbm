@@ -438,6 +438,11 @@
           "date": "2026-12-01",
           "version": "0.1.0-beta.19",
           "changes": "升级 @ui-sdk/react 与 @ui-sdk/core 0.1.0-beta.2 → 0.1.0-beta.19（不用尚未满 3 天的 beta.23）；去掉 bunfig 发布期例外；新增「命令面板」区块（示例数据）：inline Dialog、Select virtualFocus 分组，打开或换组时用 Combobox 的 highlight() 定位到第一项"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "0.1.0-beta.25",
+          "changes": "升级 @ui-sdk/react 与 @ui-sdk/core 0.1.0-beta.19 → 0.1.0-beta.25；新增「通知与批量操作」区块（示例数据）：带 ToastProgress 进度条的通知（悬停暂停）、工具栏粗体 Toggle 用 pressed=\"mixed\" 表示部分选中、1200 项虚拟化 TriggerMenu（onHighlight/index、maxVisible）；另用到 MenuArrow、DialogViewport、Slider thumbAlignment edge、Calendar 紧凑星期、Carousel 首尾禁用"
         }
       ]
     },

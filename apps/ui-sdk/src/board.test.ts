@@ -32,12 +32,12 @@ describe("requirements board", () => {
 })
 
 describe("pinned UI SDK", () => {
-  test("package.json pins 0.1.0-beta.19 exactly and the source uses the behaviors", () => {
+  test("package.json pins 0.1.0-beta.25 exactly and the source uses the behaviors", () => {
     const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
       dependencies: Record<string, string>
     }
-    expect(pkg.dependencies["@ui-sdk/core"]).toBe("0.1.0-beta.19")
-    expect(pkg.dependencies["@ui-sdk/react"]).toBe("0.1.0-beta.19")
+    expect(pkg.dependencies["@ui-sdk/core"]).toBe("0.1.0-beta.25")
+    expect(pkg.dependencies["@ui-sdk/react"]).toBe("0.1.0-beta.25")
     const bunfig = readFileSync(join(root, "bunfig.toml"), "utf8")
     expect(bunfig).toContain('minimumReleaseAge = 259200')
     expect(bunfig).not.toContain('minimumReleaseAgeExcludes')

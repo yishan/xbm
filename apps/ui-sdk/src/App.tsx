@@ -5,6 +5,7 @@ import { FieldControl, type FieldItem } from "./ui/FieldControl"
 import { Inspector } from "./ui/Inspector"
 import { RankList } from "./ui/RankList"
 import { CommandPalette } from "./ui/CommandPalette"
+import { BatchPanel } from "./ui/BatchPanel"
 
 type Theme = "system" | "light" | "dark"
 type Density = "compact" | "regular" | "loose"
@@ -279,6 +280,7 @@ export default function App() {
         </div>
       </section>
       <CommandPalette />
+      <BatchPanel />
     </div>
   )
 }
