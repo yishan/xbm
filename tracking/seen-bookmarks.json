@@ -214,6 +214,11 @@
           "date": "2026-12-01",
           "version": "0.6.4",
           "changes": "升级 am CLI v0.5.10 → v0.6.4 并重新渲染全部页面（页面工具栏新增 Export：复制图片 / PNG / PDF）；新增「一个 PR 从提交到合并」页（示例数据）：用 v0.6 的 state 状态图和 steps 逐步讲解一条虚构 PR 的生命周期，点状态或步骤会互相同步高亮"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "main@735ae1a",
+          "changes": "把 am CLI 从 v0.6.4 换成上游 main 提交 735ae1a（2026-12-09 提交，v0.6.4 之后没有发新版）并重新渲染全部页面；新增「一个功能从需求到上线」页（示例数据）：用 explorer 模板逐层下钻（面包屑、Esc 返回上一层），flow 节点带副标题，开发 <-> 评审 用双向边，「评审」层的 diff 块标出改动的词"
         }
       ]
     },
@@ -501,6 +506,13 @@
       "slug": "animation-principles",
       "folder": "unfiled",
       "built": "2026-11-29",
+      "updates": [
+        {
+          "date": "2026-12-15",
+          "version": "motion 15.0.2",
+          "changes": "升级 motion 14.14.0 → 15.0.2：自适应加速、SVG 属性改写成样式、AnimatePresence 退出时自动 inert、layout/drag 按需加载。本页 12 个舞台和大屏入场、更新动画的表现与原来一致"
+        }
+      ],
       "why": "Yishan approved the principles lab: 12 stages, each with sliders taken from the skills' own numbers and a mechanical / principled toggle, plus a sample-data dashboard whose entrance and update motion is driven by the same anticipation, overlap, easing and exaggeration settings."
     },
     {

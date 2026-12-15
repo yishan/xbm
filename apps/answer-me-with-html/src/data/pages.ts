@@ -93,6 +93,14 @@ export const PAGES: DemoPage[] = [
     source: '示例数据（虚构的登录页深色模式 PR）',
     exampleData: true,
   },
+  {
+    id: '10-feature-to-launch',
+    title: '一个功能从需求到上线（explorer · main@735ae1a）',
+    summary: '用一个虚构功能「到期提醒」演示 explorer 层级浏览；B 开发、C 评审、D 上线，C 层 diff 带改词标记，节点副标题和双向边。',
+    components: ['explorer', 'diff', 'flow'],
+    source: '示例数据（虚构任务应用的「到期提醒」功能）',
+    exampleData: true,
+  },
 ]
 
 export const pageUrl = (id: string, theme?: ThemeId) =>
