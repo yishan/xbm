@@ -501,6 +501,13 @@
       "slug": "animation-principles",
       "folder": "unfiled",
       "built": "2026-11-29",
+      "updates": [
+        {
+          "date": "2026-12-15",
+          "version": "motion 15.0.2",
+          "changes": "升级 motion 14.14.0 → 15.0.2：自适应加速、SVG 属性改写成样式、AnimatePresence 退出时自动 inert、layout/drag 按需加载。本页 12 个舞台和大屏入场、更新动画的表现与原来一致"
+        }
+      ],
       "why": "Yishan approved the principles lab: 12 stages, each with sliders taken from the skills' own numbers and a mechanical / principled toggle, plus a sample-data dashboard whose entrance and update motion is driven by the same anticipation, overlap, easing and exaggeration settings."
     },
     {
