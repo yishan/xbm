@@ -75,6 +75,7 @@ const COMMAND_ITEMS: CommandItem[] = [
 ];
 
 const MAX_NOTIFICATIONS = 3;
+const MAX_QUEUE = 3;
 
 export function AgentScreen({
   look,
@@ -115,6 +116,9 @@ export function AgentScreen({
   const agentMsgIdRef = useRef<number | null>(null);
   const streamTimerRef = useRef<number | null>(null);
   const timersRef = useRef<number[]>([]);
+  const queueRef = useRef<string[]>([]);
+  const runRef = useRef<(text: string) => void>(() => {});
+  const composingRef = useRef(false);
 
   /* ------------------------------------------------------------------ */
   /* state mirrors                                                       */
@@ -223,6 +227,9 @@ export function AgentScreen({
           const el = agentRef.current;
           if (el) el.state = "idle";
         }
+
+        const next = queueRef.current.shift();
+        if (next !== undefined) runRef.current(next);
       }, 1200);
       timersRef.current.push(timer);
     },
@@ -259,12 +266,8 @@ export function AgentScreen({
     ];
   }, [clearTimers, transition]);
 
-  const run = useCallback(
-    (raw: string) => {
-      const text = raw.trim();
-      if (!text) return;
-      if (runStateRef.current !== "idle") return;
-
+  const runNow = useCallback(
+    (text: string) => {
       setLastPrompt(text);
 
       const userId = idRef.current++;
@@ -292,7 +295,27 @@ export function AgentScreen({
     [clearTimers, scheduleCalmRun],
   );
 
+  const run = useCallback(
+    (raw: string) => {
+      const text = raw.trim();
+      if (!text) return;
+
+      if (runStateRef.current !== "idle") {
+        if (queueRef.current.length < MAX_QUEUE) queueRef.current.push(text);
+        return;
+      }
+
+      runNow(text);
+    },
+    [runNow],
+  );
+
+  useEffect(() => {
+    runRef.current = run;
+  }, [run]);
+
   const clearConversation = useCallback(() => {
+    queueRef.current = [];
     setMessages([]);
     addNotification("对话已清空");
     if (modeRef.current === "loud") {
@@ -331,6 +354,7 @@ export function AgentScreen({
     return () => {
       clearTimers();
       stopStreaming();
+      queueRef.current = [];
       stopFx();
     };
   }, [clearTimers, stopStreaming]);
@@ -409,12 +433,24 @@ export function AgentScreen({
       setNotifications([]);
     };
 
+    /* Composer IME guard: swallow the Enter that confirms a composition so
+       the vendored send handler on the inner input never fires. */
+    const composerShadow = composerEl?.shadowRoot ?? null;
+    const handleComposerKeyDown = (event: Event) => {
+      if (!(event instanceof KeyboardEvent)) return;
+      if (event.key === "Enter" && (event.isComposing || event.keyCode === 229)) {
+        event.stopPropagation();
+      }
+    };
+    composerShadow?.addEventListener("keydown", handleComposerKeyDown, { capture: true });
+
     composerEl?.addEventListener("send", handleSend);
     agentEl?.addEventListener("statechange", handleAgentState);
     commandEl?.addEventListener("execute", handleExecute);
     notifyEl?.addEventListener("clear", handleClear);
 
     return () => {
+      composerShadow?.removeEventListener("keydown", handleComposerKeyDown, { capture: true });
       composerEl?.removeEventListener("send", handleSend);
       agentEl?.removeEventListener("statechange", handleAgentState);
       commandEl?.removeEventListener("execute", handleExecute);
@@ -496,8 +532,9 @@ export function AgentScreen({
               className="mt-auto flex items-center gap-2"
               onSubmit={(event) => {
                 event.preventDefault();
+                if (composingRef.current) return;
                 const text = inputValue.trim();
-                if (!text || runStateRef.current !== "idle") return;
+                if (!text) return;
                 setInputValue("");
                 run(text);
               }}
@@ -507,6 +544,12 @@ export function AgentScreen({
                 placeholder="给 Agent 发消息"
                 value={inputValue}
                 onChange={(event) => setInputValue(event.target.value)}
+                onCompositionStart={() => {
+                  composingRef.current = true;
+                }}
+                onCompositionEnd={() => {
+                  composingRef.current = false;
+                }}
                 className="h-11 min-w-0 flex-1 rounded-[8px] border border-border bg-surface-inset px-3 text-base md:text-sm"
               />
               <Button type="submit" variant="brand" className="h-11">
