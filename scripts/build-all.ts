@@ -529,11 +529,11 @@ function injectSkulletAll(): number {
 }
 
 /**
- * Emit Cloudflare Build Output Specification (.cloudflare/output/v0/) for assets-only
+ * Emit Cloudflare Build Output Specification (.cloudflare/output/v1/) for assets-only
  * Workers Static Assets deployment via `cf deploy --prebuilt`.
  */
 function emitCloudflareOutput() {
-  const cfOut = join(ROOT, ".cloudflare", "output", "v0")
+  const cfOut = join(ROOT, ".cloudflare", "output", "v1")
   const workerDir = join(cfOut, "workers", "default")
   const assetsDir = join(workerDir, "assets")
   rmSync(join(ROOT, ".cloudflare", "output"), { recursive: true, force: true })
@@ -612,7 +612,7 @@ function main() {
   const skel = injectSkulletAll()
   console.log(`[build-all] skullet skeleton injected into ${skel} html file(s)`)
   emitCloudflareOutput()
-  console.log(`[build-all] emitted .cloudflare/output/v0/ for cf deploy --prebuilt`)
+  console.log(`[build-all] emitted .cloudflare/output/v1/ for cf deploy --prebuilt`)
   console.log(`\n[build-all] wrote dist/index.html + dist/demos.json + robots.txt + sitemap.xml with ${demos.length} demos: ${demos.map((d) => d.slug).join(", ")}`)
   if (failed.length) {
     // Fail the deploy rather than silently shipping a site with missing demos.

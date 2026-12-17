@@ -2,7 +2,7 @@
 # Root deploy build for the single Cloudflare Worker (xbm -> li.yishan.app).
 # Ensures a Bun that can read the apps' bun.lock files, then runs build-all.ts,
 # which builds every apps/<slug>/ into ./dist/<slug>/, writes ./dist/index.html,
-# and emits .cloudflare/output/v0/ for `cf deploy --prebuilt`.
+# and emits .cloudflare/output/v1/ for `cf deploy --prebuilt`.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

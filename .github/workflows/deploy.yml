@@ -31,10 +31,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node 22 (for cf CLI)
+      - name: Setup Node 24 (for cf CLI)
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -53,7 +53,7 @@ jobs:
         run: bash scripts/build-all.sh
 
       - name: Install cf CLI
-        run: npm install -g cf
+        run: npm install -g cf@1.1.0
 
       - name: Deploy to Cloudflare Workers Static Assets
         env:
