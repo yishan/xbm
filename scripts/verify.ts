@@ -66,6 +66,7 @@ export const DRIVES: Record<string, Drive> = {
   "ui-perspective-shots": { feature: "switch the camera preset to Columns", steps: [{ css: 'role=radio[name="Columns"]' }], expectText: /59°/ },
   "heatwave": { feature: "open 大屏热度 and start a new batch", steps: [{ role: "tab", name: "大屏热度" }, { role: "button", name: "新批次" }], expectText: /批次 #\d+ 已生成/ },
   "living-ascii": { feature: "pick the Gale preset on the 调参台", steps: [{ css: '[role="radio"]:has-text("Gale")' }], expectText: /1\.80/ },
+  "sakuga-vfx": { feature: "open the Agent 面板 and switch 模式 to 安静", steps: [{ role: "tab", name: "Agent 面板" }, { css: 'role=radio[name="安静"]' }], expectText: /空闲/ },
 }
 
 // ---------- sensitive-info scan ----------

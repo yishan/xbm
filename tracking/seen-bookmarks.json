@@ -553,6 +553,19 @@
       "folder": "unfiled",
       "built": "2026-12-13",
       "why": "Yishan approved the living-ascii pick: a 调参台 to drop in an image and tune the strands and glyphs, plus a 展屏待机 screen that turns sample-data hall images and text marks into idle loops for exhibit screens, with PNG and WebM export."
+    },
+    {
+      "id": "2122088829565698218",
+      "title": "sakuga-vfx — ordinary UI controls that react like anime key animation: springs squash and overshoot while one canvas throws drawn smoke, impact bursts, debris cubes and brushed manga SFX words",
+      "url": "https://x.com/crtvTeknologist/status/2122088829565698218",
+      "author": "@crtvTeknologist",
+      "date": "2026-11-15",
+      "tech": "Vite + React 19 + Tailwind v4; 12 sakuga-vfx web components vendored verbatim (MIT, notice kept) and driven through SakugaFX.tune and its clock; components written with DeepSeek (deepseek-flash) via aider",
+      "repo": "https://github.com/finktheartist/sakuga-vfx",
+      "slug": "sakuga-vfx",
+      "folder": "unfiled",
+      "built": "2026-12-16",
+      "why": "Yishan approved the sakuga-vfx pick: a 调参台 with eight controls and a deck for intensity, spring, SFX, palette and slow motion, plus an Agent 面板 that runs composer, agent status, command palette and notifications through a fake 示例数据 agent run with a 安静 / 热血 comparison."
     }
   ],
   "skipped": []
