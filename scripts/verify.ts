@@ -170,7 +170,7 @@ async function verify(browser: Browser, slug: string, dir: string): Promise<Stat
   const errors: string[] = []
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message.split("\n")[0]}`))
   page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(`console: ${m.text().slice(0, 200)}`))
-  page.on("response", (r) => r.status() >= 400 && !r.url().includes("/_vercel/insights/") && errors.push(`http ${r.status()}: ${r.url().replace(base!, "")}`))
+  page.on("response", (r) => r.status() >= 400 && !r.url().includes("/_vercel/insights/") && !r.url().includes("cloudflareinsights.com") && errors.push(`http ${r.status()}: ${r.url().replace(base!, "")}`))
   let bodyText = ""
   try {
     // doctor

@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "bash scripts/build-all.sh",
+    "deploy": "cf deploy --prebuilt",
+    "deploy:dry-run": "cf deploy --prebuilt --dry-run",
     "shoot": "bun scripts/shoot.ts"
   },
   "devDependencies": {

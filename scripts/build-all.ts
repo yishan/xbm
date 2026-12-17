@@ -20,7 +20,7 @@
  * release date). Each top-level HTML page of that demo gets a small fixed "更新记录" panel (bottom-right,
  * injectUpdateLog), the index card shows the latest update, and dist/demos.json includes `built` + `updates`.
  *
- * Used by the root vercel.json (via scripts/build-all.sh). Run locally with:
+ * Used by Cloudflare Workers deployment (via scripts/build-all.sh + `cf deploy --prebuilt`). Run locally with:
  *   bash scripts/build-all.sh            # all apps
  *   bash scripts/build-all.sh obsidian-ui  # only some apps (index still lists built ones)
  */
@@ -31,6 +31,10 @@ const ROOT = resolve(import.meta.dir, "..")
 const APPS = join(ROOT, "apps")
 const OUT = join(ROOT, "dist")
 const SITE = "https://li.yishan.app"
+const SITE_NAME = "XG Experiments"
+const HOME_TITLE = "XG Experiments — 开源前端与 AI 交互在线实验室 | Yishan"
+const HOME_DESC = "精选 GitHub 与 X 社区优质 MIT 开源项目，提供零配置本地部署与在线交互体验。涵盖 UI 组件实验、文档排版、图像算法与 AI 交互工具，持续更新中。"
+const HOME_KEYWORDS = "XG Experiments, 开源项目在线体验, MIT 开源工具, 前端交互实验室, UI 组件 Demo, AI 交互实验, GitHub 精选, Yishan"
 
 type Update = { date: string; version?: string; changes?: string }
 type Demo = { slug: string; name: string; description: string; thumb: string | null; thumbDark: string | null; date: string | null; updates: Update[] }
@@ -156,12 +160,10 @@ function buildApp(slug: string): boolean {
  * Self-contained "← XG Experiments" pill injected before </body> of every built demo page.
  * target="_top" so it also leaves the app when a page is shown in an iframe (answer-me-with-html).
  * `all:initial` shields it from app CSS (Tailwind preflight, global `a` styles, …).
+ * Note: Analytics is handled automatically by Cloudflare Web Analytics (auto-install on the yishan.app zone).
  */
-/** Vercel Web Analytics (enable it in the Vercel project's Analytics tab; no-op until then). */
-const ANALYTICS_SNIPPET = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>`
-
 const HOME_LINK_ID = "xbm-home-link"
-const HOME_LINK_SNIPPET = `<style id="${HOME_LINK_ID}-style">#${HOME_LINK_ID}{all:initial;position:fixed;z-index:2147483000;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;box-sizing:border-box;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid #3f3f46;background:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.2);color:#e4e4e7;font:500 12px/16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;text-decoration:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease-out,color .15s ease-out,opacity .15s ease-out}#${HOME_LINK_ID}::after{content:"";position:absolute;inset:-8px -4px}#${HOME_LINK_ID}:hover,#${HOME_LINK_ID}:focus-visible{color:#fafafa;background:#27272a}#${HOME_LINK_ID}:focus-visible{outline:2px solid #a1a1aa;outline-offset:2px}#${HOME_LINK_ID} .xbm-hl-t{all:unset;margin-left:.5ch}@media (max-width:479.98px){#${HOME_LINK_ID}{width:32px;min-height:32px;padding:0;justify-content:center;opacity:.72;font-size:14px}#${HOME_LINK_ID}::after{inset:-6px}#${HOME_LINK_ID}:hover,#${HOME_LINK_ID}:focus-visible,#${HOME_LINK_ID}:active{opacity:1}#${HOME_LINK_ID} .xbm-hl-t{display:none}}@media print{#${HOME_LINK_ID}{display:none!important}}</style><a id="${HOME_LINK_ID}" href="${SITE}/" target="_top" title="All demos · li.yishan.app" aria-label="Back to XG Experiments"><span aria-hidden="true">←</span><span class="xbm-hl-t">XG Experiments</span></a>${ANALYTICS_SNIPPET}`
+const HOME_LINK_SNIPPET = `<style id="${HOME_LINK_ID}-style">#${HOME_LINK_ID}{all:initial;position:fixed;z-index:2147483000;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;box-sizing:border-box;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid #3f3f46;background:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.2);color:#e4e4e7;font:500 12px/16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;text-decoration:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease-out,color .15s ease-out,opacity .15s ease-out}#${HOME_LINK_ID}::after{content:"";position:absolute;inset:-8px -4px}#${HOME_LINK_ID}:hover,#${HOME_LINK_ID}:focus-visible{color:#fafafa;background:#27272a}#${HOME_LINK_ID}:focus-visible{outline:2px solid #a1a1aa;outline-offset:2px}#${HOME_LINK_ID} .xbm-hl-t{all:unset;margin-left:.5ch}@media (max-width:479.98px){#${HOME_LINK_ID}{width:32px;min-height:32px;padding:0;justify-content:center;opacity:.72;font-size:14px}#${HOME_LINK_ID}::after{inset:-6px}#${HOME_LINK_ID}:hover,#${HOME_LINK_ID}:focus-visible,#${HOME_LINK_ID}:active{opacity:1}#${HOME_LINK_ID} .xbm-hl-t{display:none}}@media print{#${HOME_LINK_ID}{display:none!important}}</style><a id="${HOME_LINK_ID}" href="${SITE}/" target="_top" title="All demos · li.yishan.app" aria-label="Back to XG Experiments"><span aria-hidden="true">←</span><span class="xbm-hl-t">XG Experiments</span></a>`
 
 function htmlFiles(dir: string): string[] {
   const out: string[] = []
@@ -232,7 +234,160 @@ function injectUpdateLog(slug: string, built: string | null, updates: Update[]):
   return n
 }
 
+function jsonLdTag(data: unknown, attr = ""): string {
+  const json = JSON.stringify(data).replace(/<\/script/gi, "<\\/script")
+  return `<script type="application/ld+json"${attr ? ` ${attr}` : ""}>${json}</script>`
+}
+
+function demoLastMod(d: Demo): string | null {
+  if (d.updates.length) return d.updates[d.updates.length - 1].date
+  return d.date
+}
+
+/**
+ * Inject non-destructive TDK, Open Graph, Twitter Card, canonical URL, and WebApplication JSON-LD
+ * into top-level HTML files of each built demo (idempotent via data-xbm-seo).
+ */
+function injectDemoMeta(demo: Demo): number {
+  let n = 0
+  const dir = join(OUT, demo.slug)
+  const fallbackDesc = `${demo.name} — 开源项目在线交互体验，来自 ${SITE_NAME}。`
+  const desc = demo.description || fallbackDesc
+  const imageUrl = demo.thumb ? `${SITE}${demo.thumb}` : null
+  const keywords = `${demo.name}, ${demo.slug}, 在线演示, 开源工具, MIT, ${SITE_NAME}`
+
+  for (const name of readdirSync(dir)) {
+    const file = join(dir, name)
+    if (!/\.html?$/i.test(name) || statSync(file).isDirectory()) continue
+    let html = readFileSync(file, "utf8")
+    if (html.includes("data-xbm-seo")) continue
+
+    const headIdx = html.toLowerCase().lastIndexOf("</head>")
+    if (headIdx < 0) continue
+
+    const pagePath = name.toLowerCase() === "index.html" ? `/${demo.slug}/` : `/${demo.slug}/${name}`
+    const pageUrl = `${SITE}${pagePath}`
+
+    let fullTitle = `${demo.name} — 在线体验 | ${SITE_NAME}`
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
+    if (titleMatch) {
+      const existing = titleMatch[1].replace(/\s+/g, " ").trim()
+      if (existing && existing.includes(SITE_NAME)) {
+        fullTitle = existing
+      } else {
+        const base = existing && !/^(vite|vite \+ react|vite \+ react \+ ts|react app|document)$/i.test(existing)
+          ? existing
+          : demo.name
+        fullTitle = `${base} — 在线体验 | ${SITE_NAME}`
+        html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title>${esc(fullTitle)}</title>`)
+      }
+    }
+
+    const tags: string[] = []
+    if (!titleMatch) tags.push(`<title>${esc(fullTitle)}</title>`)
+    if (!/<meta\s+[^>]*name=["']description["']/i.test(html)) {
+      tags.push(`<meta name="description" content="${esc(desc)}">`)
+    }
+    if (!/<meta\s+[^>]*name=["']keywords["']/i.test(html)) {
+      tags.push(`<meta name="keywords" content="${esc(keywords)}">`)
+    }
+    if (!/<link\s+[^>]*rel=["']canonical["']/i.test(html)) {
+      tags.push(`<link rel="canonical" href="${esc(pageUrl)}">`)
+    }
+    if (!/<meta\s+[^>]*property=["']og:type["']/i.test(html)) {
+      tags.push(`<meta property="og:type" content="website">`)
+    }
+    if (!/<meta\s+[^>]*property=["']og:site_name["']/i.test(html)) {
+      tags.push(`<meta property="og:site_name" content="${esc(SITE_NAME)}">`)
+    }
+    if (!/<meta\s+[^>]*property=["']og:url["']/i.test(html)) {
+      tags.push(`<meta property="og:url" content="${esc(pageUrl)}">`)
+    }
+    if (!/<meta\s+[^>]*property=["']og:title["']/i.test(html)) {
+      tags.push(`<meta property="og:title" content="${esc(fullTitle)}">`)
+    }
+    if (!/<meta\s+[^>]*property=["']og:description["']/i.test(html)) {
+      tags.push(`<meta property="og:description" content="${esc(desc)}">`)
+    }
+    if (imageUrl && !/<meta\s+[^>]*property=["']og:image["']/i.test(html)) {
+      tags.push(`<meta property="og:image" content="${esc(imageUrl)}">`)
+    }
+    if (!/<meta\s+[^>]*name=["']twitter:card["']/i.test(html)) {
+      tags.push(`<meta name="twitter:card" content="${imageUrl ? "summary_large_image" : "summary"}">`)
+    }
+    if (!/<meta\s+[^>]*name=["']twitter:title["']/i.test(html)) {
+      tags.push(`<meta name="twitter:title" content="${esc(fullTitle)}">`)
+    }
+    if (!/<meta\s+[^>]*name=["']twitter:description["']/i.test(html)) {
+      tags.push(`<meta name="twitter:description" content="${esc(desc)}">`)
+    }
+    if (imageUrl && !/<meta\s+[^>]*name=["']twitter:image["']/i.test(html)) {
+      tags.push(`<meta name="twitter:image" content="${esc(imageUrl)}">`)
+    }
+
+    const ld: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: demo.name,
+      description: desc,
+      url: pageUrl,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      isAccessibleForFree: true,
+      author: { "@type": "Person", name: "Yishan", url: "https://yishan.li" },
+    }
+    if (imageUrl) ld.image = imageUrl
+    if (demo.date) ld.datePublished = demo.date
+    const lastMod = demoLastMod(demo)
+    if (lastMod) ld.dateModified = lastMod
+    tags.push(jsonLdTag(ld, 'data-xbm-seo="1"'))
+
+    const nextHeadIdx = html.toLowerCase().lastIndexOf("</head>")
+    html = html.slice(0, nextHeadIdx) + tags.join("\n") + "\n" + html.slice(nextHeadIdx)
+    writeFileSync(file, html)
+    n++
+  }
+  return n
+}
+
+function robotsTxt(): string {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`
+}
+
+function sitemapXml(demos: Demo[]): string {
+  const latest = demos.map(demoLastMod).filter((d): d is string => Boolean(d)).sort().pop() ?? null
+  const urls = [
+    `  <url>\n    <loc>${SITE}/</loc>${latest ? `\n    <lastmod>${esc(latest)}</lastmod>` : ""}\n    <priority>1.0</priority>\n  </url>`,
+    ...demos.map((d) => {
+      const mod = demoLastMod(d)
+      return `  <url>\n    <loc>${SITE}/${esc(d.slug)}/</loc>${mod ? `\n    <lastmod>${esc(mod)}</lastmod>` : ""}\n    <priority>0.8</priority>\n  </url>`
+    }),
+  ].join("\n")
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+}
+
 function indexHtml(demos: Demo[]): string {
+  const ogThumb = demos.find((d) => d.thumb)?.thumb ?? null
+  const ogImage = ogThumb ? `${SITE}${ogThumb}` : null
+  const homeLd = jsonLdTag({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: HOME_TITLE,
+    description: HOME_DESC,
+    url: `${SITE}/`,
+    inLanguage: "zh-CN",
+    author: { "@type": "Person", name: "Yishan", url: "https://yishan.li" },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: demos.length,
+      itemListElement: demos.map((d, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: d.name,
+        url: `${SITE}/${d.slug}/`,
+      })),
+    },
+  })
   const cards = demos
     .map((d) => {
       const img = d.thumb
@@ -255,13 +410,29 @@ function indexHtml(demos: Demo[]): string {
     })
     .join("\n")
   return `<!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XG Experiments</title>
-<meta name="description" content="XG Experiments — 来自 X 书签和 GitHub 星标的技术 demo，每个 demo 一个路径。">
+<title>${esc(HOME_TITLE)}</title>
+<meta name="description" content="${esc(HOME_DESC)}">
+<meta name="keywords" content="${esc(HOME_KEYWORDS)}">
+<meta name="author" content="Yishan">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="${SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:url" content="${SITE}/">
+<meta property="og:title" content="${esc(HOME_TITLE)}">
+<meta property="og:description" content="${esc(HOME_DESC)}">
+${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">` : ""}
+<meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}">
+<meta name="twitter:title" content="${esc(HOME_TITLE)}">
+<meta name="twitter:description" content="${esc(HOME_DESC)}">
+${ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}">` : ""}
+${homeLd}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='11' font-weight='700' fill='%23fafafa' text-anchor='middle'%3EXGE%3C/text%3E%3C/svg%3E">
 <style>
   :root { color-scheme: light dark; --bg:#fafafa; --card:#ffffff; --line:#e4e4e7; --line-hover:#a1a1aa; --ph:#f4f4f5; --fg:#18181b; --mute:#52525b; --dim:#71717a; }
@@ -308,7 +479,6 @@ ${cards}
   </ul>
   <footer>${demos.length} demos · source: <a href="https://github.com/yishan/xbm">github.com/yishan/xbm</a> · by <a href="https://yishan.li" title="Yishan — 产品 &amp; 用户体验设计">yishan.li</a></footer>
 </main>
-${ANALYTICS_SNIPPET}
 </body>
 </html>
 `
@@ -360,6 +530,38 @@ function injectSkulletAll(): number {
   return n
 }
 
+/**
+ * Emit Cloudflare Build Output Specification (.cloudflare/output/v0/) for assets-only
+ * Workers Static Assets deployment via `cf deploy --prebuilt`.
+ */
+function emitCloudflareOutput() {
+  const cfOut = join(ROOT, ".cloudflare", "output", "v0")
+  const workerDir = join(cfOut, "workers", "default")
+  const assetsDir = join(workerDir, "assets")
+  rmSync(join(ROOT, ".cloudflare", "output"), { recursive: true, force: true })
+  mkdirSync(assetsDir, { recursive: true })
+  writeFileSync(
+    join(cfOut, "config.json"),
+    JSON.stringify({ buildContext: { isPreview: false } }, null, 2) + "\n",
+  )
+  writeFileSync(
+    join(workerDir, "worker.config.json"),
+    JSON.stringify(
+      {
+        name: "xbm",
+        compatibilityDate: "2026-09-25",
+        domains: ["li.yishan.app"],
+        assets: {
+          htmlHandling: "force-trailing-slash",
+        },
+      },
+      null,
+      2,
+    ) + "\n",
+  )
+  cpSync(OUT, assetsDir, { recursive: true })
+}
+
 function main() {
   const only = new Set(process.argv.slice(2))
   const slugs = readdirSync(APPS)
@@ -398,15 +600,22 @@ function main() {
     if (!date) console.warn(`[build-all] ${slug}: no "built" date in tracking/seen-bookmarks.json — listed last, hidden on yishan.li`)
     const ups = updates.get(slug) ?? []
     if (ups.length) console.log(`[build-all] ${slug}: ${ups.length} update record(s), panel in ${injectUpdateLog(slug, date, ups)} html file(s)`)
-    demos.push({ slug, ...readMeta(dir, slug), thumb, thumbDark, date, updates: ups })
+    const demo: Demo = { slug, ...readMeta(dir, slug), thumb, thumbDark, date, updates: ups }
+    const seoCount = injectDemoMeta(demo)
+    console.log(`[build-all] ${slug}: injected SEO meta into ${seoCount} html file(s)`)
+    demos.push(demo)
   }
 
   demos.sort(byDateDesc)
   writeFileSync(join(OUT, "index.html"), indexHtml(demos))
   writeFileSync(join(OUT, "demos.json"), demosJson(demos))
+  writeFileSync(join(OUT, "robots.txt"), robotsTxt())
+  writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(demos))
   const skel = injectSkulletAll()
   console.log(`[build-all] skullet skeleton injected into ${skel} html file(s)`)
-  console.log(`\n[build-all] wrote dist/index.html + dist/demos.json with ${demos.length} demos: ${demos.map((d) => d.slug).join(", ")}`)
+  emitCloudflareOutput()
+  console.log(`[build-all] emitted .cloudflare/output/v0/ for cf deploy --prebuilt`)
+  console.log(`\n[build-all] wrote dist/index.html + dist/demos.json + robots.txt + sitemap.xml with ${demos.length} demos: ${demos.map((d) => d.slug).join(", ")}`)
   if (failed.length) {
     // Fail the deploy rather than silently shipping a site with missing demos.
     console.error(`[build-all] FAILED: ${failed.join(", ")}`)

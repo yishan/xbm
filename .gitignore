@@ -1,5 +1,6 @@
 # Root deploy build output (scripts/build-all.sh)
 /dist
+/.cloudflare
 node_modules/
 
 # verify-xbm evidence + local-only denylist
