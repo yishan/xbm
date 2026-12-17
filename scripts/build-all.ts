@@ -191,9 +191,7 @@ function injectHomeLink(slug: string): number {
       console.log(`[build-all] ${slug}: no </body>, skipped home link in ${relative(OUT, file)}`)
       continue
     }
-    // am pages hash-lock script-src; drop the analytics scripts, keep the pill (style + anchor only).
-    const snippet = hasCspMeta(html) ? HOME_LINK_SNIPPET.replace(ANALYTICS_SNIPPET, "") : HOME_LINK_SNIPPET
-    writeFileSync(file, html.slice(0, i) + snippet + "\n" + html.slice(i))
+    writeFileSync(file, html.slice(0, i) + HOME_LINK_SNIPPET + "\n" + html.slice(i))
     n++
   }
   return n
