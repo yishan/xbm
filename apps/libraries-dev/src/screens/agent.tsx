@@ -506,14 +506,12 @@ export function AgentScreen({
     </div>
   );
 
-  const card = beaming ? (
-    <div data-beam className="min-w-0">
+  const card = (
+    <div data-beam={fx ? "" : undefined} className="min-w-0">
       <BorderBeam theme={theme} active={beaming}>
         {cardBody}
       </BorderBeam>
     </div>
-  ) : (
-    cardBody
   );
 
   return (

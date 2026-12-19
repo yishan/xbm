@@ -534,7 +534,7 @@ export function orbJsx(p: OrbParams): string {
   if (p.size !== d.size) attrs.push(prop("size", p.size));
   if (p.speed !== d.speed) attrs.push(prop("speed", num(p.speed)));
   if (p.color !== d.color) attrs.push(prop("color", p.color));
-  if (p.dots !== d.dots) attrs.push(prop("dots", num(p.dots)));
+  if (p.dots !== d.dots) attrs.push(prop("dots", Math.max(1, Math.round(10 * p.dots))));
   return openTag("ThinkingOrb", attrs, true);
 }
 
