@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.975 0.004 285);
+  --foreground: oklch(0.22 0.03 285);
+  --surface: oklch(0.955 0.006 285);
+  --surface-inset: oklch(1 0 0);
+  --surface-raised: oklch(0.925 0.008 285);
+  --border: oklch(0.22 0.03 285 / 0.1);
+  --muted-foreground: oklch(0.48 0.02 285);
+  --brand: oklch(0.3 0.08 285);
+  --brand-foreground: oklch(0.99 0 0);
+  --stage: oklch(0.995 0.002 285);
+  --ring: oklch(0.3 0.08 285 / 0.55);
+}
+
+.dark {
+  --background: oklch(0.16 0.012 285);
+  --foreground: oklch(0.96 0.006 285);
+  --surface: oklch(0.2 0.014 285);
+  --surface-inset: oklch(0.27 0.016 285);
+  --surface-raised: oklch(0.26 0.016 285);
+  --border: oklch(1 0 0 / 0.08);
+  --muted-foreground: oklch(0.72 0.02 285);
+  --brand: oklch(0.88 0.05 285);
+  --brand-foreground: oklch(0.18 0.02 285);
+  --stage: oklch(0.13 0.012 285);
+  --ring: oklch(0.9 0.04 285 / 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-stage: var(--stage);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+button,
+a,
+input,
+select,
+[role="radio"] {
+  touch-action: manipulation;
+}
+
+input[type="range"] {
+  accent-color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wordmark {
+  font-family: "Avenir Next", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+html.fx-paused [data-beam],
+html.fx-paused [data-beam]::before,
+html.fx-paused [data-beam]::after,
+html.fx-paused [data-beam] *,
+html.page-hidden [data-beam],
+html.page-hidden [data-beam]::before,
+html.page-hidden [data-beam]::after,
+html.page-hidden [data-beam] * {
+  animation-play-state: paused !important;
+}

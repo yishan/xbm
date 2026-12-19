@@ -566,6 +566,19 @@
       "folder": "unfiled",
       "built": "2026-12-16",
       "why": "Yishan approved the sakuga-vfx pick: a 调参台 with eight controls and a deck for intensity, spring, SFX, palette and slow motion, plus an Agent 面板 that runs composer, agent status, command palette and notifications through a fake 示例数据 agent run with a 安静 / 热血 comparison."
+    },
+    {
+      "id": "github-star-Jakubantalik-Libraries.dev",
+      "title": "Libraries.dev — seven React effect libraries for AI interfaces: border beam, thinking orbs, bot avatars, liquid gooey, voice glow, liquid metal and a pixel-mosaic image reveal",
+      "url": "https://github.com/Jakubantalik/Libraries.dev",
+      "author": "Jakub Antalik",
+      "date": "2026-12-15",
+      "tech": "Vite + React 19 + Tailwind v4; border-beam, thinking-orbs, bot-avatars, liquid-gooey, voice-glow, metal-fx, img-fx + three from npm (MIT, notice kept; metal-fx uses Apache-2.0 Paper Shaders); components written with DeepSeek (deepseek-flash) via aider",
+      "repo": "https://github.com/Jakubantalik/Libraries.dev",
+      "slug": "libraries-dev",
+      "folder": "unfiled",
+      "built": "2026-12-19",
+      "why": "Yishan approved the Libraries.dev pick: a 调参台 that switches across the seven effects with a live stage, a hand-tuning deck, Copy props and shareable URL state, plus an Agent 控制台 (示例数据) that combines all seven on an assistant surface with a 原版 / 特效 comparison."
     }
   ],
   "skipped": []
