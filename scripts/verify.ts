@@ -68,6 +68,7 @@ export const DRIVES: Record<string, Drive> = {
   "living-ascii": { feature: "pick the Gale preset on the 调参台", steps: [{ css: '[role="radio"]:has-text("Gale")' }], expectText: /1\.80/ },
   "sakuga-vfx": { feature: "open the Agent 面板 and switch 模式 to 安静", steps: [{ role: "tab", name: "Agent 面板" }, { css: 'role=radio[name="安静"]' }], expectText: /空闲/ },
   "libraries-dev": { feature: "open the Agent 控制台 and switch 模式 to 原版", steps: [{ role: "tab", name: "Agent 控制台" }, { css: 'role=radio[name="原版"]' }], expectText: /原版/ },
+  "geist-mono-highlight": { feature: "open 零 JS 实测 and toggle to // 单行注释", steps: [{ css: '[role="radio"]:has-text("零 JS 实测")' }, { css: '[role="radio"]:has-text("// 单行注释")' }], expectText: /语法 <span> 节点/ },
 }
 
 // ---------- sensitive-info scan ----------
