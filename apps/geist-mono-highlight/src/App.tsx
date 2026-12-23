@@ -27,7 +27,7 @@ const FOOTER_LINK =
   "underline decoration-border underline-offset-2 transition-colors duration-150 ease-out hover:text-foreground motion-reduce:transition-none";
 
 const TOGGLE_BUTTON =
-  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-border bg-surface-raised px-3 text-[13px] font-medium text-foreground shadow-[var(--shadow-raised)] transition-[transform,background-color,border-color,color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-[34px]";
+  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-border bg-surface-raised px-3 text-[13px] font-medium text-foreground shadow-[var(--shadow-raised)] transition-[transform,background-color,border-color,color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100";
 
 /* ============================================================
    URL 状态
