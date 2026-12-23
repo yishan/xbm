@@ -39,6 +39,9 @@ export const THEMES: ReadonlyArray<ThemeOption> = [
   { id: 6, label: "Mono" },
 ];
 
+/* Blend 开启时可取一位小数；关闭时对齐到整数主题块 */
+export const THEME_RANGE = { min: 0, max: 6 } as const;
+
 /* ---------- 调色板 ---------- */
 
 export const TINTS: ReadonlyArray<TintOption> = [
@@ -58,6 +61,87 @@ export function resolveFontPalette(
     ? `--gmh-blend-${tint}-${colorScheme}`
     : `--gmh-${tint}-${colorScheme}`;
 }
+
+/* ---------- CPAL 调色板颜色表 ----------
+   与 src/index.css 中的 @font-palette-values 一一对应。
+   角色顺序：0 comment / 1 string / 2 number / 3 keyword
+             4 operator / 5 function / 6 type / 7 default
+   6 个主题块共用同一组 8 色，共 48 项。
+*/
+
+type PaletteTintId = Exclude<TintId, "default">;
+
+const PALETTE_ROLE_COUNT = 8;
+const PALETTE_BLOCK_COUNT = 6;
+
+const PALETTE_COLORS: Record<PaletteTintId, Record<ColorScheme, ReadonlyArray<string>>> = {
+  amber: {
+    light: [
+      "oklch(0.55 0.04 70)",
+      "oklch(0.52 0.14 45)",
+      "oklch(0.48 0.16 25)",
+      "oklch(0.45 0.15 55)",
+      "oklch(0.50 0.12 70)",
+      "oklch(0.42 0.12 60)",
+      "oklch(0.40 0.13 85)",
+      "oklch(0.25 0.02 60)",
+    ],
+    dark: [
+      "oklch(0.62 0.04 70)",
+      "oklch(0.80 0.13 70)",
+      "oklch(0.78 0.14 40)",
+      "oklch(0.85 0.15 85)",
+      "oklch(0.75 0.10 70)",
+      "oklch(0.82 0.12 60)",
+      "oklch(0.88 0.12 95)",
+      "oklch(0.92 0.02 85)",
+    ],
+  },
+  jade: {
+    light: [
+      "oklch(0.55 0.03 170)",
+      "oklch(0.48 0.12 165)",
+      "oklch(0.50 0.14 185)",
+      "oklch(0.42 0.11 160)",
+      "oklch(0.50 0.10 175)",
+      "oklch(0.44 0.11 170)",
+      "oklch(0.40 0.10 155)",
+      "oklch(0.25 0.02 170)",
+    ],
+    dark: [
+      "oklch(0.64 0.03 170)",
+      "oklch(0.80 0.12 160)",
+      "oklch(0.82 0.13 185)",
+      "oklch(0.86 0.13 150)",
+      "oklch(0.76 0.10 175)",
+      "oklch(0.82 0.11 168)",
+      "oklch(0.86 0.10 155)",
+      "oklch(0.93 0.02 160)",
+    ],
+  },
+  vermilion: {
+    light: [
+      "oklch(0.56 0.03 40)",
+      "oklch(0.50 0.16 30)",
+      "oklch(0.48 0.17 20)",
+      "oklch(0.45 0.17 35)",
+      "oklch(0.52 0.14 30)",
+      "oklch(0.44 0.15 40)",
+      "oklch(0.40 0.13 15)",
+      "oklch(0.24 0.02 40)",
+    ],
+    dark: [
+      "oklch(0.64 0.03 40)",
+      "oklch(0.80 0.14 45)",
+      "oklch(0.80 0.15 30)",
+      "oklch(0.86 0.14 35)",
+      "oklch(0.76 0.12 40)",
+      "oklch(0.83 0.13 50)",
+      "oklch(0.88 0.12 25)",
+      "oklch(0.92 0.02 85)",
+    ],
+  },
+};
 
 /* ---------- DPTH 轴 ---------- */
 
@@ -288,11 +372,31 @@ export function decodeStateFromHash(hash: string): Partial<LabState> {
   const params = new URLSearchParams(raw);
   const next: Partial<LabState> = {};
 
+  /* blend 先解析：决定 theme 是保留一位小数还是对齐到整数块 */
+  const blendRaw = params.get("blend");
+  let blendRequested: boolean | null = null;
+  if (blendRaw === "1" || blendRaw === "true") {
+    blendRequested = true;
+  } else if (blendRaw === "0" || blendRaw === "false") {
+    blendRequested = false;
+  }
+  if (blendRequested !== null) {
+    next.blend = blendRequested;
+  }
+
   const themeRaw = params.get("theme");
   if (themeRaw !== null && themeRaw.trim() !== "") {
-    const theme = Number(themeRaw);
-    if (Number.isInteger(theme) && theme >= 0 && theme <= 6) {
-      next.theme = theme as ThemeId;
+    const themeValue = Number(themeRaw);
+    if (Number.isFinite(themeValue)) {
+      const clamped = Math.min(
+        THEME_RANGE.max,
+        Math.max(THEME_RANGE.min, themeValue),
+      );
+      const normalized =
+        blendRequested === true
+          ? Math.round(clamped * 10) / 10
+          : Math.round(clamped);
+      next.theme = normalized as ThemeId;
     }
   }
 
@@ -312,13 +416,6 @@ export function decodeStateFromHash(hash: string): Partial<LabState> {
     }
   }
 
-  const blendRaw = params.get("blend");
-  if (blendRaw === "1" || blendRaw === "true") {
-    next.blend = true;
-  } else if (blendRaw === "0" || blendRaw === "false") {
-    next.blend = false;
-  }
-
   const presetRaw = params.get("preset");
   if (presetRaw !== null && PRESET_IDS.includes(presetRaw)) {
     next.preset = presetRaw as PresetId;
@@ -328,6 +425,41 @@ export function decodeStateFromHash(hash: string): Partial<LabState> {
 }
 
 /* ---------- CSS 片段生成 ---------- */
+
+function buildOverrideColors(roles: ReadonlyArray<string>): string {
+  const rows: string[] = [];
+
+  for (let block = 0; block < PALETTE_BLOCK_COUNT; block += 1) {
+    const entries = roles
+      .map((color, role) => `${block * PALETTE_ROLE_COUNT + role} ${color}`)
+      .join(", ");
+    rows.push(`    ${entries}`);
+  }
+
+  return `${rows.join(",\n")};`;
+}
+
+function buildFontPaletteRule(
+  tint: PaletteTintId,
+  colorScheme: ColorScheme,
+  blend: boolean,
+): string {
+  const paletteName = resolveFontPalette(tint, colorScheme, blend);
+  const family = blend
+    ? "Geist Mono Highlight Blend"
+    : "Geist Mono Highlight";
+  const basePalette = colorScheme === "light" ? 0 : 1;
+  const roles = PALETTE_COLORS[tint][colorScheme];
+
+  return [
+    `@font-palette-values ${paletteName} {`,
+    `  font-family: "${family}";`,
+    `  base-palette: ${basePalette};`,
+    "  override-colors:",
+    buildOverrideColors(roles),
+    "}",
+  ].join("\n");
+}
 
 export function buildCssSnippet(state: LabState, colorScheme: ColorScheme): string {
   const family = state.blend
@@ -355,6 +487,16 @@ export function buildCssSnippet(state: LabState, colorScheme: ColorScheme): stri
     "/* 示例数据：由 Geist Mono Highlight 实验台生成 */",
     ...fontFace,
     "",
+  ];
+
+  if (state.tint !== "default") {
+    lines.push(
+      buildFontPaletteRule(state.tint, colorScheme, state.blend),
+      "",
+    );
+  }
+
+  lines.push(
     "pre, code {",
     `  font-family: "${family}";`,
     `  font-variation-settings: "THME" ${state.theme}, "DPTH" ${state.depth};`,
@@ -362,14 +504,7 @@ export function buildCssSnippet(state: LabState, colorScheme: ColorScheme): stri
     "  font-synthesis: none;",
     "  font-kerning: none;",
     "}",
-  ];
-
-  if (state.tint !== "default") {
-    lines.push(
-      "",
-      `/* 调色板 ${palette} 的 @font-palette-values 规则需一并复制 */`,
-    );
-  }
+  );
 
   return lines.join("\n");
 }

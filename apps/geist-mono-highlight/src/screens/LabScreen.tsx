@@ -51,8 +51,9 @@ const STAGE_TEXTAREA =
 const STAGE_HEIGHT = "h-[340px] sm:h-[420px] lg:h-[560px]";
 const COMPARE_HEIGHT = "h-[240px] sm:h-[320px] lg:h-[500px]";
 
+/* 触控目标：所有视口一律 >= 44px */
 const CHIP_BASE =
-  "inline-flex min-h-[44px] select-none items-center justify-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium tabular-nums transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-[34px]";
+  "inline-flex min-h-[44px] select-none items-center justify-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium tabular-nums transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100";
 /* 中性墨色选中态：洋红只留给唯一主操作「复制 CSS」 */
 const CHIP_SELECTED = "border-transparent bg-foreground text-background";
 const CHIP_IDLE =

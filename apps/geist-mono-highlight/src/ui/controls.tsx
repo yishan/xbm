@@ -16,8 +16,8 @@ const FOCUS_RING =
 const PRESS_FEEDBACK =
   "active:scale-[0.96] motion-reduce:active:scale-100 motion-reduce:transition-none";
 
-/* 触控目标：移动端 >= 44px，sm 起收紧到 34px */
-const TOUCH_TARGET = "min-h-[44px] sm:min-h-[34px]";
+/* 触控目标：所有视口一律 >= 44px（平板与横屏手机不做收紧） */
+const TOUCH_TARGET = "min-h-[44px]";
 
 /* 显式属性过渡，绝不用 transition-all */
 const CONTROL_TRANSITION =
