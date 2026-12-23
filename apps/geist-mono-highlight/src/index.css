@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Geist Mono Highlight — 设计令牌
+   ============================================================ */
+
+:root {
+  --bg: oklch(0.985 0.004 85);
+  --surface: oklch(0.996 0.002 85);
+  --surface-inset: oklch(0.958 0.005 85);
+  --surface-raised: oklch(1 0 0);
+  --stage: oklch(0.998 0.001 85);
+  --fg: oklch(0.18 0.006 260);
+  --fg-muted: oklch(0.45 0.008 260);
+  --border: oklch(0.18 0.006 260 / 0.10);
+  --border-strong: oklch(0.18 0.006 260 / 0.18);
+  --accent: oklch(0.52 0.17 355);
+  --accent-fg: oklch(0.99 0 0);
+  --ring: oklch(0.18 0.006 260 / 0.45);
+  --border-hairline: 1px;
+  --shadow-raised: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.05), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+  --shadow-raised-hover: 0 0 0 1px rgb(0 0 0 / 0.09), 0 2px 5px rgb(0 0 0 / 0.06), 0 6px 14px -4px rgb(0 0 0 / 0.08);
+  --scrollbar-thumb: oklch(0.18 0.006 260 / 0.22);
+  --scrollbar-thumb-hover: oklch(0.18 0.006 260 / 0.36);
+  color-scheme: light;
+}
+
+@media (min-resolution: 192dpi) {
+  :root {
+    --border-hairline: 0.5px;
+  }
+}
+
+.dark {
+  --bg: oklch(0.135 0.005 260);
+  --surface: oklch(0.17 0.006 260);
+  --surface-inset: oklch(0.115 0.004 260);
+  --surface-raised: oklch(0.20 0.006 260);
+  --stage: oklch(0.10 0.004 260);
+  --fg: oklch(0.94 0.004 85);
+  --fg-muted: oklch(0.68 0.008 260);
+  --border: oklch(0.94 0.004 85 / 0.11);
+  --border-strong: oklch(0.94 0.004 85 / 0.20);
+  --accent: oklch(0.71 0.16 355);
+  --accent-fg: oklch(0.12 0.005 260);
+  --ring: oklch(0.94 0.004 85 / 0.55);
+  --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.09);
+  --shadow-raised-hover: 0 0 0 1px rgb(255 255 255 / 0.15);
+  --scrollbar-thumb: oklch(0.94 0.004 85 / 0.22);
+  --scrollbar-thumb-hover: oklch(0.94 0.004 85 / 0.40);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-raised: var(--surface-raised);
+  --color-stage: var(--stage);
+  --color-foreground: var(--fg);
+  --color-muted-foreground: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+/* ============================================================
+   基础样式
+   ============================================================ */
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    background-color: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Geist Variable", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+  }
+
+  /* 去掉 300ms 点击延迟，触摸反馈即时 */
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+
+  /* 柔和的中性暖墨选区：语法彩字仍保持清晰可读 */
+  ::selection {
+    background-color: oklch(0.18 0.006 260 / 0.16);
+    color: inherit;
+  }
+
+  html.dark ::selection {
+    background-color: oklch(0.94 0.004 85 / 0.24);
+    color: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* 主题切换期间彻底关闭过渡，避免整页颜色渐变 */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   字体调色板覆盖（OHLC / COLRv1 font-palette）
+   CPAL 索引结构：6 个主题块 × 8 个角色
+   role: 0 comment / 1 string / 2 number / 3 keyword
+         4 operator / 5 function / 6 type / 7 default
+   索引 = 主题块 × 8 + 角色，共 48 项，全部覆盖
+   ============================================================ */
+
+/* --- 琥珀暖墨 · 浅色 --- */
+@font-palette-values --gmh-amber-light {
+  font-family: "Geist Mono Highlight";
+  base-palette: 0;
+  override-colors:
+    0 oklch(0.55 0.04 70), 1 oklch(0.52 0.14 45), 2 oklch(0.48 0.16 25), 3 oklch(0.45 0.15 55), 4 oklch(0.50 0.12 70), 5 oklch(0.42 0.12 60), 6 oklch(0.40 0.13 85), 7 oklch(0.25 0.02 60),
+    8 oklch(0.55 0.04 70), 9 oklch(0.52 0.14 45), 10 oklch(0.48 0.16 25), 11 oklch(0.45 0.15 55), 12 oklch(0.50 0.12 70), 13 oklch(0.42 0.12 60), 14 oklch(0.40 0.13 85), 15 oklch(0.25 0.02 60),
+    16 oklch(0.55 0.04 70), 17 oklch(0.52 0.14 45), 18 oklch(0.48 0.16 25), 19 oklch(0.45 0.15 55), 20 oklch(0.50 0.12 70), 21 oklch(0.42 0.12 60), 22 oklch(0.40 0.13 85), 23 oklch(0.25 0.02 60),
+    24 oklch(0.55 0.04 70), 25 oklch(0.52 0.14 45), 26 oklch(0.48 0.16 25), 27 oklch(0.45 0.15 55), 28 oklch(0.50 0.12 70), 29 oklch(0.42 0.12 60), 30 oklch(0.40 0.13 85), 31 oklch(0.25 0.02 60),
+    32 oklch(0.55 0.04 70), 33 oklch(0.52 0.14 45), 34 oklch(0.48 0.16 25), 35 oklch(0.45 0.15 55), 36 oklch(0.50 0.12 70), 37 oklch(0.42 0.12 60), 38 oklch(0.40 0.13 85), 39 oklch(0.25 0.02 60),
+    40 oklch(0.55 0.04 70), 41 oklch(0.52 0.14 45), 42 oklch(0.48 0.16 25), 43 oklch(0.45 0.15 55), 44 oklch(0.50 0.12 70), 45 oklch(0.42 0.12 60), 46 oklch(0.40 0.13 85), 47 oklch(0.25 0.02 60);
+}
+
+/* --- 琥珀暖墨 · 深色 --- */
+@font-palette-values --gmh-amber-dark {
+  font-family: "Geist Mono Highlight";
+  base-palette: 1;
+  override-colors:
+    0 oklch(0.62 0.04 70), 1 oklch(0.80 0.13 70), 2 oklch(0.78 0.14 40), 3 oklch(0.85 0.15 85), 4 oklch(0.75 0.10 70), 5 oklch(0.82 0.12 60), 6 oklch(0.88 0.12 95), 7 oklch(0.92 0.02 85),
+    8 oklch(0.62 0.04 70), 9 oklch(0.80 0.13 70), 10 oklch(0.78 0.14 40), 11 oklch(0.85 0.15 85), 12 oklch(0.75 0.10 70), 13 oklch(0.82 0.12 60), 14 oklch(0.88 0.12 95), 15 oklch(0.92 0.02 85),
+    16 oklch(0.62 0.04 70), 17 oklch(0.80 0.13 70), 18 oklch(0.78 0.14 40), 19 oklch(0.85 0.15 85), 20 oklch(0.75 0.10 70), 21 oklch(0.82 0.12 60), 22 oklch(0.88 0.12 95), 23 oklch(0.92 0.02 85),
+    24 oklch(0.62 0.04 70), 25 oklch(0.80 0.13 70), 26 oklch(0.78 0.14 40), 27 oklch(0.85 0.15 85), 28 oklch(0.75 0.10 70), 29 oklch(0.82 0.12 60), 30 oklch(0.88 0.12 95), 31 oklch(0.92 0.02 85),
+    32 oklch(0.62 0.04 70), 33 oklch(0.80 0.13 70), 34 oklch(0.78 0.14 40), 35 oklch(0.85 0.15 85), 36 oklch(0.75 0.10 70), 37 oklch(0.82 0.12 60), 38 oklch(0.88 0.12 95), 39 oklch(0.92 0.02 85),
+    40 oklch(0.62 0.04 70), 41 oklch(0.80 0.13 70), 42 oklch(0.78 0.14 40), 43 oklch(0.85 0.15 85), 44 oklch(0.75 0.10 70), 45 oklch(0.82 0.12 60), 46 oklch(0.88 0.12 95), 47 oklch(0.92 0.02 85);
+}
+
+/* --- 琥珀暖墨 · Blend 家族 · 浅色 --- */
+@font-palette-values --gmh-blend-amber-light {
+  font-family: "Geist Mono Highlight Blend";
+  base-palette: 0;
+  override-colors:
+    0 oklch(0.55 0.04 70), 1 oklch(0.52 0.14 45), 2 oklch(0.48 0.16 25), 3 oklch(0.45 0.15 55), 4 oklch(0.50 0.12 70), 5 oklch(0.42 0.12 60), 6 oklch(0.40 0.13 85), 7 oklch(0.25 0.02 60),
+    8 oklch(0.55 0.04 70), 9 oklch(0.52 0.14 45), 10 oklch(0.48 0.16 25), 11 oklch(0.45 0.15 55), 12 oklch(0.50 0.12 70), 13 oklch(0.42 0.12 60), 14 oklch(0.40 0.13 85), 15 oklch(0.25 0.02 60),
+    16 oklch(0.55 0.04 70), 17 oklch(0.52 0.14 45), 18 oklch(0.48 0.16 25), 19 oklch(0.45 0.15 55), 20 oklch(0.50 0.12 70), 21 oklch(0.42 0.12 60), 22 oklch(0.40 0.13 85), 23 oklch(0.25 0.02 60),
+    24 oklch(0.55 0.04 70), 25 oklch(0.52 0.14 45), 26 oklch(0.48 0.16 25), 27 oklch(0.45 0.15 55), 28 oklch(0.50 0.12 70), 29 oklch(0.42 0.12 60), 30 oklch(0.40 0.13 85), 31 oklch(0.25 0.02 60),
+    32 oklch(0.55 0.04 70), 33 oklch(0.52 0.14 45), 34 oklch(0.48 0.16 25), 35 oklch(0.45 0.15 55), 36 oklch(0.50 0.12 70), 37 oklch(0.42 0.12 60), 38 oklch(0.40 0.13 85), 39 oklch(0.25 0.02 60),
+    40 oklch(0.55 0.04 70), 41 oklch(0.52 0.14 45), 42 oklch(0.48 0.16 25), 43 oklch(0.45 0.15 55), 44 oklch(0.50 0.12 70), 45 oklch(0.42 0.12 60), 46 oklch(0.40 0.13 85), 47 oklch(0.25 0.02 60);
+}
+
+/* --- 琥珀暖墨 · Blend 家族 · 深色 --- */
+@font-palette-values --gmh-blend-amber-dark {
+  font-family: "Geist Mono Highlight Blend";
+  base-palette: 1;
+  override-colors:
+    0 oklch(0.62 0.04 70), 1 oklch(0.80 0.13 70), 2 oklch(0.78 0.14 40), 3 oklch(0.85 0.15 85), 4 oklch(0.75 0.10 70), 5 oklch(0.82 0.12 60), 6 oklch(0.88 0.12 95), 7 oklch(0.92 0.02 85),
+    8 oklch(0.62 0.04 70), 9 oklch(0.80 0.13 70), 10 oklch(0.78 0.14 40), 11 oklch(0.85 0.15 85), 12 oklch(0.75 0.10 70), 13 oklch(0.82 0.12 60), 14 oklch(0.88 0.12 95), 15 oklch(0.92 0.02 85),
+    16 oklch(0.62 0.04 70), 17 oklch(0.80 0.13 70), 18 oklch(0.78 0.14 40), 19 oklch(0.85 0.15 85), 20 oklch(0.75 0.10 70), 21 oklch(0.82 0.12 60), 22 oklch(0.88 0.12 95), 23 oklch(0.92 0.02 85),
+    24 oklch(0.62 0.04 70), 25 oklch(0.80 0.13 70), 26 oklch(0.78 0.14 40), 27 oklch(0.85 0.15 85), 28 oklch(0.75 0.10 70), 29 oklch(0.82 0.12 60), 30 oklch(0.88 0.12 95), 31 oklch(0.92 0.02 85),
+    32 oklch(0.62 0.04 70), 33 oklch(0.80 0.13 70), 34 oklch(0.78 0.14 40), 35 oklch(0.85 0.15 85), 36 oklch(0.75 0.10 70), 37 oklch(0.82 0.12 60), 38 oklch(0.88 0.12 95), 39 oklch(0.92 0.02 85),
+    40 oklch(0.62 0.04 70), 41 oklch(0.80 0.13 70), 42 oklch(0.78 0.14 40), 43 oklch(0.85 0.15 85), 44 oklch(0.75 0.10 70), 45 oklch(0.82 0.12 60), 46 oklch(0.88 0.12 95), 47 oklch(0.92 0.02 85);
+}
+
+/* --- 青瓷墨绿 · 浅色 --- */
+@font-palette-values --gmh-jade-light {
+  font-family: "Geist Mono Highlight";
+  base-palette: 0;
+  override-colors:
+    0 oklch(0.55 0.03 170), 1 oklch(0.48 0.12 165), 2 oklch(0.50 0.14 185), 3 oklch(0.42 0.11 160), 4 oklch(0.50 0.10 175), 5 oklch(0.44 0.11 170), 6 oklch(0.40 0.10 155), 7 oklch(0.25 0.02 170),
+    8 oklch(0.55 0.03 170), 9 oklch(0.48 0.12 165), 10 oklch(0.50 0.14 185), 11 oklch(0.42 0.11 160), 12 oklch(0.50 0.10 175), 13 oklch(0.44 0.11 170), 14 oklch(0.40 0.10 155), 15 oklch(0.25 0.02 170),
+    16 oklch(0.55 0.03 170), 17 oklch(0.48 0.12 165), 18 oklch(0.50 0.14 185), 19 oklch(0.42 0.11 160), 20 oklch(0.50 0.10 175), 21 oklch(0.44 0.11 170), 22 oklch(0.40 0.10 155), 23 oklch(0.25 0.02 170),
+    24 oklch(0.55 0.03 170), 25 oklch(0.48 0.12 165), 26 oklch(0.50 0.14 185), 27 oklch(0.42 0.11 160), 28 oklch(0.50 0.10 175), 29 oklch(0.44 0.11 170), 30 oklch(0.40 0.10 155), 31 oklch(0.25 0.02 170),
+    32 oklch(0.55 0.03 170), 33 oklch(0.48 0.12 165), 34 oklch(0.50 0.14 185), 35 oklch(0.42 0.11 160), 36 oklch(0.50 0.10 175), 37 oklch(0.44 0.11 170), 38 oklch(0.40 0.10 155), 39 oklch(0.25 0.02 170),
+    40 oklch(0.55 0.03 170), 41 oklch(0.48 0.12 165), 42 oklch(0.50 0.14 185), 43 oklch(0.42 0.11 160), 44 oklch(0.50 0.10 175), 45 oklch(0.44 0.11 170), 46 oklch(0.40 0.10 155), 47 oklch(0.25 0.02 170);
+}
+
+/* --- 青瓷墨绿 · 深色 --- */
+@font-palette-values --gmh-jade-dark {
+  font-family: "Geist Mono Highlight";
+  base-palette: 1;
+  override-colors:
+    0 oklch(0.64 0.03 170), 1 oklch(0.80 0.12 160), 2 oklch(0.82 0.13 185), 3 oklch(0.86 0.13 150), 4 oklch(0.76 0.10 175), 5 oklch(0.82 0.11 168), 6 oklch(0.86 0.10 155), 7 oklch(0.93 0.02 160),
+    8 oklch(0.64 0.03 170), 9 oklch(0.80 0.12 160), 10 oklch(0.82 0.13 185), 11 oklch(0.86 0.13 150), 12 oklch(0.76 0.10 175), 13 oklch(0.82 0.11 168), 14 oklch(0.86 0.10 155), 15 oklch(0.93 0.02 160),
+    16 oklch(0.64 0.03 170), 17 oklch(0.80 0.12 160), 18 oklch(0.82 0.13 185), 19 oklch(0.86 0.13 150), 20 oklch(0.76 0.10 175), 21 oklch(0.82 0.11 168), 22 oklch(0.86 0.10 155), 23 oklch(0.93 0.02 160),
+    24 oklch(0.64 0.03 170), 25 oklch(0.80 0.12 160), 26 oklch(0.82 0.13 185), 27 oklch(0.86 0.13 150), 28 oklch(0.76 0.10 175), 29 oklch(0.82 0.11 168), 30 oklch(0.86 0.10 155), 31 oklch(0.93 0.02 160),
+    32 oklch(0.64 0.03 170), 33 oklch(0.80 0.12 160), 34 oklch(0.82 0.13 185), 35 oklch(0.86 0.13 150), 36 oklch(0.76 0.10 175), 37 oklch(0.82 0.11 168), 38 oklch(0.86 0.10 155), 39 oklch(0.93 0.02 160),
+    40 oklch(0.64 0.03 170), 41 oklch(0.80 0.12 160), 42 oklch(0.82 0.13 185), 43 oklch(0.86 0.13 150), 44 oklch(0.76 0.10 175), 45 oklch(0.82 0.11 168), 46 oklch(0.86 0.10 155), 47 oklch(0.93 0.02 160);
+}
+
+/* --- 青瓷墨绿 · Blend 家族 · 浅色 --- */
+@font-palette-values --gmh-blend-jade-light {
+  font-family: "Geist Mono Highlight Blend";
+  base-palette: 0;
+  override-colors:
+    0 oklch(0.55 0.03 170), 1 oklch(0.48 0.12 165), 2 oklch(0.50 0.14 185), 3 oklch(0.42 0.11 160), 4 oklch(0.50 0.10 175), 5 oklch(0.44 0.11 170), 6 oklch(0.40 0.10 155), 7 oklch(0.25 0.02 170),
+    8 oklch(0.55 0.03 170), 9 oklch(0.48 0.12 165), 10 oklch(0.50 0.14 185), 11 oklch(0.42 0.11 160), 12 oklch(0.50 0.10 175), 13 oklch(0.44 0.11 170), 14 oklch(0.40 0.10 155), 15 oklch(0.25 0.02 170),
+    16 oklch(0.55 0.03 170), 17 oklch(0.48 0.12 165), 18 oklch(0.50 0.14 185), 19 oklch(0.42 0.11 160), 20 oklch(0.50 0.10 175), 21 oklch(0.44 0.11 170), 22 oklch(0.40 0.10 155), 23 oklch(0.25 0.02 170),
+    24 oklch(0.55 0.03 170), 25 oklch(0.48 0.12 165), 26 oklch(0.50 0.14 185), 27 oklch(0.42 0.11 160), 28 oklch(0.50 0.10 175), 29 oklch(0.44 0.11 170), 30 oklch(0.40 0.10 155), 31 oklch(0.25 0.02 170),
+    32 oklch(0.55 0.03 170), 33 oklch(0.48 0.12 165), 34 oklch(0.50 0.14 185), 35 oklch(0.42 0.11 160), 36 oklch(0.50 0.10 175), 37 oklch(0.44 0.11 170), 38 oklch(0.40 0.10 155), 39 oklch(0.25 0.02 170),
+    40 oklch(0.55 0.03 170), 41 oklch(0.48 0.12 165), 42 oklch(0.50 0.14 185), 43 oklch(0.42 0.11 160), 44 oklch(0.50 0.10 175), 45 oklch(0.44 0.11 170), 46 oklch(0.40 0.10 155), 47 oklch(0.25 0.02 170);
+}
+
+/* --- 青瓷墨绿 · Blend 家族 · 深色 --- */
+@font-palette-values --gmh-blend-jade-dark {
+  font-family: "Geist Mono Highlight Blend";
+  base-palette: 1;
+  override-colors:
+    0 oklch(0.64 0.03 170), 1 oklch(0.80 0.12 160), 2 oklch(0.82 0.13 185), 3 oklch(0.86 0.13 150), 4 oklch(0.76 0.10 175), 5 oklch(0.82 0.11 168), 6 oklch(0.86 0.10 155), 7 oklch(0.93 0.02 160),
+    8 oklch(0.64 0.03 170), 9 oklch(0.80 0.12 160), 10 oklch(0.82 0.13 185), 11 oklch(0.86 0.13 150), 12 oklch(0.76 0.10 175), 13 oklch(0.82 0.11 168), 14 oklch(0.86 0.10 155), 15 oklch(0.93 0.02 160),
+    16 oklch(0.64 0.03 170), 17 oklch(0.80 0.12 160), 18 oklch(0.82 0.13 185), 19 oklch(0.86 0.13 150), 20 oklch(0.76 0.10 175), 21 oklch(0.82 0.11 168), 22 oklch(0.86 0.10 155), 23 oklch(0.93 0.02 160),
+    24 oklch(0.64 0.03 170), 25 oklch(0.80 0.12 160), 26 oklch(0.82 0.13 185), 27 oklch(0.86 0.13 150), 28 oklch(0.76 0.10 175), 29 oklch(0.82 0.11 168), 30 oklch(0.86 0.10 155), 31 oklch(0.93 0.02 160),
+    32 oklch(0.64 0.03 170), 33 oklch(0.80 0.12 160), 34 oklch(0.82 0.13 185), 35 oklch(0.86 0.13 150), 36 oklch(0.76 0.10 175), 37 oklch(0.82 0.11 168), 38 oklch(0.86 0.10 155), 39 oklch(0.93 0.02 160),
+    40 oklch(0.64 0.03 170), 41 oklch(0.80 0.12 160), 42 oklch(0.82 0.13 185), 43 oklch(0.86 0.13 150), 44 oklch(0.76 0.10 175), 45 oklch(0.82 0.11 168), 46 oklch(0.86 0.10 155), 47 oklch(0.93 0.02 160);
+}
+
+/* --- 朱砂印版 · 浅色 --- */
+@font-palette-values --gmh-vermilion-light {
+  font-family: "Geist Mono Highlight";
+  base-palette: 0;
+  override-colors:
+    0 oklch(0.56 0.03 40), 1 oklch(0.50 0.16 30), 2 oklch(0.48 0.17 20), 3 oklch(0.45 0.17 35), 4 oklch(0.52 0.14 30), 5 oklch(0.44 0.15 40), 6 oklch(0.40 0.13 15), 7 oklch(0.24 0.02 40),
+    8 oklch(0.56 0.03 40), 9 oklch(0.50 0.16 30), 10 oklch(0.48 0.17 20), 11 oklch(0.45 0.17 35), 12 oklch(0.52 0.14 30), 13 oklch(0.44 0.15 40), 14 oklch(0.40 0.13 15), 15 oklch(0.24 0.02 40),
+    16 oklch(0.56 0.03 40), 17 oklch(0.50 0.16 30), 18 oklch(0.48 0.17 20), 19 oklch(0.45 0.17 35), 20 oklch(0.52 0.14 30), 21 oklch(0.44 0.15 40), 22 oklch(0.40 0.13 15), 23 oklch(0.24 0.02 40),
+    24 oklch(0.56 0.03 40), 25 oklch(0.50 0.16 30), 26 oklch(0.48 0.17 20), 27 oklch(0.45 0.17 35), 28 oklch(0.52 0.14 30), 29 oklch(0.44 0.15 40), 30 oklch(0.40 0.13 15), 31 oklch(0.24 0.02 40),
+    32 oklch(0.56 0.03 40), 33 oklch(0.50 0.16 30), 34 oklch(0.48 0.17 20), 35 oklch(0.45 0.17 35), 36 oklch(0.52 0.14 30), 37 oklch(0.44 0.15 40), 38 oklch(0.40 0.13 15), 39 oklch(0.24 0.02 40),
+    40 oklch(0.56 0.03 40), 41 oklch(0.50 0.16 30), 42 oklch(0.48 0.17 20), 43 oklch(0.45 0.17 35), 44 oklch(0.52 0.14 30), 45 oklch(0.44 0.15 40), 46 oklch(0.40 0.13 15), 47 oklch(0.24 0.02 40);
+}
+
+/* --- 朱砂印版 · 深色 --- */
+@font-palette-values --gmh-vermilion-dark {
+  font-family: "Geist Mono Highlight";
+  base-palette: 1;
+  override-colors:
+    0 oklch(0.64 0.03 40), 1 oklch(0.80 0.14 45), 2 oklch(0.80 0.15 30), 3 oklch(0.86 0.14 35), 4 oklch(0.76 0.12 40), 5 oklch(0.83 0.13 50), 6 oklch(0.88 0.12 25), 7 oklch(0.92 0.02 85),
+    8 oklch(0.64 0.03 40), 9 oklch(0.80 0.14 45), 10 oklch(0.80 0.15 30), 11 oklch(0.86 0.14 35), 12 oklch(0.76 0.12 40), 13 oklch(0.83 0.13 50), 14 oklch(0.88 0.12 25), 15 oklch(0.92 0.02 85),
+    16 oklch(0.64 0.03 40), 17 oklch(0.80 0.14 45), 18 oklch(0.80 0.15 30), 19 oklch(0.86 0.14 35), 20 oklch(0.76 0.12 40), 21 oklch(0.83 0.13 50), 22 oklch(0.88 0.12 25), 23 oklch(0.92 0.02 85),
+    24 oklch(0.64 0.03 40), 25 oklch(0.80 0.14 45), 26 oklch(0.80 0.15 30), 27 oklch(0.86 0.14 35), 28 oklch(0.76 0.12 40), 29 oklch(0.83 0.13 50), 30 oklch(0.88 0.12 25), 31 oklch(0.92 0.02 85),
+    32 oklch(0.64 0.03 40), 33 oklch(0.80 0.14 45), 34 oklch(0.80 0.15 30), 35 oklch(0.86 0.14 35), 36 oklch(0.76 0.12 40), 37 oklch(0.83 0.13 50), 38 oklch(0.88 0.12 25), 39 oklch(0.92 0.02 85),
+    40 oklch(0.64 0.03 40), 41 oklch(0.80 0.14 45), 42 oklch(0.80 0.15 30), 43 oklch(0.86 0.14 35), 44 oklch(0.76 0.12 40), 45 oklch(0.83 0.13 50), 46 oklch(0.88 0.12 25), 47 oklch(0.92 0.02 85);
+}
+
+/* --- 朱砂印版 · Blend 家族 · 浅色 --- */
+@font-palette-values --gmh-blend-vermilion-light {
+  font-family: "Geist Mono Highlight Blend";
+  base-palette: 0;
+  override-colors:
+    0 oklch(0.56 0.03 40), 1 oklch(0.50 0.16 30), 2 oklch(0.48 0.17 20), 3 oklch(0.45 0.17 35), 4 oklch(0.52 0.14 30), 5 oklch(0.44 0.15 40), 6 oklch(0.40 0.13 15), 7 oklch(0.24 0.02 40),
+    8 oklch(0.56 0.03 40), 9 oklch(0.50 0.16 30), 10 oklch(0.48 0.17 20), 11 oklch(0.45 0.17 35), 12 oklch(0.52 0.14 30), 13 oklch(0.44 0.15 40), 14 oklch(0.40 0.13 15), 15 oklch(0.24 0.02 40),
+    16 oklch(0.56 0.03 40), 17 oklch(0.50 0.16 30), 18 oklch(0.48 0.17 20), 19 oklch(0.45 0.17 35), 20 oklch(0.52 0.14 30), 21 oklch(0.44 0.15 40), 22 oklch(0.40 0.13 15), 23 oklch(0.24 0.02 40),
+    24 oklch(0.56 0.03 40), 25 oklch(0.50 0.16 30), 26 oklch(0.48 0.17 20), 27 oklch(0.45 0.17 35), 28 oklch(0.52 0.14 30), 29 oklch(0.44 0.15 40), 30 oklch(0.40 0.13 15), 31 oklch(0.24 0.02 40),
+    32 oklch(0.56 0.03 40), 33 oklch(0.50 0.16 30), 34 oklch(0.48 0.17 20), 35 oklch(0.45 0.17 35), 36 oklch(0.52 0.14 30), 37 oklch(0.44 0.15 40), 38 oklch(0.40 0.13 15), 39 oklch(0.24 0.02 40),
+    40 oklch(0.56 0.03 40), 41 oklch(0.50 0.16 30), 42 oklch(0.48 0.17 20), 43 oklch(0.45 0.17 35), 44 oklch(0.52 0.14 30), 45 oklch(0.44 0.15 40), 46 oklch(0.40 0.13 15), 47 oklch(0.24 0.02 40);
+}
+
+/* --- 朱砂印版 · Blend 家族 · 深色 --- */
+@font-palette-values --gmh-blend-vermilion-dark {
+  font-family: "Geist Mono Highlight Blend";
+  base-palette: 1;
+  override-colors:
+    0 oklch(0.64 0.03 40), 1 oklch(0.80 0.14 45), 2 oklch(0.80 0.15 30), 3 oklch(0.86 0.14 35), 4 oklch(0.76 0.12 40), 5 oklch(0.83 0.13 50), 6 oklch(0.88 0.12 25), 7 oklch(0.92 0.02 85),
+    8 oklch(0.64 0.03 40), 9 oklch(0.80 0.14 45), 10 oklch(0.80 0.15 30), 11 oklch(0.86 0.14 35), 12 oklch(0.76 0.12 40), 13 oklch(0.83 0.13 50), 14 oklch(0.88 0.12 25), 15 oklch(0.92 0.02 85),
+    16 oklch(0.64 0.03 40), 17 oklch(0.80 0.14 45), 18 oklch(0.80 0.15 30), 19 oklch(0.86 0.14 35), 20 oklch(0.76 0.12 40), 21 oklch(0.83 0.13 50), 22 oklch(0.88 0.12 25), 23 oklch(0.92 0.02 85),
+    24 oklch(0.64 0.03 40), 25 oklch(0.80 0.14 45), 26 oklch(0.80 0.15 30), 27 oklch(0.86 0.14 35), 28 oklch(0.76 0.12 40), 29 oklch(0.83 0.13 50), 30 oklch(0.88 0.12 25), 31 oklch(0.92 0.02 85),
+    32 oklch(0.64 0.03 40), 33 oklch(0.80 0.14 45), 34 oklch(0.80 0.15 30), 35 oklch(0.86 0.14 35), 36 oklch(0.76 0.12 40), 37 oklch(0.83 0.13 50), 38 oklch(0.88 0.12 25), 39 oklch(0.92 0.02 85),
+    40 oklch(0.64 0.03 40), 41 oklch(0.80 0.14 45), 42 oklch(0.80 0.15 30), 43 oklch(0.86 0.14 35), 44 oklch(0.76 0.12 40), 45 oklch(0.83 0.13 50), 46 oklch(0.88 0.12 25), 47 oklch(0.92 0.02 85);
+}
+
+/* ============================================================
+   样张辅助类
+   ============================================================ */
+
+/* 代码输入区字号：移动端至少 16px（避免 iOS 聚焦缩放），桌面用 --gmh-size */
+.gmh-code-input {
+  font-size: max(16px, var(--gmh-size, 15px));
+}
+
+@media (min-width: 768px) {
+  .gmh-code-input {
+    font-size: var(--gmh-size, 15px);
+  }
+}
+
+/* 0.6em 字符网格：极淡的竖线，用于样张校对 */
+.gmh-proof-grid {
+  --gmh-grid-line: color-mix(in oklab, var(--fg) 4%, transparent);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--gmh-grid-line) 0 1px,
+    transparent 1px 0.6em
+  );
+}
+
+/* 样张角标：10px 发丝定位刻线，18% 前墨色，四角套准，不拦截指针事件 */
+.gmh-proof-frame {
+  position: relative;
+}
+
+.gmh-proof-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  --gmh-tick: color-mix(in oklab, var(--fg) 18%, transparent);
+  background-image:
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick)),
+    linear-gradient(var(--gmh-tick), var(--gmh-tick));
+  background-repeat: no-repeat;
+  background-size:
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px;
+  background-position:
+    left top,
+    left top,
+    right top,
+    right top,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
+}
+
+/* 局部滚动条：仅作用于代码输入区与标本 <pre>，绝不接管整页滚动条 */
+.gmh-code-input,
+.gmh-specimen {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.gmh-code-input::-webkit-scrollbar,
+.gmh-specimen::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.gmh-code-input::-webkit-scrollbar-track,
+.gmh-specimen::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gmh-code-input::-webkit-scrollbar-thumb,
+.gmh-specimen::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: var(--scrollbar-thumb);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gmh-code-input::-webkit-scrollbar-thumb:hover,
+  .gmh-specimen::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* 自定义范围滑块 */
+.gmh-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .gmh-slider {
+    height: 44px;
+  }
+}
+
+.gmh-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-inset);
+}
+
+.gmh-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-inset);
+}
+
+/* 滑块拇指使用中性前墨色：彩字舞台才是主角，控件不抢色 */
+.gmh-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--fg);
+  border: var(--border-hairline) solid var(--border-strong);
+  box-shadow: var(--shadow-raised);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.gmh-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--fg);
+  border: var(--border-hairline) solid var(--border-strong);
+  box-shadow: var(--shadow-raised);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.gmh-slider:active::-webkit-slider-thumb {
+  transform: scale(0.96);
+}
+
+.gmh-slider:active::-moz-range-thumb {
+  transform: scale(0.96);
+}
+
+.gmh-slider:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.gmh-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmh-slider::-webkit-slider-thumb,
+  .gmh-slider::-moz-range-thumb {
+    transition: none;
+  }
+
+  .gmh-slider:active::-webkit-slider-thumb,
+  .gmh-slider:active::-moz-range-thumb {
+    transform: none;
+  }
+}

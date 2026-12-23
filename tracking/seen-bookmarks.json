@@ -579,6 +579,19 @@
       "folder": "unfiled",
       "built": "2026-12-19",
       "why": "Yishan approved the Libraries.dev pick: a 调参台 that switches across the seven effects with a live stage, a hand-tuning deck, Copy props and shareable URL state, plus an Agent 控制台 (示例数据) that combines all seven on an assistant surface with a 原版 / 特效 comparison."
+    },
+    {
+      "id": "2135014212271550877",
+      "title": "Geist Mono Highlight — experimental OpenType / COLRv1 variable color font compiling a compressed gpu-lexer model directly into Geist Mono for zero-JS, zero-span syntax highlighting on native <textarea> and <code>",
+      "url": "https://x.com/shuding/status/2135014212271550877",
+      "author": "@shuding",
+      "date": "2026-12-21",
+      "tech": "Vite + React 19 + Tailwind v4; self-hosted GeistMonoHighlight.woff2 and GeistMonoHighlight-Blend.woff2 (SIL OFL-1.1 + MIT gpu-lexer notices kept in THIRD_PARTY_LICENSE); all src/ code written with DeepSeek (deepseek-flash) via aider",
+      "repo": "https://github.com/vercel-labs/gpu-lexer",
+      "slug": "geist-mono-highlight",
+      "folder": "unfiled",
+      "built": "2026-12-23",
+      "why": "Yishan approved the Geist Mono Highlight pick: a 调参台 for live native <textarea> editing with THME (discrete 0–6 & COLRv1 Blend 0.0–6.0), DPTH (0–100 + monochrome depth-only), custom @font-palette-values tints, plain Geist Mono comparison, CSS copy & URL share, plus a 零 JS 实测 spec sheet proving 0 syntax <span>s with all 6 themes + depth comparison and approx-lexer stress tests (all 示例数据)."
     }
   ],
   "skipped": []
