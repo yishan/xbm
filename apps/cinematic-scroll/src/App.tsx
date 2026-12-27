@@ -337,8 +337,8 @@ export default function App() {
     apiRef.current?.setDir(playingRef.current === -1 ? 0 : -1);
   }, []);
 
-  const jumpToChapter = useCallback((tau: number) => {
-    apiRef.current?.jumpTo(tauToProgress(tau), false);
+  const jumpToChapter = useCallback((tau: number, instant: boolean) => {
+    apiRef.current?.jumpTo(tauToProgress(tau), instant);
   }, []);
 
   const scrubStart = useCallback(() => {

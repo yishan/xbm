@@ -14,7 +14,7 @@ export interface DeckProps {
   onScrubStart: () => void;
   onScrubEnd: () => void;
   onScrub: (p: number) => void;
-  onJumpChapter: (tau: number) => void;
+  onJumpChapter: (tau: number, instant: boolean) => void;
 }
 
 function IconReverse() {
@@ -122,7 +122,7 @@ export function Deck({
             type="button"
             className="chip"
             aria-current={chapter === c.id ? "step" : undefined}
-            onClick={() => onJumpChapter(c.tau)}
+            onClick={(e) => onJumpChapter(c.tau, e.detail === 0)}
           >
             {c.label}
           </button>
