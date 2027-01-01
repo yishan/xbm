@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   Agent 风险地图 — design tokens
+   Every color is OKLCH. No raw hex anywhere.
+   Light mode = cartographic paper ground; .dark = obsidian slate.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Font stacks ------------------------------------------------------ */
+  --font-stack-sans:
+    'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    system-ui, sans-serif;
+  --font-stack-mono:
+    'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Surfaces ---------------------------------------------------------
+     Warm alabaster ground (L ~ 0.975) with a paper-white card layer. */
+  --bg-canvas: oklch(0.975 0.006 85);
+  --bg-surface: oklch(0.992 0.004 85);
+  --bg-surface-2: oklch(0.955 0.008 85);
+  --bg-subtle: oklch(0.935 0.010 85);
+
+  /* ---- Text inks (each >= 4.5:1 on --bg-surface) ------------------------ */
+  --ink-1: oklch(0.235 0.012 260);
+  --ink-2: oklch(0.385 0.012 260);
+  --ink-3: oklch(0.470 0.010 260);
+
+  /* ---- Hairlines & borders --------------------------------------------- */
+  --border-hairline: 1px;
+  --border-color: oklch(0.880 0.008 85);
+  --border-strong: oklch(0.800 0.010 85);
+
+  /* ---- Elevation: layered translucent shadows --------------------------- */
+  --elevation-raised:
+    0 1px 1px oklch(0.320 0.020 260 / 0.05),
+    0 2px 6px oklch(0.320 0.020 260 / 0.07),
+    0 10px 24px oklch(0.320 0.020 260 / 0.06);
+  --elevation-raised-hover:
+    0 1px 2px oklch(0.320 0.020 260 / 0.07),
+    0 4px 12px oklch(0.320 0.020 260 / 0.10),
+    0 16px 36px oklch(0.320 0.020 260 / 0.09);
+
+  /* ---- Semantic risk tiers ---------------------------------------------
+     Ordered by reversibility: 已阻断 -> 秒级撤销 -> 备份恢复 -> 永久不可逆 */
+  --tier-blocked: oklch(0.430 0.020 255);
+  --tier-blocked-bg: oklch(0.940 0.010 255);
+
+  --tier-undo: oklch(0.430 0.085 168);
+  --tier-undo-bg: oklch(0.940 0.030 168);
+
+  --tier-backup: oklch(0.440 0.090 74);
+  --tier-backup-bg: oklch(0.945 0.038 80);
+
+  --tier-irreversible: oklch(0.430 0.150 27);
+  --tier-irreversible-bg: oklch(0.940 0.035 27);
+
+  /* ---- Accent: cartographic cobalt ink --------------------------------- */
+  --accent: oklch(0.430 0.125 258);
+  --accent-bg: oklch(0.940 0.030 258);
+
+  /* ---- Radii (nested radius = outer radius - padding) ------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-inner: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+/* ============================================================================
+   Dark mode — obsidian slate ground (L ~ 0.145)
+   ============================================================================ */
+
+.dark {
+  color-scheme: dark;
+
+  /* ---- Surfaces --------------------------------------------------------- */
+  --bg-canvas: oklch(0.145 0.010 260);
+  --bg-surface: oklch(0.185 0.011 260);
+  --bg-surface-2: oklch(0.225 0.013 260);
+  --bg-subtle: oklch(0.260 0.014 260);
+
+  /* ---- Text inks -------------------------------------------------------- */
+  --ink-1: oklch(0.965 0.004 260);
+  --ink-2: oklch(0.820 0.008 260);
+  --ink-3: oklch(0.700 0.010 260);
+
+  /* ---- Borders ---------------------------------------------------------- */
+  --border-color: oklch(0.260 0.013 260);
+  --border-strong: oklch(0.340 0.015 260);
+
+  /* ---- Elevation collapses to a single 1px white ring ------------------- */
+  --elevation-raised: 0 0 0 1px rgb(255 255 255 / 0.09);
+  --elevation-raised-hover: 0 0 0 1px rgb(255 255 255 / 0.16);
+
+  /* ---- Semantic risk tiers --------------------------------------------- */
+  --tier-blocked: oklch(0.800 0.020 255);
+  --tier-blocked-bg: oklch(0.260 0.012 255);
+
+  --tier-undo: oklch(0.830 0.100 168);
+  --tier-undo-bg: oklch(0.270 0.040 168);
+
+  --tier-backup: oklch(0.840 0.110 80);
+  --tier-backup-bg: oklch(0.280 0.045 80);
+
+  --tier-irreversible: oklch(0.800 0.130 27);
+  --tier-irreversible-bg: oklch(0.280 0.055 27);
+
+  /* ---- Accent ----------------------------------------------------------- */
+  --accent: oklch(0.800 0.110 258);
+  --accent-bg: oklch(0.270 0.050 258);
+}
+
+/* Hairline borders render as a true 0.5px line on 2x+ displays (192dpi). */
+@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+  :root {
+    --border-hairline: 0.5px;
+  }
+}
+
+/* ============================================================================
+   Tailwind theme mapping
+   `inline` keeps the var() reference in the generated utility so that .dark
+   flips every color without any per-component dark: variants.
+   ============================================================================ */
+
+@theme inline {
+  /* Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-2);
+  --color-subtle: var(--bg-subtle);
+
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --color-line: var(--border-color);
+  --color-line-strong: var(--border-strong);
+
+  --color-tier-blocked: var(--tier-blocked);
+  --color-tier-blocked-bg: var(--tier-blocked-bg);
+  --color-tier-undo: var(--tier-undo);
+  --color-tier-undo-bg: var(--tier-undo-bg);
+  --color-tier-backup: var(--tier-backup);
+  --color-tier-backup-bg: var(--tier-backup-bg);
+  --color-tier-irreversible: var(--tier-irreversible);
+  --color-tier-irreversible-bg: var(--tier-irreversible-bg);
+
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+
+  /* Elevation */
+  --shadow-raised: var(--elevation-raised);
+  --shadow-raised-hover: var(--elevation-raised-hover);
+
+  /* Radii */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Fonts */
+  --font-sans: var(--font-stack-sans);
+  --font-mono: var(--font-stack-mono);
+}
+
+/* ============================================================================
+   Base layer
+   ============================================================================ */
+
+@layer base {
+  /* Tailwind v4 defaults border-color to currentColor; rein it in. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border-color);
+  }
+
+  html {
+    font-synthesis: none;
+    -webkit-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-family: var(--font-stack-sans);
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-1);
+    font-family: var(--font-stack-sans);
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    color: inherit;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-stack-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keep native controls on-theme. */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--accent-bg);
+    color: var(--ink-1);
+  }
+}
+
+/* ============================================================================
+   Utilities
+   ============================================================================ */
+
+/* Numeric readouts, counters and metrics never jitter. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline border widths (width only — pair with border-line for color). */
+.hairline {
+  border-width: var(--border-hairline);
+}
+
+.hairline-t {
+  border-top-width: var(--border-hairline);
+}
+
+.hairline-r {
+  border-right-width: var(--border-hairline);
+}
+
+.hairline-b {
+  border-bottom-width: var(--border-hairline);
+}
+
+.hairline-l {
+  border-left-width: var(--border-hairline);
+}
+
+/* ============================================================================
+   Focus
+   ============================================================================ */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* SVG flow controls are <g>/<select> elements; give them an explicit ring. */
+.arm-flow-control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Motion
+   ============================================================================ */
+
+/* Transform + opacity only. Used for press / action ripples. */
+@keyframes arm-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Applied to <html> for the duration of a theme toggle so nothing animates. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

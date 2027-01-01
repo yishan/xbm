@@ -615,6 +615,18 @@
       "folder": "unfiled",
       "built": "2026-12-27",
       "why": "Yishan approved the Cinematic Scroll pick: a full-stage scroll choreography of glowing fibres rising into a fictional clean-energy grid dashboard (示例数据), with a timeline, chapter jumps, autoplay/reverse and hand-tuning controls."
+    },
+    {
+      "id": "2138610794182922432",
+      "title": "Agent 风险地图 — interactive cartographic deletion & blast-radius simulator inspired by @ozzyxs1a's agent permissions map",
+      "url": "https://x.com/ozzyxs1a/status/2138610794182922432",
+      "author": "@ozzyxs1a",
+      "date": "2026-12-31",
+      "tech": "Vite + React 19 + Tailwind v4; original SVG topographic blast-radius map & curved 4-column alluvial permission flow inspired by @ozzyxs1a; all src/ code and verify drive recipe written with DeepSeek (deepseek-flash) via aider",
+      "slug": "agent-risk-map",
+      "folder": "unfiled",
+      "built": "2027-01-01",
+      "why": "Yishan approved the Agent 风险地图 pick: a 风险地形图 with 5 zones × 3 reversibility contours (秒级撤销 / 备份恢复 / 永久不可逆), live blast-radius ripples, capability & guardrail toggles, 4 presets, and a 权限流向图 curved alluvial view with one-click unused high-risk revocation (all 示例数据)."
     }
   ],
   "skipped": []
