@@ -20,6 +20,7 @@ import type {
 
 export interface PermissionFlowMapProps {
   mapState: MapState;
+  autoApprove: boolean;
   selectedNodeId: string;
   selectNode: (nodeId: string, startSim?: boolean) => void;
   onRevokeAllUnused: () => void;
@@ -340,10 +341,11 @@ function strandOffsets(rows: readonly Row[], keyOf: (stages: NodeStages) => stri
  * 阶段推导（只读计算结果，不重复风险判定）
  * ------------------------------------------------------------------ */
 
-function policyStageOf(node: ComputedNode): PolicyStageId {
+function policyStageOf(node: ComputedNode, autoApprove: boolean): PolicyStageId {
   if (node.effectiveTier === "blocked") {
     return node.activeMitigations.includes("readOnlyCreds") ? "readonly" : "guardrail";
   }
+  if (node.reachable && autoApprove) return "auto";
   if (node.bypassedConfirm) return "auto";
   if (node.activeMitigations.length > 0) return "guardrail";
   return "manual";
@@ -353,9 +355,9 @@ function laneOf(capabilityId: CapabilityId): LaneId {
   return capabilityId === "autoApprove" ? "shell" : capabilityId;
 }
 
-function stageOf(node: ComputedNode): NodeStages {
+function stageOf(node: ComputedNode, autoApprove: boolean): NodeStages {
   return {
-    policy: policyStageOf(node),
+    policy: policyStageOf(node, autoApprove),
     lane: laneOf(node.capabilityId),
     zone: node.zoneId,
     tier: node.effectiveTier,
@@ -410,6 +412,7 @@ function TierGlyph({ tier, className }: { tier: ReversibilityTier; className?: s
 
 export function PermissionFlowMap({
   mapState,
+  autoApprove,
   selectedNodeId,
   selectNode,
   onRevokeAllUnused,
@@ -419,7 +422,10 @@ export function PermissionFlowMap({
 
   /* -------------------- 冲积带几何 -------------------- */
   const layoutNodes = useMemo<readonly LayoutNode[]>(() => {
-    const rows: Row[] = mapState.nodes.map((node) => ({ node, stages: stageOf(node) }));
+    const rows: Row[] = mapState.nodes.map((node) => ({
+      node,
+      stages: stageOf(node, autoApprove),
+    }));
 
     const policyOffsets = strandOffsets(rows, (stages) => stages.policy);
     const laneOffsets = strandOffsets(rows, (stages) => stages.lane);
@@ -440,7 +446,7 @@ export function PermissionFlowMap({
 
       return { node: row.node, stages: row.stages, ribbons };
     });
-  }, [mapState.nodes]);
+  }, [mapState.nodes, autoApprove]);
 
   const ribbonPaths = useMemo(
     () =>
