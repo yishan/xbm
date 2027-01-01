@@ -602,6 +602,19 @@
       "folder": "unfiled",
       "built": "2026-12-23",
       "why": "Yishan approved the Geist Mono Highlight pick: a 调参台 for live native <textarea> editing with THME (discrete 0–6 & COLRv1 Blend 0.0–6.0), DPTH (0–100 + monochrome depth-only), custom @font-palette-values tints, plain Geist Mono comparison, CSS copy & URL share, plus a 零 JS 实测 spec sheet proving 0 syntax <span>s with all 6 themes + depth comparison and approx-lexer stress tests (all 示例数据)."
+    },
+    {
+      "id": "2136490185210913213",
+      "title": "Cinematic Scroll — Energy Fibres: scroll-driven WebGL2 glowing fibres ending in a rising dashboard",
+      "url": "https://x.com/viktoroddy/status/2136490185210913213",
+      "author": "@viktoroddy",
+      "date": "2026-12-25",
+      "tech": "Vite + React 19 + Tailwind v4; native WebGL2 additive fibres and dual-pass Gaussian bloom, Canvas 2D fallback (MIT, notice kept); all src/ code written with DeepSeek (deepseek-flash) via aider",
+      "repo": "https://github.com/Motionsites-AI/cinematic-scroll",
+      "slug": "cinematic-scroll",
+      "folder": "unfiled",
+      "built": "2026-12-27",
+      "why": "Yishan approved the Cinematic Scroll pick: a full-stage scroll choreography of glowing fibres rising into a fictional clean-energy grid dashboard (示例数据), with a timeline, chapter jumps, autoplay/reverse and hand-tuning controls."
     }
   ],
   "skipped": []
