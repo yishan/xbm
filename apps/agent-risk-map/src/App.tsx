@@ -45,6 +45,7 @@ export default function App() {
   const state = useRiskMapState();
   const {
     view,
+    capabilities,
     selectedNodeId,
     simulating,
     activePresetId,
@@ -140,6 +141,7 @@ export default function App() {
             ) : (
               <PermissionFlowMap
                 mapState={mapState}
+                autoApprove={capabilities.autoApprove}
                 selectedNodeId={selectedNodeId}
                 selectNode={selectNode}
                 onRevokeAllUnused={revokeAllUnused}

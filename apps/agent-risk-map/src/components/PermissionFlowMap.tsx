@@ -83,6 +83,7 @@ interface PillLayout {
 
 interface PillGroup {
   columnId: ColumnId;
+  title: string;
   pills: readonly PillLayout[];
 }
 
@@ -514,7 +515,7 @@ export function PermissionFlowMap({
           };
         });
 
-        return { columnId: track.column.id, pills };
+        return { columnId: track.column.id, title: track.column.title, pills };
       }),
     [layoutNodes],
   );
@@ -581,7 +582,7 @@ export function PermissionFlowMap({
             <svg
               viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
               className="block h-auto w-full select-none"
-              role="img"
+              role="group"
               aria-label="权限流向图：授权策略、Agent 能力、资源域与可逆层级四列之间的流向"
             >
               <defs>
@@ -681,14 +682,29 @@ export function PermissionFlowMap({
                   {group.pills.map((pill) => {
                     const active = activePillKeys.has(pill.key);
                     const dimmed = pill.reachableCount === 0;
+                    const hasTarget = pill.targetNodeId !== "";
 
                     return (
                       <g
                         key={pill.key}
+                        role={hasTarget ? "button" : undefined}
+                        tabIndex={hasTarget ? 0 : undefined}
+                        aria-label={`${group.title}：${pill.label}，可达 ${pill.reachableCount} 项`}
+                        aria-pressed={hasTarget ? active : undefined}
+                        aria-disabled={hasTarget ? undefined : true}
                         onClick={() => {
-                          if (pill.targetNodeId !== "") selectNode(pill.targetNodeId);
+                          if (hasTarget) selectNode(pill.targetNodeId);
                         }}
-                        className="cursor-pointer"
+                        onKeyDown={(event) => {
+                          if (!hasTarget) return;
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            selectNode(pill.targetNodeId);
+                          }
+                        }}
+                        className={cx(
+                          hasTarget ? "arm-flow-control cursor-pointer" : "cursor-default",
+                        )}
                       >
                         <rect
                           x={round2(pill.x - pill.width / 2)}
@@ -758,6 +774,33 @@ export function PermissionFlowMap({
                 </g>
               ))}
             </svg>
+          </div>
+
+          {/* 逐个节点选择 */}
+          <div className="mt-3 flex items-center gap-2">
+            <label
+              htmlFor={`${uid}-node-select`}
+              className="shrink-0 text-[13px] font-medium text-slate-600 dark:text-slate-300"
+            >
+              选择节点
+            </label>
+            <select
+              id={`${uid}-node-select`}
+              value={selectedNodeId}
+              onChange={(event) => selectNode(event.target.value)}
+              className={cx(
+                "arm-flow-control min-h-11 min-w-0 flex-1 rounded-xl px-3",
+                "border border-slate-900/10 bg-white/70",
+                "text-[16px] text-slate-900 md:text-[13px]",
+                "dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100",
+              )}
+            >
+              {mapState.nodes.map((node) => (
+                <option key={node.id} value={node.id}>
+                  {node.label}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 

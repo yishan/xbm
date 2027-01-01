@@ -183,6 +183,7 @@ interface InitialUrlState {
   capabilities: Record<CapabilityId, boolean>;
   guardrails: Record<GuardrailId, boolean>;
   selectedNodeId: string;
+  revokedNodeIds: string[];
   simulating: boolean;
 }
 
@@ -193,12 +194,29 @@ function parseMaskParam(params: URLSearchParams, key: string): number | undefine
   return Number.isSafeInteger(value) ? value : undefined;
 }
 
+/** 解析 r 参数：逗号分隔的节点 ID，去重并校验，非法项直接丢弃 */
+function parseRevokedNodesParam(params: URLSearchParams): string[] {
+  const raw = params.get("r");
+  if (raw === null || raw.length === 0) return [];
+
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const part of raw.split(",")) {
+    const nodeId = part.trim();
+    if (nodeId.length === 0 || !NODE_IDS.has(nodeId) || seen.has(nodeId)) continue;
+    seen.add(nodeId);
+    result.push(nodeId);
+  }
+  return result;
+}
+
 function parseUrlState(): InitialUrlState {
   const fallback: InitialUrlState = {
     view: DEFAULT_VIEW,
     capabilities: { ...DEFAULT_CAPABILITIES },
     guardrails: { ...DEFAULT_GUARDRAILS },
     selectedNodeId: DEFAULT_SELECTED_NODE_ID,
+    revokedNodeIds: [],
     simulating: false,
   };
 
@@ -219,16 +237,18 @@ function parseUrlState(): InitialUrlState {
       guardrailMask === undefined ? fallback.guardrails : guardrailsFromMask(guardrailMask),
     selectedNodeId:
       nodeParam !== null && NODE_IDS.has(nodeParam) ? nodeParam : fallback.selectedNodeId,
+    revokedNodeIds: parseRevokedNodesParam(params),
     simulating: params.get("sim") === "1",
   };
 }
 
-/** 只写出与默认值不同的参数，保持链接紧凑：v / c / g / n / sim */
+/** 只写出与默认值不同的参数，保持链接紧凑：v / c / g / n / r / sim */
 function buildQuery(
   view: ViewMode,
   capabilities: Record<CapabilityId, boolean>,
   guardrails: Record<GuardrailId, boolean>,
   selectedNodeId: string,
+  revokedNodeIds: readonly string[],
   simulating: boolean,
 ): string {
   const params = new URLSearchParams();
@@ -242,6 +262,8 @@ function buildQuery(
   if (guardrailMask !== DEFAULT_GUARDRAIL_MASK) params.set("g", String(guardrailMask));
 
   if (selectedNodeId !== DEFAULT_SELECTED_NODE_ID) params.set("n", selectedNodeId);
+
+  if (revokedNodeIds.length > 0) params.set("r", revokedNodeIds.join(","));
 
   if (simulating) params.set("sim", "1");
 
@@ -270,7 +292,9 @@ export function useRiskMapState(): UseRiskMapStateReturn {
   );
   const [selectedNodeId, setSelectedNodeId] = useState<string>(() => initialUrl.selectedNodeId);
   const [simulating, setSimulating] = useState<boolean>(() => initialUrl.simulating);
-  const [revokedNodeIds, setRevokedNodeIds] = useState<string[]>([]);
+  const [revokedNodeIds, setRevokedNodeIds] = useState<string[]>(
+    () => initialUrl.revokedNodeIds,
+  );
   const [theme, setTheme] = useState<ThemeMode>(() =>
     typeof document !== "undefined" && document.documentElement.classList.contains("dark")
       ? "dark"
@@ -308,8 +332,8 @@ export function useRiskMapState(): UseRiskMapStateReturn {
   }, [capabilities, guardrails]);
 
   const queryString = useMemo<string>(
-    () => buildQuery(view, capabilities, guardrails, selectedNodeId, simulating),
-    [view, capabilities, guardrails, selectedNodeId, simulating],
+    () => buildQuery(view, capabilities, guardrails, selectedNodeId, revokedNodeIds, simulating),
+    [view, capabilities, guardrails, selectedNodeId, revokedNodeIds, simulating],
   );
 
   /* -------------------- URL 同步 -------------------- */
