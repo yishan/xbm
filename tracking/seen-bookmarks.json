@@ -219,6 +219,11 @@
           "date": "2026-12-15",
           "version": "main@735ae1a",
           "changes": "把 am CLI 从 v0.6.4 换成上游 main 提交 735ae1a（2026-12-09 提交，v0.6.4 之后没有发新版）并重新渲染全部页面；新增「一个功能从需求到上线」页（示例数据）：用 explorer 模板逐层下钻（面包屑、Esc 返回上一层），flow 节点带副标题，开发 <-> 评审 用双向边，「评审」层的 diff 块标出改动的词"
+        },
+        {
+          "date": "2027-01-01",
+          "version": "v0.6.6",
+          "changes": "升级 am CLI main@735ae1a → v0.6.6 并重新渲染全部页面，渲染时打开 resize：读者可拖渲染页面内容区的左右边缘，或用页面工具栏的 Page width 菜单（像素输入、滑杆、Full width、Reset to default）调整页面宽度并复位，方向键 / Home / End 也可调，Esc 撤销；v0.6.6 另修复 steps 图太宽时改为整宽堆在说明上方"
         }
       ]
     },

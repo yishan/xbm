@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="blueprint" data-mode="auto" data-style="80">
+<html lang="en" data-theme="blueprint" data-mode="auto" data-style="80" data-resize>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y0t6qf1+IsMUv8VCsvpeHhOJgBiVtJq5tW0S3qs/BUE=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfcK9Ug7czLFtv3WcYmNCx+hMIQJcMh9Vj5MN//zJcI=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Answer me with HTML 0.6.4">
+<meta name="generator" content="Answer me with HTML 0.6.6">
 <title>xbm gallery timeline</title>
 <style>
 html[data-theme="blueprint"], html[data-theme="blueprint"][data-mode="light"] {
@@ -1418,6 +1418,28 @@ html[data-theme="pop"] .am-panel-meta { color: var(--head-fg); }
 html[data-theme="pop"] .am-panel-head .am-comment-btn { color: var(--head-fg); }
 html[data-theme="pop"] .am-panel:hover .am-panel-head .am-comment-btn { border-color: color-mix(in srgb, var(--head-fg) 55%, transparent); }
 html[data-theme="pop"] .am-panel-head .am-comment-btn:hover, html[data-theme="pop"] .am-panel-head .am-comment-btn:focus-visible, html[data-theme="pop"] .am-panel-head .am-comment-btn[aria-expanded="true"], html[data-theme="pop"] .am-panel-head .am-comment-btn.am-comment-btn--on { color: var(--head-fg); border-color: var(--head-fg); }
+main[data-am-resizable] { position: relative; }
+.am-ex .am-width-handle, .am-ex .am-width-trigger, .am-ex .am-width-panel { display: none; }
+.am-doc[data-am-resizable] { max-width: var(--am-reader-width, 916px); }
+.am-sheet[data-am-resizable] { max-width: var(--am-reader-width, 1680px); }
+.am-sheet[data-am-resizable] .am-panel-head h2 { min-width: 0; overflow-wrap: anywhere; }
+main[data-am-resizable][data-am-width-full] { max-width: none; }
+.am-width-trigger { white-space:nowrap; }
+.am-width-trigger::after { content:""; display:inline-block; width:.45em; height:.45em; margin-inline-start:.65em; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-.15em) rotate(45deg); }
+.am-width-panel { position:fixed; inset:52px 12px auto auto; inset-inline: auto 12px; margin:0; width:min(280px, calc(100vw - 24px)); padding:14px; border:1px solid var(--line-2); border-radius:var(--radius); background:var(--paper); color:var(--ink); box-shadow:var(--shadow); font:var(--am-fs-small)/1.4 var(--font-sans); }
+.am-width-panel:popover-open { display:grid; gap:10px; }
+.am-width-panel label, .am-width-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.am-width-panel input[type="number"] { width:90px; padding:4px; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line-2); border-radius:var(--radius); }
+.am-width-panel input[type="range"] { width:100%; margin:0; accent-color:var(--accent); }
+.am-width-handle { position:absolute; width:12px; transform:translateX(-50%); cursor:col-resize; z-index:4; touch-action:pan-y; }
+.am-width-handle:hover::after { content:""; position:absolute; inset:0 5px; background:var(--accent); }
+.am-width-handle:focus-visible { outline:none; }
+.am-width-handle:focus-visible::after { content:""; position:absolute; inset:0 5px; background:var(--accent); }
+.am-width-handle[hidden] { display:none; }
+@media (pointer: coarse) { .am-width-handle { display:none; } }
+body.am-width-drag { user-select:none; cursor:col-resize; }
+@media print { .am-doc[data-am-resizable] { max-width:916px !important; } .am-sheet[data-am-resizable] { max-width:1680px !important; } .am-width-handle,.am-width-panel,.am-width-trigger { display:none !important; } }
+
 </style>
 </head>
 <body>
@@ -1425,6 +1447,12 @@ html[data-theme="pop"] .am-panel-head .am-comment-btn:hover, html[data-theme="po
 <label class="am-pick">Theme<select data-am="theme"><option value="blueprint" selected>Blueprint</option><option value="shadcn">Cards</option><option value="paper">Paper</option><option value="comic">Comic</option><option value="manga">Manga</option><option value="pop">Pop art</option></select></label>
 <label class="am-pick">Mode<select data-am="mode"><option value="auto" selected>Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <button class="am-btn" type="button" data-am="scale-down" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="Smaller text" title="Smaller text" hidden>A−</button><button class="am-btn" type="button" data-am="scale-up" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="Larger text" title="Larger text" hidden>A+</button>
+<button type="button" class="am-btn am-width-trigger" popovertarget="am-width-options">Page width</button>
+<div class="am-width-panel" id="am-width-options" popover aria-label="Page width">
+<label>Width in pixels<input type="number" min="320" step="1"></label>
+<input type="range" min="320" step="1" aria-label="Page width">
+<div class="am-width-actions"><button class="am-btn" type="button" data-width="full">Full width</button><button class="am-btn" type="button" data-width="reset">Reset to default</button></div>
+</div>
 <button class="am-btn am-btn--reply" type="button" data-am="reply" data-ui="{&quot;button&quot;:&quot;Reply&quot;,&quot;comment&quot;:&quot;Comment&quot;,&quot;commentHint&quot;:&quot;Your comment on this panel&quot;,&quot;title&quot;:&quot;Your reply&quot;,&quot;hint&quot;:&quot;Copy it and paste it into your chat with the agent; it continues from your choices and comments.&quot;,&quot;copy&quot;:&quot;Copy reply&quot;,&quot;copyFailed&quot;:&quot;Copy failed — press Cmd/Ctrl+C&quot;,&quot;close&quot;:&quot;Close&quot;,&quot;suggested&quot;:&quot;suggested&quot;,&quot;empty&quot;:&quot;Pick options, or comment on a panel first.&quot;,&quot;decisions&quot;:&quot;Decisions&quot;,&quot;comments&quot;:&quot;Comments&quot;,&quot;confirmed&quot;:&quot;suggestion confirmed&quot;,&quot;untouched&quot;:&quot;not answered; suggested&quot;,&quot;was&quot;:&quot;was&quot;,&quot;typed&quot;:&quot;Lines that start with \&quot;&gt;\&quot; are text the reader typed.&quot;,&quot;raw&quot;:&quot;Show the text that gets copied&quot;,&quot;preview&quot;:&quot;Preview&quot;,&quot;count&quot;:{&quot;answered&quot;:&quot;Answered: {n}&quot;,&quot;comments&quot;:&quot;Comments: {n}&quot;,&quot;remarks&quot;:&quot;Remarks: {n}&quot;},&quot;done&quot;:&quot;Copied ✓&quot;,&quot;remarks&quot;:&quot;Remarks&quot;,&quot;kinds&quot;:{&quot;suggestion&quot;:&quot;suggestion&quot;,&quot;keep&quot;:&quot;keep&quot;,&quot;question&quot;:&quot;question&quot;,&quot;concern&quot;:&quot;concern&quot;}}">Reply</button>
 <button class="am-btn am-btn--remark" type="button" data-am="remark" data-ui="{&quot;button&quot;:&quot;Remark&quot;,&quot;need&quot;:&quot;Pick a tag to save&quot;,&quot;hint&quot;:&quot;Optional note&quot;,&quot;save&quot;:&quot;Save&quot;,&quot;remove&quot;:&quot;Remove&quot;,&quot;clear&quot;:&quot;Clear all remarks&quot;,&quot;clearConfirm&quot;:&quot;Click again to clear {n}&quot;,&quot;section&quot;:&quot;Remarks&quot;,&quot;kinds&quot;:{&quot;suggestion&quot;:&quot;suggestion&quot;,&quot;keep&quot;:&quot;keep&quot;,&quot;question&quot;:&quot;question&quot;,&quot;concern&quot;:&quot;concern&quot;}}">Remark</button>
 <button class="am-btn" type="button" data-am="copy" data-done="Copied ✓" data-failed="Copy failed">Copy source</button>
@@ -1435,8 +1463,8 @@ html[data-theme="pop"] .am-panel-head .am-comment-btn:hover, html[data-theme="po
 <button class="am-export-item" type="button" role="menuitem" data-export="download" aria-describedby="am-export-download-note"><span>Download PNG</span><small class="am-export-note" id="am-export-download-note" aria-hidden="true"></small></button>
 <button class="am-export-item" type="button" role="menuitem" data-export="pdf" aria-describedby="am-export-pdf-note"><span>Save as PDF</span><small class="am-export-note" id="am-export-pdf-note" aria-hidden="true"></small></button>
 </div>
-<main class="am-sheet">
-<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-15 20:45 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>xbm gallery timeline</h1><p class="am-sub">11 demos live since 2026-09-24</p><div class="am-head-meta"><span><b>source</b>git log --merges --first-parent origin/main (head ce5fd1d)</span></div><div class="am-intro am-md"><div class="am-md"><p>Demos merged to <code>main</code> by first-parent merge. Dates are in Asia/Shanghai.</p>
+<main class="am-sheet" data-am-resizable><div class="am-width-handle" data-side="left" role="separator" aria-orientation="vertical" aria-label="Left content edge" tabindex="0"></div><div class="am-width-handle" data-side="right" role="separator" aria-orientation="vertical" aria-label="Right content edge" tabindex="0"></div>
+<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.6 · 2027-01-01 21:04 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>xbm gallery timeline</h1><p class="am-sub">11 demos live since 2026-09-24</p><div class="am-head-meta"><span><b>source</b>git log --merges --first-parent origin/main (head ce5fd1d)</span></div><div class="am-intro am-md"><div class="am-md"><p>Demos merged to <code>main</code> by first-parent merge. Dates are in Asia/Shanghai.</p>
 </div></div></header>
 <div class="am-frame">
 <div class="am-ruler am-ruler--top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="am-ruler am-ruler--right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
@@ -1701,6 +1729,7 @@ const textWithMath = (node) => (node.nodeType === 3 ? nodeText(node) : [...node.
     root.classList.add('am-bar-fit');
     fit();
     new ResizeObserver(fit).observe(carrier);
+    addEventListener('am-reader-width', fit);
     addEventListener('resize', fit);
     document.fonts?.ready.then(fit);
   }
@@ -3150,6 +3179,15 @@ if (panels.length > 1) {
   };
   justify();
   addEventListener('resize', later);
+  let widthFrame = 0;
+  addEventListener('am-reader-width', () => {
+    if (widthFrame) return;
+    clearTimeout(timer);
+    widthFrame = requestAnimationFrame(() => {
+      widthFrame = 0;
+      justify();
+    });
+  });
   // A reader's text size changes every panel's text widths and heights, so the sheet is planned again like a resize.
   addEventListener('am-scale', later);
   addEventListener('beforeprint', () => {
@@ -3413,7 +3451,7 @@ if (panels.length > 1) {
   };
 
   // The page's chrome means nothing in a picture: remove the controls and the navigational rail from the clone; a runtime-made control opts out with data-export-skip.
-  const CHROME = '.am-code-copy, .am-diagram-expand, .am-table-controls, [class*="delta-switch"], .am-toc, .am-remark-hover, .am-mark-note, .am-comment-btn, .am-comment, [data-export-skip]';
+  const CHROME = '.am-width-handle, .am-code-copy, .am-diagram-expand, .am-table-controls, [class*="delta-switch"], .am-toc, .am-remark-hover, .am-mark-note, .am-comment-btn, .am-comment, [data-export-skip]';
 
   function buildSvg(width, height) {
     const clone = main.cloneNode(true);
@@ -3488,12 +3526,32 @@ if (panels.length > 1) {
     // The comment boxes and buttons are print chrome too. Hidden on the live page while the picture is measured and cloned, they leave
     // no blank space: the inlined computed heights then match a page with no box open.
     const hideComments = document.createElement('style');
-    hideComments.textContent = '.am-comment-btn, .am-comment { display: none !important; }';
+    hideComments.textContent = '.am-comment-btn, .am-comment, .am-width-handle { display: none !important; }';
     document.head.append(hideComments);
     let width;
     let height;
     let svg;
+    const readerWidth = main.style.getPropertyValue('--am-reader-width');
+    const fullWidth = main.hasAttribute('data-am-width-full');
+    const settle = async () => {
+      let previous = '', stable = 0;
+      for (let frame = 0; frame < 60; frame++) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        const rect = main.getBoundingClientRect();
+        const current = `${rect.width}:${rect.height}:${main.scrollWidth}:${main.scrollHeight}`;
+        stable = current === previous ? stable + 1 : 0;
+        if (stable >= 3) return;
+        previous = current;
+      }
+      throw new Error('page layout did not settle for image export');
+    };
     try {
+      if (readerWidth || fullWidth) {
+        main.style.removeProperty('--am-reader-width');
+        main.removeAttribute('data-am-width-full');
+        dispatchEvent(new Event('am-reader-width'));
+        await settle();
+      }
       const rect = main.getBoundingClientRect();
       width = Math.max(1, Math.ceil(Math.max(rect.width, main.scrollWidth)));
       height = Math.max(1, Math.ceil(Math.max(rect.height, main.scrollHeight)));
@@ -3501,7 +3559,12 @@ if (panels.length > 1) {
     } finally {
       hideComments.remove();
       for (const el of live) el.classList.add('am-steps--live');
-      // A page that fits the window while they are hidden scrolls to the top, and the browser does not scroll it back.
+      if (readerWidth || fullWidth) {
+        if (readerWidth) main.style.setProperty('--am-reader-width', readerWidth);
+        main.toggleAttribute('data-am-width-full', fullWidth);
+        dispatchEvent(new Event('am-reader-width'));
+        await settle();
+      }
       window.scrollTo({ left, top, behavior: 'instant' });
     }
     const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -3643,6 +3706,107 @@ if (panels.length > 1) {
     else run(save, text.saved);
   });
 })();
+})();
+(() => {
+  const box = document.querySelector('main[data-am-resizable]');
+  const panel = document.querySelector('.am-width-panel'), handles = [...document.querySelectorAll('.am-width-handle')];
+  if (!box || !panel || !handles.length) return;
+  // A browser without popovers ignores the popover attribute, so the panel would stay open over the page; the edge handles still work.
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    panel.hidden = true;
+    document.querySelector('.am-width-trigger').hidden = true;
+  }
+  const cards = [...box.querySelectorAll('.am-panel')].filter(card => !card.parentElement.closest('.am-panel'));
+  let frame = 0;
+  function positionHandles() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (document.documentElement.classList.contains('am-ex')) return;
+      const outer = box.getBoundingClientRect();
+      const width = Math.round(outer.width);
+      if (range.valueAsNumber !== width || Number(range.max) !== max()) syncControls(width);
+      const rects = cards.map(card => card.getBoundingClientRect()).filter(rect => rect.width && rect.height);
+      if (!rects.length) rects.push(box.querySelector('.am-frame, .am-doc-body')?.getBoundingClientRect() ?? outer);
+      const top = Math.min(...rects.map(rect => rect.top));
+      const bottom = Math.max(...rects.map(rect => rect.bottom));
+      for (const handle of handles) {
+        const x = handle.dataset.side === 'left' ? Math.min(...rects.map(rect => rect.left)) : Math.max(...rects.map(rect => rect.right));
+        handle.style.left = `${x - outer.left - box.clientLeft}px`;
+        handle.style.top = `${top - outer.top - box.clientTop}px`;
+        handle.style.height = `${bottom - top}px`;
+      }
+    });
+  }
+  if (typeof ResizeObserver === 'function') {
+    const borders = new ResizeObserver(positionHandles);
+    for (const element of [box, ...cards]) borders.observe(element);
+  }
+  const range = panel.querySelector('[type=range]'), number = panel.querySelector('[type=number]');
+  const key = 'am-reader-width:' + (box.classList.contains('am-sheet') ? 'sheet' : 'doc');
+  const max = () => Math.max(1, document.documentElement.clientWidth);
+  const min = () => Math.max(1, Math.min(320, Math.floor(max() * 0.75)));
+  const clamp = n => Math.min(max(), Math.max(min(), n));
+  let state = null, drag = null, focusState = null;
+  const save = () => { try { if (state === null) localStorage.removeItem(key); else localStorage.setItem(key, String(state)); } catch {} };
+  function apply(value) {
+    state = value;
+    box.toggleAttribute('data-am-width-full', value === 'full');
+    if (typeof value === 'number') box.style.setProperty('--am-reader-width', clamp(value) + 'px');
+    else box.style.removeProperty('--am-reader-width');
+    dispatchEvent(new Event('am-reader-width'));
+    positionHandles();
+    syncControls(typeof value === 'number' ? Math.round(clamp(value)) : Math.round(box.getBoundingClientRect().width));
+  }
+  function syncControls(width) {
+    for (const input of [range, number]) { input.min = min(); input.max = max(); input.value = clamp(width); }
+    for (const h of handles) { h.hidden = max() < 344; h.setAttribute('aria-valuemin', min()); h.setAttribute('aria-valuemax', max()); h.setAttribute('aria-valuenow', clamp(width)); }
+  }
+  try { const v = localStorage.getItem(key); if (v === 'full') state = v; else if (v && Number.isFinite(Number(v)) && Number(v) > 0) state = Number(v); } catch {}
+  apply(state);
+  addEventListener('resize', () => apply(state));
+  range.addEventListener('input', () => apply(Number(range.value))); range.addEventListener('change', save);
+  number.addEventListener('change', () => { if (Number.isFinite(number.valueAsNumber)) { apply(clamp(number.valueAsNumber)); save(); } });
+  panel.querySelector('[data-width=full]').addEventListener('click', () => { apply('full'); save(); });
+  panel.querySelector('[data-width=reset]').addEventListener('click', () => { apply(null); save(); });
+  const end = cancel => {
+    if (!drag) return;
+    const old = drag.old;
+    drag = null;
+    document.body.classList.remove('am-width-drag');
+    if (cancel) apply(old); else { focusState = state; save(); }
+  };
+  window.addEventListener('pointermove', e => {
+    if (drag && e.pointerId === drag.pointerId) apply(clamp(drag.width + 2 * drag.direction * (e.clientX - drag.x)));
+  });
+  window.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pointerId) end(false); });
+  window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pointerId) end(true); });
+  window.addEventListener('blur', () => end(true));
+  for (const h of handles) {
+    h.addEventListener('pointerdown', e => {
+      if (drag || e.button !== 0 || e.pointerType === 'touch') return;
+      e.preventDefault();
+      h.focus({ preventScroll: true });
+      drag = { pointerId: e.pointerId, old: state, x: e.clientX, width: box.getBoundingClientRect().width, direction: h.dataset.side === 'right' ? 1 : -1 };
+      h.setPointerCapture(e.pointerId);
+      document.body.classList.add('am-width-drag');
+    });
+    h.addEventListener('focus', () => { focusState = state; });
+    h.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (drag) end(true); else { apply(focusState); save(); }
+        return;
+      }
+      if (!['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      if (drag) return;
+      const direction = (e.key === 'ArrowRight' ? 1 : -1) * (h.dataset.side === 'right' ? 1 : -1);
+      const next = e.key === 'Home' ? min() : e.key === 'End' ? max()
+        : box.getBoundingClientRect().width + direction * (e.shiftKey ? 64 : 16);
+      apply(clamp(next));
+      save();
+    });
+  }
 })();
 </script>
 </body>

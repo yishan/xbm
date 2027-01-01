@@ -8,6 +8,7 @@ A gallery of offline single-page HTML answers rendered by the upstream `am` CLI 
 - `theme-pick` switches render theme (Blueprint / Card / Long-read)
 - `compare` shows 草稿 vs 页面 side by side
 - `raw-links` opens `/answer-me-with-html/pages/*.html` and `drafts/*.md` directly
+- `reader-width` (v0.6.5+) drag the content's left/right edges of a rendered page, or use the toolbar Page width menu, to resize / reset the page width (`resize on` set at render time)
 - explorer-drill (page 10) double-clicks the 评审 node to open level C, which shows the diff block with changed-word marks; Esc goes back to level A
 
 ## How to get to it (user POV)

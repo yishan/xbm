@@ -38,11 +38,10 @@ export default function App() {
         <p className="text-sm text-muted-foreground break-words">
           Agent 只写一份短 Markdown
           草稿，上游 am CLI 把它渲染成带时序图、对比表、时间线、ER、标注、图表、状态步骤和 explorer
-          层级的离线单页 HTML。这里用 main@735ae1a（v0.6.4 之后的 upstream
-          main）渲染了 10 页：5 页关于 xbm 自己的说明，v0.5 的 er 和「标注」两页示例，v0.5.5
+          层级的离线单页 HTML。这里用 am CLI v0.6.6 渲染了 10 页：5 页关于 xbm 自己的说明，v0.5 的 er 和「标注」两页示例，v0.5.5
           chart 代码块的「周报数字」页（示例数据，可切换 comic / manga / pop 主题，页面工具栏 A− / A+
           调字号），v0.6 的 state + steps 讲解「一个 PR 从提交到合并」（示例数据），以及
-          main@735ae1a 的 explorer 讲解「一个功能从需求到上线」（示例数据，到期提醒）。
+          main@735ae1a 引入的 explorer 讲解「一个功能从需求到上线」（示例数据，到期提醒）。渲染后的页面（用「仅页面」或新窗口打开）可以拖内容区左右边缘，或用工具栏的 Page width 菜单调整宽度并复位。
         </p>
         <p className="text-xs text-muted-foreground">
           上游：
