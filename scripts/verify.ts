@@ -70,6 +70,7 @@ export const DRIVES: Record<string, Drive> = {
   "libraries-dev": { feature: "open the Agent 控制台 and switch 模式 to 原版", steps: [{ role: "tab", name: "Agent 控制台" }, { css: 'role=radio[name="原版"]' }], expectText: /原版/ },
   "geist-mono-highlight": { feature: "open 零 JS 实测 and toggle to // 单行注释", steps: [{ css: '[role="radio"]:has-text("零 JS 实测")' }, { css: '[role="radio"]:has-text("// 单行注释")' }], expectText: /语法 <span> 节点/ },
   "cinematic-scroll": { feature: "jump to 看板 and switch the palette to 钴蓝, then point out the page's 示例数据 label", steps: [{ role: "button", name: "看板" }, { role: "button", name: "调参" }, { role: "button", name: "钴蓝" }], expectText: /示例数据/ },
+  "agent-risk-map": { feature: "switch preset to 失控自动化 and open 权限流向图", steps: [{ role: "radio", name: "失控自动化" }, { role: "tab", name: "权限流向图" }], expectText: /闲置高危权限/ },
 }
 
 // ---------- sensitive-info scan ----------
