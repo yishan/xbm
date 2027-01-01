@@ -42,7 +42,7 @@ export function ChartCard({
           <div className="grid min-w-0 gap-1">
             <CardTitle className="flex flex-wrap items-center gap-2 text-base font-semibold">
               <span>{title}</span>
-              {exampleData ? <Badge variant="outline">Example data</Badge> : null}
+              {exampleData ? <Badge variant="outline">示例数据</Badge> : null}
             </CardTitle>
             {description ? <CardDescription>{description}</CardDescription> : null}
           </div>
@@ -55,7 +55,7 @@ export function ChartCard({
         <div className="ts-chart-card min-w-0">{children}</div>
       </CardContent>
       <CardFooter className="flex flex-col items-start gap-1">
-        {footer ? <div className="text-xs">{footer}</div> : null}
+        {footer ? <div className="min-w-0 max-w-full text-xs break-words">{footer}</div> : null}
         <p className="text-xs text-muted-foreground">
           Source: {source.author} — “{source.title}” · {source.note}
         </p>

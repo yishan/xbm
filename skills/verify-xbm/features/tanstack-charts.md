@@ -1,6 +1,6 @@
 # TanStack Charts
 
-Seven responsive SVG charts on TanStack Charts 1.5, including a launch timeline with a brushX date-range brush and a UTC cumulative chart with motionLite and delayed tooltips.
+Eight responsive charts on TanStack Charts 1.6, including a launch timeline with a brushX date-range brush, a UTC cumulative chart with motionLite and delayed tooltips, and a dense Canvas scatter with the 1.6 gridSpatialIndex.
 
 ## Sub-features
 
@@ -9,6 +9,7 @@ Seven responsive SVG charts on TanStack Charts 1.5, including a launch timeline 
 - `brush` brushX range + Reset range
 - `theme` Toggle dark mode
 - `utc-launches` Cumulative launches (UTC): scaleUtc axis, motionLite entrance, tooltip showDelay 150ms / hideDelay 100ms
+- `dense-scatter` Dense scatter · gridSpatialIndex (示例数据): 2k / 10k / 50k points, Default lookup ↔ gridSpatialIndex, Probe 2,000 hovers timing
 
 ## How to get to it (user POV)
 

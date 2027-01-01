@@ -8,6 +8,7 @@ import { PlanValueChart } from "@/components/charts/plan-value-chart"
 import { MarginChart } from "@/components/charts/margin-chart"
 import { LaunchBrushChart } from "@/components/charts/launch-brush-chart"
 import { UtcLaunchesChart } from "@/components/charts/utc-launches-chart"
+import { DenseScatterChart } from "@/components/charts/dense-scatter-chart"
 
 export function App() {
   return (
@@ -16,13 +17,14 @@ export function App() {
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         <section className="space-y-2">
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-            One dashboard, seven TanStack Charts
+            One dashboard, eight TanStack Charts
           </h1>
           <p className="max-w-3xl text-sm text-muted-foreground">
-            TanStack Charts 1.5 is a TypeScript chart library on D3 primitives with SVG output,
+            TanStack Charts 1.6 is a TypeScript chart library on D3 primitives with SVG output,
             keyboard focus and built-in tooltips. Every chart below uses real numbers: the xbm demo
             gallery&apos;s own merge history and two articles about AI agent cost. Hover or focus a
-            chart to see exact values. 1.5 adds a UTC time axis, motionLite entrances, and tooltip delay.
+            chart to see exact values. 1.6 adds gridSpatialIndex, an opt-in nearest-point index for
+            dense scatter plots.
           </p>
         </section>
 
@@ -32,6 +34,7 @@ export function App() {
           <TimelineChart className="lg:col-span-2" />
           <LaunchBrushChart className="lg:col-span-2" />
           <UtcLaunchesChart className="lg:col-span-2" />
+          <DenseScatterChart className="lg:col-span-2" />
           <JevLatencyChart />
           <JevComplianceChart />
           <PlanValueChart />
