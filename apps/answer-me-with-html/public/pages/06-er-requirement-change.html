@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="80">
+<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="80" data-resize>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q55Ah+48tfAS2fPmJPViGZCfxOjvHYarEfF49aiO6S8=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CQ1r6ZSIB2eNudKqSVX7vYRsegqJq75yYE9Vm8tbg0A=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Answer me with HTML 0.6.4">
+<meta name="generator" content="Answer me with HTML 0.6.6">
 <title>需求变更的数据模型（示例数据）</title>
 <style>
 html[data-theme="blueprint"], html[data-theme="blueprint"][data-mode="light"] {
@@ -1540,6 +1540,28 @@ html[data-theme="pop"] .am-panel-meta { color: var(--head-fg); }
 html[data-theme="pop"] .am-panel-head .am-comment-btn { color: var(--head-fg); }
 html[data-theme="pop"] .am-panel:hover .am-panel-head .am-comment-btn { border-color: color-mix(in srgb, var(--head-fg) 55%, transparent); }
 html[data-theme="pop"] .am-panel-head .am-comment-btn:hover, html[data-theme="pop"] .am-panel-head .am-comment-btn:focus-visible, html[data-theme="pop"] .am-panel-head .am-comment-btn[aria-expanded="true"], html[data-theme="pop"] .am-panel-head .am-comment-btn.am-comment-btn--on { color: var(--head-fg); border-color: var(--head-fg); }
+main[data-am-resizable] { position: relative; }
+.am-ex .am-width-handle, .am-ex .am-width-trigger, .am-ex .am-width-panel { display: none; }
+.am-doc[data-am-resizable] { max-width: var(--am-reader-width, 916px); }
+.am-sheet[data-am-resizable] { max-width: var(--am-reader-width, 1680px); }
+.am-sheet[data-am-resizable] .am-panel-head h2 { min-width: 0; overflow-wrap: anywhere; }
+main[data-am-resizable][data-am-width-full] { max-width: none; }
+.am-width-trigger { white-space:nowrap; }
+.am-width-trigger::after { content:""; display:inline-block; width:.45em; height:.45em; margin-inline-start:.65em; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-.15em) rotate(45deg); }
+.am-width-panel { position:fixed; inset:52px 12px auto auto; inset-inline: auto 12px; margin:0; width:min(280px, calc(100vw - 24px)); padding:14px; border:1px solid var(--line-2); border-radius:var(--radius); background:var(--paper); color:var(--ink); box-shadow:var(--shadow); font:var(--am-fs-small)/1.4 var(--font-sans); }
+.am-width-panel:popover-open { display:grid; gap:10px; }
+.am-width-panel label, .am-width-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.am-width-panel input[type="number"] { width:90px; padding:4px; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line-2); border-radius:var(--radius); }
+.am-width-panel input[type="range"] { width:100%; margin:0; accent-color:var(--accent); }
+.am-width-handle { position:absolute; width:12px; transform:translateX(-50%); cursor:col-resize; z-index:4; touch-action:pan-y; }
+.am-width-handle:hover::after { content:""; position:absolute; inset:0 5px; background:var(--accent); }
+.am-width-handle:focus-visible { outline:none; }
+.am-width-handle:focus-visible::after { content:""; position:absolute; inset:0 5px; background:var(--accent); }
+.am-width-handle[hidden] { display:none; }
+@media (pointer: coarse) { .am-width-handle { display:none; } }
+body.am-width-drag { user-select:none; cursor:col-resize; }
+@media print { .am-doc[data-am-resizable] { max-width:916px !important; } .am-sheet[data-am-resizable] { max-width:1680px !important; } .am-width-handle,.am-width-panel,.am-width-trigger { display:none !important; } }
+
 </style>
 </head>
 <body>
@@ -1547,6 +1569,12 @@ html[data-theme="pop"] .am-panel-head .am-comment-btn:hover, html[data-theme="po
 <label class="am-pick">主题<select data-am="theme"><option value="blueprint" selected>图纸</option><option value="shadcn">卡片</option><option value="paper">纸张</option><option value="comic">漫画</option><option value="manga">日漫</option><option value="pop">波普</option></select></label>
 <label class="am-pick">明暗<select data-am="mode"><option value="auto" selected>跟随系统</option><option value="light">亮</option><option value="dark">暗</option></select></label>
 <button class="am-btn" type="button" data-am="scale-down" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="缩小文字" title="缩小文字" hidden>A−</button><button class="am-btn" type="button" data-am="scale-up" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="放大文字" title="放大文字" hidden>A+</button>
+<button type="button" class="am-btn am-width-trigger" popovertarget="am-width-options">页面宽度</button>
+<div class="am-width-panel" id="am-width-options" popover aria-label="页面宽度">
+<label>宽度（像素）<input type="number" min="320" step="1"></label>
+<input type="range" min="320" step="1" aria-label="页面宽度">
+<div class="am-width-actions"><button class="am-btn" type="button" data-width="full">全宽</button><button class="am-btn" type="button" data-width="reset">恢复默认</button></div>
+</div>
 <button class="am-btn am-btn--reply" type="button" data-am="reply" data-ui="{&quot;button&quot;:&quot;回复&quot;,&quot;comment&quot;:&quot;评论&quot;,&quot;commentHint&quot;:&quot;对这个面板的意见&quot;,&quot;title&quot;:&quot;你的回复&quot;,&quot;hint&quot;:&quot;复制后粘贴回和 Agent 的对话，它会按你的选择和意见继续。&quot;,&quot;copy&quot;:&quot;复制回复&quot;,&quot;copyFailed&quot;:&quot;复制失败 — 请按 Cmd/Ctrl+C&quot;,&quot;close&quot;:&quot;关闭&quot;,&quot;suggested&quot;:&quot;建议&quot;,&quot;empty&quot;:&quot;先选择选项，或在面板上写评论。&quot;,&quot;decisions&quot;:&quot;决定&quot;,&quot;comments&quot;:&quot;评论&quot;,&quot;confirmed&quot;:&quot;确认了建议&quot;,&quot;untouched&quot;:&quot;未作答，建议&quot;,&quot;was&quot;:&quot;原为&quot;,&quot;typed&quot;:&quot;以 \&quot;&gt;\&quot; 开头的行是读者输入的文字。&quot;,&quot;raw&quot;:&quot;查看将复制的文本&quot;,&quot;preview&quot;:&quot;预览&quot;,&quot;count&quot;:{&quot;answered&quot;:&quot;已作答 {n} 项&quot;,&quot;comments&quot;:&quot;评论 {n} 条&quot;,&quot;remarks&quot;:&quot;标注 {n} 处&quot;},&quot;done&quot;:&quot;已复制 ✓&quot;,&quot;remarks&quot;:&quot;标注&quot;,&quot;kinds&quot;:{&quot;suggestion&quot;:&quot;建议&quot;,&quot;keep&quot;:&quot;保留&quot;,&quot;question&quot;:&quot;疑问&quot;,&quot;concern&quot;:&quot;关注&quot;}}">回复</button>
 <button class="am-btn am-btn--remark" type="button" data-am="remark" data-ui="{&quot;button&quot;:&quot;标注&quot;,&quot;need&quot;:&quot;选择标签后才能保存&quot;,&quot;hint&quot;:&quot;批注（可选）&quot;,&quot;save&quot;:&quot;保存&quot;,&quot;remove&quot;:&quot;删除&quot;,&quot;clear&quot;:&quot;清除所有标注&quot;,&quot;clearConfirm&quot;:&quot;再次点击以清除 {n} 条标注&quot;,&quot;section&quot;:&quot;标注&quot;,&quot;kinds&quot;:{&quot;suggestion&quot;:&quot;建议&quot;,&quot;keep&quot;:&quot;保留&quot;,&quot;question&quot;:&quot;疑问&quot;,&quot;concern&quot;:&quot;关注&quot;}}">标注</button>
 <button class="am-btn" type="button" data-am="copy" data-done="已复制 ✓" data-failed="复制失败">复制源稿</button>
@@ -1557,14 +1585,14 @@ html[data-theme="pop"] .am-panel-head .am-comment-btn:hover, html[data-theme="po
 <button class="am-export-item" type="button" role="menuitem" data-export="download" aria-describedby="am-export-download-note"><span>下载 PNG</span><small class="am-export-note" id="am-export-download-note" aria-hidden="true"></small></button>
 <button class="am-export-item" type="button" role="menuitem" data-export="pdf" aria-describedby="am-export-pdf-note"><span>保存为 PDF</span><small class="am-export-note" id="am-export-pdf-note" aria-hidden="true"></small></button>
 </div>
-<main class="am-sheet">
-<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-15 20:45 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>需求变更的数据模型（示例数据）</h1><p class="am-sub">「任务评论 + @提及提醒」需求对数据模型的改动，用 er 的改前 / 变更 / 改后切换查看</p><div class="am-head-meta"><span><b>source</b>示例数据（虚构的任务管理产品），用于演示 am v0.5 的 er 组件</span></div></header>
+<main class="am-sheet" data-am-resizable><div class="am-width-handle" data-side="left" role="separator" aria-orientation="vertical" aria-label="内容左边框" tabindex="0"></div><div class="am-width-handle" data-side="right" role="separator" aria-orientation="vertical" aria-label="内容右边框" tabindex="0"></div>
+<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.6 · 2027-01-01 21:04 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>需求变更的数据模型（示例数据）</h1><p class="am-sub">「任务评论 + @提及提醒」需求对数据模型的改动，用 er 的改前 / 变更 / 改后切换查看</p><div class="am-head-meta"><span><b>source</b>示例数据（虚构的任务管理产品），用于演示 am v0.5 的 er 组件</span></div></header>
 <div class="am-frame">
 <div class="am-ruler am-ruler--top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="am-ruler am-ruler--right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
 <div class="am-grid" style="--cols: 3">
 <section class="am-panel am-span-wide" id="panel-A" style="grid-column: span 2" data-span="2">
 <header class="am-panel-head"><span class="am-panel-id">A</span><h2>数据模型变更</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-er am-view-changes"><svg viewBox="0 0 1124 295" width="1124" height="295" role="img" aria-label="实体关系图：User、Project、Task、Comment、Mention、Notification" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,33.5)"><g><g data-step="2"><path class="am-edge" d="M875,116.8 L890.5,116.8 Q906,116.8 921.5,116.8 L937,116.8"/><g class="am-er-end am-edge"><line x1="925" y1="111.8" x2="925" y2="121.8"/></g><g class="am-er-end am-edge"><line x1="875" y1="121.8" x2="887" y2="116.8"/><line x1="875" y1="116.8" x2="887" y2="116.8"/><line x1="875" y1="111.8" x2="887" y2="116.8"/></g></g><g data-step="4"><path class="am-edge" d="M714,128.1 L729.5,122.4 Q745,116.8 760.5,116.8 L776,116.8"/><g class="am-er-end am-edge"><line x1="764" y1="111.8" x2="764" y2="121.8"/></g><g class="am-er-end am-edge"><line x1="715.7" y1="132.7" x2="725.3" y2="123.9"/><line x1="714" y1="128.1" x2="725.3" y2="123.9"/><line x1="712.3" y1="123.4" x2="725.3" y2="123.9"/></g></g><g data-step="5"><path class="am-edge" d="M714,177.3 L729.5,183.4 Q745,189.5 785.3,189.5 Q825.5,189.5 865.8,189.5 Q906,189.5 921.5,179.9 L937,170.3"/><g class="am-er-end am-edge"><line x1="924.2" y1="172.4" x2="929.4" y2="180.9"/></g><g class="am-er-end am-edge"><line x1="712.2" y1="182" x2="725.2" y2="181.7"/><line x1="714" y1="177.3" x2="725.2" y2="181.7"/><line x1="715.8" y1="172.7" x2="725.2" y2="181.7"/></g></g><g data-step="7" data-delta="added"><path class="am-edge" d="M522,134.9 L537.5,143.3 Q553,151.8 568.5,151.8 L584,151.8"/><g class="am-er-end am-edge"><line x1="572" y1="146.8" x2="572" y2="156.8"/></g><g class="am-er-end am-edge"><line x1="519.6" y1="139.3" x2="532.5" y2="140.7"/><line x1="522" y1="134.9" x2="532.5" y2="140.7"/><line x1="524.4" y1="130.5" x2="532.5" y2="140.7"/></g></g><g data-step="8" data-delta="added"><path class="am-edge" d="M522,58.7 L537.5,46.3 Q553,34 601,34 Q649,34 697,34 Q745,34 785.3,34 Q825.5,34 865.8,34 Q906,34 925.7,47.9 L945.4,61.8"/><g class="am-er-end am-edge"><line x1="938.5" y1="50.8" x2="932.7" y2="58.9"/></g><g class="am-er-end am-edge"><line x1="525.1" y1="62.6" x2="531.4" y2="51.2"/><line x1="522" y1="58.7" x2="531.4" y2="51.2"/><line x1="518.9" y1="54.7" x2="531.4" y2="51.2"/></g></g><g data-step="10" data-delta="added"><path class="am-edge" d="M346,90 L361.5,97 Q377,104 392.5,104 L408,104"/><g class="am-er-end am-edge"><line x1="396" y1="99" x2="396" y2="109"/></g><g class="am-er-end am-edge"><line x1="343.9" y1="94.5" x2="356.9" y2="94.9"/><line x1="346" y1="90" x2="356.9" y2="94.9"/><line x1="348.1" y1="85.4" x2="356.9" y2="94.9"/></g></g><g data-step="11" data-delta="added"><path class="am-edge" d="M336.8,14 L356.9,-2.7 Q377,-19.5 421,-19.5 Q465,-19.5 509,-19.5 Q553,-19.5 601,-19.5 Q649,-19.5 697,-19.5 Q745,-19.5 785.3,-19.5 Q825.5,-19.5 865.8,-19.5 Q906,-19.5 941,21.1 L976.1,61.8"/><g class="am-er-end am-edge"><line x1="972" y1="49.4" x2="964.4" y2="55.9"/></g><g class="am-er-end am-edge"><line x1="340" y1="17.8" x2="346" y2="6.3"/><line x1="336.8" y1="14" x2="346" y2="6.3"/><line x1="333.6" y1="10.2" x2="346" y2="6.3"/></g></g><g data-step="13" data-delta="added"><path class="am-edge" d="M124,163.3 L154.5,205.3 Q185,247.3 233,247.3 Q281,247.3 329,247.3 Q377,247.3 421,247.3 Q465,247.3 509,247.3 Q553,247.3 601,247.3 Q649,247.3 697,247.3 Q745,247.3 785.3,247.3 Q825.5,247.3 865.8,247.3 Q906,247.3 940,209.5 L974,171.8"/><g class="am-er-end am-edge"><line x1="962.2" y1="177.3" x2="969.7" y2="184"/></g><g class="am-er-end am-edge"><line x1="119.9" y1="166.2" x2="131" y2="173"/><line x1="124" y1="163.3" x2="131" y2="173"/><line x1="128" y1="160.3" x2="131" y2="173"/></g></g><g data-step="14" data-delta="added"><path class="am-edge" d="M154,75.2 L169.5,67.8 Q185,60.5 200.5,60.5 L216,60.5"/><g class="am-er-end am-edge"><line x1="204" y1="55.5" x2="204" y2="65.5"/></g><g class="am-er-end am-edge"><line x1="156.1" y1="79.7" x2="164.8" y2="70"/><line x1="154" y1="75.2" x2="164.8" y2="70"/><line x1="151.9" y1="70.6" x2="164.8" y2="70"/></g></g></g><g></g><g><g class="am-node am-node--er am-node--hi" data-key="User" data-step="0"><rect class="am-node-shape" x="937" y="61.8" width="173" height="110" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="948" y="82.8" dominant-baseline="central">User</text><line class="am-er-rule am-edge" opacity="0.45" x1="937" y1="92.8" x2="1110" y2="92.8"/><text class="am-er-field am-node-text" style="font-size:12px" x="962" y="102.3" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" x="1099" y="102.3" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="changed" x="938" y="110.8" width="171" height="17"/><text class="am-er-sign" data-delta="changed" x="948" y="119.3" dominant-baseline="central">~</text><text class="am-er-field am-node-text" data-delta="changed" style="font-size:12px" x="962" y="119.3" dominant-baseline="central">email varchar(320)</text><text class="am-er-key am-cluster-label" data-delta="changed" x="1099" y="119.3" text-anchor="end" dominant-baseline="central">UK</text><text class="am-er-field am-node-text" style="font-size:12px" x="962" y="136.3" dominant-baseline="central">name string</text><rect class="am-er-band" data-delta="added" x="938" y="144.8" width="171" height="17"/><text class="am-er-sign" data-delta="added" x="948" y="153.3" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="962" y="153.3" dominant-baseline="central">notify_pref string</text></g><g class="am-node am-node--er" data-key="Project" data-step="1"><rect class="am-node-shape" x="776" y="78.8" width="99" height="76" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="787" y="99.8" dominant-baseline="central">Project</text><line class="am-er-rule am-edge" opacity="0.45" x1="776" y1="109.8" x2="875" y2="109.8"/><text class="am-er-field am-node-text" style="font-size:12px" x="787" y="119.3" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" x="864" y="119.3" text-anchor="end" dominant-baseline="central">PK</text><text class="am-er-field am-node-text" style="font-size:12px" x="787" y="136.3" dominant-baseline="central">owner_id</text><text class="am-er-key am-cluster-label" x="864" y="136.3" text-anchor="end" dominant-baseline="central">FK</text></g><g class="am-node am-node--er" data-key="Task" data-step="3"><rect class="am-node-shape" x="584" y="88.3" width="130" height="127" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="595" y="109.3" dominant-baseline="central">Task</text><line class="am-er-rule am-edge" opacity="0.45" x1="584" y1="119.3" x2="714" y2="119.3"/><text class="am-er-field am-node-text" style="font-size:12px" x="609" y="128.8" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" x="703" y="128.8" text-anchor="end" dominant-baseline="central">PK</text><text class="am-er-field am-node-text" style="font-size:12px" x="609" y="145.8" dominant-baseline="central">project_id</text><text class="am-er-key am-cluster-label" x="703" y="145.8" text-anchor="end" dominant-baseline="central">FK</text><text class="am-er-field am-node-text" style="font-size:12px" x="609" y="162.8" dominant-baseline="central">assignee_id</text><text class="am-er-key am-cluster-label" x="703" y="162.8" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="changed" x="585" y="171.3" width="128" height="17"/><text class="am-er-sign" data-delta="changed" x="595" y="179.8" dominant-baseline="central">~</text><text class="am-er-field am-node-text" data-delta="changed" style="font-size:12px" x="609" y="179.8" dominant-baseline="central">status enum</text><rect class="am-er-band" data-delta="removed" x="585" y="188.3" width="128" height="17"/><text class="am-er-sign" data-delta="removed" x="595" y="196.8" dominant-baseline="central">−</text><text class="am-er-field am-node-text" data-delta="removed" style="font-size:12px" x="609" y="196.8" dominant-baseline="central">legacy_note text</text></g><g class="am-node am-node--er" data-key="Comment" data-step="6" data-delta="added"><rect class="am-node-shape" x="408" y="49" width="114" height="110" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="419" y="70" dominant-baseline="central">Comment</text><line class="am-er-rule am-edge" opacity="0.45" x1="408" y1="80" x2="522" y2="80"/><rect class="am-er-band" data-delta="added" x="409" y="81" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="89.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="89.5" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" data-delta="added" x="511" y="89.5" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="added" x="409" y="98" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="106.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="106.5" dominant-baseline="central">task_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="511" y="106.5" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="409" y="115" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="123.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="123.5" dominant-baseline="central">author_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="511" y="123.5" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="409" y="132" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="140.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="140.5" dominant-baseline="central">body text</text><g class="am-delta-badge am-delta-badge--added" data-delta="added" transform="translate(522,49)"><circle r="7"/><text text-anchor="middle" dominant-baseline="central">+</text></g></g><g class="am-node am-node--er" data-key="Mention" data-step="9" data-delta="added"><rect class="am-node-shape" x="216" y="14" width="130" height="93" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="227" y="35" dominant-baseline="central">Mention</text><line class="am-er-rule am-edge" opacity="0.45" x1="216" y1="45" x2="346" y2="45"/><rect class="am-er-band" data-delta="added" x="217" y="46" width="128" height="17"/><text class="am-er-sign" data-delta="added" x="227" y="54.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="241" y="54.5" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" data-delta="added" x="335" y="54.5" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="added" x="217" y="63" width="128" height="17"/><text class="am-er-sign" data-delta="added" x="227" y="71.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="241" y="71.5" dominant-baseline="central">comment_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="335" y="71.5" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="217" y="80" width="128" height="17"/><text class="am-er-sign" data-delta="added" x="227" y="88.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="241" y="88.5" dominant-baseline="central">user_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="335" y="88.5" text-anchor="end" dominant-baseline="central">FK</text><g class="am-delta-badge am-delta-badge--added" data-delta="added" transform="translate(346,14)"><circle r="7"/><text text-anchor="middle" dominant-baseline="central">+</text></g></g><g class="am-node am-node--er" data-key="Notification" data-step="12" data-delta="added"><rect class="am-node-shape" x="14" y="53.3" width="140" height="110" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="25" y="74.3" dominant-baseline="central">Notification</text><line class="am-er-rule am-edge" opacity="0.45" x1="14" y1="84.3" x2="154" y2="84.3"/><rect class="am-er-band" data-delta="added" x="15" y="85.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="93.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="93.8" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" data-delta="added" x="143" y="93.8" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="added" x="15" y="102.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="110.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="110.8" dominant-baseline="central">user_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="143" y="110.8" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="15" y="119.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="127.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="127.8" dominant-baseline="central">mention_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="143" y="127.8" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="15" y="136.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="144.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="144.8" dominant-baseline="central">read_at timestamp</text><g class="am-delta-badge am-delta-badge--added" data-delta="added" transform="translate(154,53.3)"><circle r="7"/><text text-anchor="middle" dominant-baseline="central">+</text></g></g></g></g></svg><div class="am-delta-bar"><span class="am-delta-count am-delta-count--added">+15 新增</span> <span class="am-delta-count am-delta-count--removed">−1 删除</span> <span class="am-delta-count am-delta-count--changed">~2 修改</span><span class="am-delta-switch" role="group" aria-label="视图" hidden><button type="button" data-view="before" aria-pressed="false">改前</button><button type="button" data-view="changes" aria-pressed="true">变更</button><button type="button" data-view="after" aria-pressed="false">改后</button></span></div></figure></div>
+<div class="am-panel-body"><figure class="am-diagram am-er am-view-changes"><svg viewBox="0 0 1124 295" width="1124" height="295" role="img" aria-label="实体关系图：User、Project、Task、Comment、Mention、Notification" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,11.3)"><g><g data-step="2"><path class="am-edge" d="M875,186.8 L890.5,186.8 Q906,186.8 921.5,177.2 L937,167.6"/><g class="am-er-end am-edge"><line x1="924.2" y1="169.6" x2="929.4" y2="178.1"/></g><g class="am-er-end am-edge"><line x1="875" y1="191.8" x2="887" y2="186.8"/><line x1="875" y1="186.8" x2="887" y2="186.8"/><line x1="875" y1="181.8" x2="887" y2="186.8"/></g></g><g data-step="4"><path class="am-edge" d="M714,175.4 L729.5,181.1 Q745,186.8 760.5,186.8 L776,186.8"/><g class="am-er-end am-edge"><line x1="764" y1="181.8" x2="764" y2="191.8"/></g><g class="am-er-end am-edge"><line x1="712.3" y1="180.1" x2="725.3" y2="179.6"/><line x1="714" y1="175.4" x2="725.3" y2="179.6"/><line x1="715.7" y1="170.8" x2="725.3" y2="179.6"/></g></g><g data-step="5"><path class="am-edge" d="M714,126.2 L729.5,120.1 Q745,114 785.3,114 Q825.5,114 865.8,114 Q906,114 921.5,114 L937,114"/><g class="am-er-end am-edge"><line x1="925" y1="109" x2="925" y2="119"/></g><g class="am-er-end am-edge"><line x1="715.8" y1="130.8" x2="725.2" y2="121.8"/><line x1="714" y1="126.2" x2="725.2" y2="121.8"/><line x1="712.2" y1="121.5" x2="725.2" y2="121.8"/></g></g><g data-step="7" data-delta="added"><path class="am-edge" d="M522,134.9 L537.5,143.3 Q553,151.8 568.5,151.8 L584,151.8"/><g class="am-er-end am-edge"><line x1="572" y1="146.8" x2="572" y2="156.8"/></g><g class="am-er-end am-edge"><line x1="519.6" y1="139.3" x2="532.5" y2="140.7"/><line x1="522" y1="134.9" x2="532.5" y2="140.7"/><line x1="524.4" y1="130.5" x2="532.5" y2="140.7"/></g></g><g data-step="8" data-delta="added"><path class="am-edge" d="M522,73.1 L537.5,64.7 Q553,56.3 601,56.3 Q649,56.3 697,56.3 Q745,56.3 785.3,56.3 Q825.5,56.3 865.8,56.3 Q906,56.3 921.5,63.9 L937,71.5"/><g class="am-er-end am-edge"><line x1="928.4" y1="61.7" x2="924" y2="70.7"/></g><g class="am-er-end am-edge"><line x1="524.4" y1="77.5" x2="532.5" y2="67.3"/><line x1="522" y1="73.1" x2="532.5" y2="67.3"/><line x1="519.6" y1="68.7" x2="532.5" y2="67.3"/></g></g><g data-step="10" data-delta="added"><path class="am-edge" d="M346,90 L361.5,97 Q377,104 392.5,104 L408,104"/><g class="am-er-end am-edge"><line x1="396" y1="99" x2="396" y2="109"/></g><g class="am-er-end am-edge"><line x1="343.9" y1="94.5" x2="356.9" y2="94.9"/><line x1="346" y1="90" x2="356.9" y2="94.9"/><line x1="348.1" y1="85.4" x2="356.9" y2="94.9"/></g></g><g data-step="11" data-delta="added"><path class="am-edge" d="M346,21.4 L361.5,12.1 Q377,2.8 421,2.8 Q465,2.8 509,2.8 Q553,2.8 601,2.8 Q649,2.8 697,2.8 Q745,2.8 785.3,2.8 Q825.5,2.8 865.8,2.8 Q906,2.8 935.7,30.9 L965.4,59"/><g class="am-er-end am-edge"><line x1="960.1" y1="47.1" x2="953.3" y2="54.4"/></g><g class="am-er-end am-edge"><line x1="348.6" y1="25.7" x2="356.3" y2="15.2"/><line x1="346" y1="21.4" x2="356.3" y2="15.2"/><line x1="343.4" y1="17.1" x2="356.3" y2="15.2"/></g></g><g data-step="13" data-delta="added"><path class="am-edge" d="M118.4,163.3 L151.7,216.4 Q185,269.5 233,269.5 Q281,269.5 329,269.5 Q377,269.5 421,269.5 Q465,269.5 509,269.5 Q553,269.5 601,269.5 Q649,269.5 697,269.5 Q745,269.5 785.3,269.5 Q825.5,269.5 865.8,269.5 Q906,269.5 944,219.3 L981.9,169"/><g class="am-er-end am-edge"><line x1="970.7" y1="175.6" x2="978.7" y2="181.6"/></g><g class="am-er-end am-edge"><line x1="114.2" y1="165.9" x2="124.8" y2="173.4"/><line x1="118.4" y1="163.3" x2="124.8" y2="173.4"/><line x1="122.7" y1="160.6" x2="124.8" y2="173.4"/></g></g><g data-step="14" data-delta="added"><path class="am-edge" d="M154,75.2 L169.5,67.8 Q185,60.5 200.5,60.5 L216,60.5"/><g class="am-er-end am-edge"><line x1="204" y1="55.5" x2="204" y2="65.5"/></g><g class="am-er-end am-edge"><line x1="156.1" y1="79.7" x2="164.8" y2="70"/><line x1="154" y1="75.2" x2="164.8" y2="70"/><line x1="151.9" y1="70.6" x2="164.8" y2="70"/></g></g></g><g></g><g><g class="am-node am-node--er am-node--hi" data-key="User" data-step="0"><rect class="am-node-shape" x="937" y="59" width="173" height="110" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="948" y="80" dominant-baseline="central">User</text><line class="am-er-rule am-edge" opacity="0.45" x1="937" y1="90" x2="1110" y2="90"/><text class="am-er-field am-node-text" style="font-size:12px" x="962" y="99.5" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" x="1099" y="99.5" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="changed" x="938" y="108" width="171" height="17"/><text class="am-er-sign" data-delta="changed" x="948" y="116.5" dominant-baseline="central">~</text><text class="am-er-field am-node-text" data-delta="changed" style="font-size:12px" x="962" y="116.5" dominant-baseline="central">email varchar(320)</text><text class="am-er-key am-cluster-label" data-delta="changed" x="1099" y="116.5" text-anchor="end" dominant-baseline="central">UK</text><text class="am-er-field am-node-text" style="font-size:12px" x="962" y="133.5" dominant-baseline="central">name string</text><rect class="am-er-band" data-delta="added" x="938" y="142" width="171" height="17"/><text class="am-er-sign" data-delta="added" x="948" y="150.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="962" y="150.5" dominant-baseline="central">notify_pref string</text></g><g class="am-node am-node--er" data-key="Project" data-step="1"><rect class="am-node-shape" x="776" y="148.8" width="99" height="76" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="787" y="169.8" dominant-baseline="central">Project</text><line class="am-er-rule am-edge" opacity="0.45" x1="776" y1="179.8" x2="875" y2="179.8"/><text class="am-er-field am-node-text" style="font-size:12px" x="787" y="189.3" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" x="864" y="189.3" text-anchor="end" dominant-baseline="central">PK</text><text class="am-er-field am-node-text" style="font-size:12px" x="787" y="206.3" dominant-baseline="central">owner_id</text><text class="am-er-key am-cluster-label" x="864" y="206.3" text-anchor="end" dominant-baseline="central">FK</text></g><g class="am-node am-node--er" data-key="Task" data-step="3"><rect class="am-node-shape" x="584" y="88.3" width="130" height="127" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="595" y="109.3" dominant-baseline="central">Task</text><line class="am-er-rule am-edge" opacity="0.45" x1="584" y1="119.3" x2="714" y2="119.3"/><text class="am-er-field am-node-text" style="font-size:12px" x="609" y="128.8" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" x="703" y="128.8" text-anchor="end" dominant-baseline="central">PK</text><text class="am-er-field am-node-text" style="font-size:12px" x="609" y="145.8" dominant-baseline="central">project_id</text><text class="am-er-key am-cluster-label" x="703" y="145.8" text-anchor="end" dominant-baseline="central">FK</text><text class="am-er-field am-node-text" style="font-size:12px" x="609" y="162.8" dominant-baseline="central">assignee_id</text><text class="am-er-key am-cluster-label" x="703" y="162.8" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="changed" x="585" y="171.3" width="128" height="17"/><text class="am-er-sign" data-delta="changed" x="595" y="179.8" dominant-baseline="central">~</text><text class="am-er-field am-node-text" data-delta="changed" style="font-size:12px" x="609" y="179.8" dominant-baseline="central">status enum</text><rect class="am-er-band" data-delta="removed" x="585" y="188.3" width="128" height="17"/><text class="am-er-sign" data-delta="removed" x="595" y="196.8" dominant-baseline="central">−</text><text class="am-er-field am-node-text" data-delta="removed" style="font-size:12px" x="609" y="196.8" dominant-baseline="central">legacy_note text</text></g><g class="am-node am-node--er" data-key="Comment" data-step="6" data-delta="added"><rect class="am-node-shape" x="408" y="49" width="114" height="110" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="419" y="70" dominant-baseline="central">Comment</text><line class="am-er-rule am-edge" opacity="0.45" x1="408" y1="80" x2="522" y2="80"/><rect class="am-er-band" data-delta="added" x="409" y="81" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="89.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="89.5" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" data-delta="added" x="511" y="89.5" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="added" x="409" y="98" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="106.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="106.5" dominant-baseline="central">task_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="511" y="106.5" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="409" y="115" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="123.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="123.5" dominant-baseline="central">author_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="511" y="123.5" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="409" y="132" width="112" height="17"/><text class="am-er-sign" data-delta="added" x="419" y="140.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="433" y="140.5" dominant-baseline="central">body text</text><g class="am-delta-badge am-delta-badge--added" data-delta="added" transform="translate(522,49)"><circle r="7"/><text text-anchor="middle" dominant-baseline="central">+</text></g></g><g class="am-node am-node--er" data-key="Mention" data-step="9" data-delta="added"><rect class="am-node-shape" x="216" y="14" width="130" height="93" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="227" y="35" dominant-baseline="central">Mention</text><line class="am-er-rule am-edge" opacity="0.45" x1="216" y1="45" x2="346" y2="45"/><rect class="am-er-band" data-delta="added" x="217" y="46" width="128" height="17"/><text class="am-er-sign" data-delta="added" x="227" y="54.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="241" y="54.5" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" data-delta="added" x="335" y="54.5" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="added" x="217" y="63" width="128" height="17"/><text class="am-er-sign" data-delta="added" x="227" y="71.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="241" y="71.5" dominant-baseline="central">comment_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="335" y="71.5" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="217" y="80" width="128" height="17"/><text class="am-er-sign" data-delta="added" x="227" y="88.5" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="241" y="88.5" dominant-baseline="central">user_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="335" y="88.5" text-anchor="end" dominant-baseline="central">FK</text><g class="am-delta-badge am-delta-badge--added" data-delta="added" transform="translate(346,14)"><circle r="7"/><text text-anchor="middle" dominant-baseline="central">+</text></g></g><g class="am-node am-node--er" data-key="Notification" data-step="12" data-delta="added"><rect class="am-node-shape" x="14" y="53.3" width="140" height="110" rx="3"/><text class="am-er-head am-node-text" font-weight="600" x="25" y="74.3" dominant-baseline="central">Notification</text><line class="am-er-rule am-edge" opacity="0.45" x1="14" y1="84.3" x2="154" y2="84.3"/><rect class="am-er-band" data-delta="added" x="15" y="85.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="93.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="93.8" dominant-baseline="central">id</text><text class="am-er-key am-cluster-label" data-delta="added" x="143" y="93.8" text-anchor="end" dominant-baseline="central">PK</text><rect class="am-er-band" data-delta="added" x="15" y="102.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="110.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="110.8" dominant-baseline="central">user_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="143" y="110.8" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="15" y="119.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="127.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="127.8" dominant-baseline="central">mention_id</text><text class="am-er-key am-cluster-label" data-delta="added" x="143" y="127.8" text-anchor="end" dominant-baseline="central">FK</text><rect class="am-er-band" data-delta="added" x="15" y="136.3" width="138" height="17"/><text class="am-er-sign" data-delta="added" x="25" y="144.8" dominant-baseline="central">+</text><text class="am-er-field am-node-text" data-delta="added" style="font-size:12px" x="39" y="144.8" dominant-baseline="central">read_at timestamp</text><g class="am-delta-badge am-delta-badge--added" data-delta="added" transform="translate(154,53.3)"><circle r="7"/><text text-anchor="middle" dominant-baseline="central">+</text></g></g></g></g></svg><div class="am-delta-bar"><span class="am-delta-count am-delta-count--added">+15 新增</span> <span class="am-delta-count am-delta-count--removed">−1 删除</span> <span class="am-delta-count am-delta-count--changed">~2 修改</span><span class="am-delta-switch" role="group" aria-label="视图" hidden><button type="button" data-view="before" aria-pressed="false">改前</button><button type="button" data-view="changes" aria-pressed="true">变更</button><button type="button" data-view="after" aria-pressed="false">改后</button></span></div></figure></div>
 </section>
 <section class="am-panel" id="panel-B">
 <header class="am-panel-head"><span class="am-panel-id">B</span><h2>需求要点</h2></header>
@@ -1871,6 +1899,7 @@ const textWithMath = (node) => (node.nodeType === 3 ? nodeText(node) : [...node.
     root.classList.add('am-bar-fit');
     fit();
     new ResizeObserver(fit).observe(carrier);
+    addEventListener('am-reader-width', fit);
     addEventListener('resize', fit);
     document.fonts?.ready.then(fit);
   }
@@ -3320,6 +3349,15 @@ if (panels.length > 1) {
   };
   justify();
   addEventListener('resize', later);
+  let widthFrame = 0;
+  addEventListener('am-reader-width', () => {
+    if (widthFrame) return;
+    clearTimeout(timer);
+    widthFrame = requestAnimationFrame(() => {
+      widthFrame = 0;
+      justify();
+    });
+  });
   // A reader's text size changes every panel's text widths and heights, so the sheet is planned again like a resize.
   addEventListener('am-scale', later);
   addEventListener('beforeprint', () => {
@@ -3583,7 +3621,7 @@ if (panels.length > 1) {
   };
 
   // The page's chrome means nothing in a picture: remove the controls and the navigational rail from the clone; a runtime-made control opts out with data-export-skip.
-  const CHROME = '.am-code-copy, .am-diagram-expand, .am-table-controls, [class*="delta-switch"], .am-toc, .am-remark-hover, .am-mark-note, .am-comment-btn, .am-comment, [data-export-skip]';
+  const CHROME = '.am-width-handle, .am-code-copy, .am-diagram-expand, .am-table-controls, [class*="delta-switch"], .am-toc, .am-remark-hover, .am-mark-note, .am-comment-btn, .am-comment, [data-export-skip]';
 
   function buildSvg(width, height) {
     const clone = main.cloneNode(true);
@@ -3658,12 +3696,32 @@ if (panels.length > 1) {
     // The comment boxes and buttons are print chrome too. Hidden on the live page while the picture is measured and cloned, they leave
     // no blank space: the inlined computed heights then match a page with no box open.
     const hideComments = document.createElement('style');
-    hideComments.textContent = '.am-comment-btn, .am-comment { display: none !important; }';
+    hideComments.textContent = '.am-comment-btn, .am-comment, .am-width-handle { display: none !important; }';
     document.head.append(hideComments);
     let width;
     let height;
     let svg;
+    const readerWidth = main.style.getPropertyValue('--am-reader-width');
+    const fullWidth = main.hasAttribute('data-am-width-full');
+    const settle = async () => {
+      let previous = '', stable = 0;
+      for (let frame = 0; frame < 60; frame++) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        const rect = main.getBoundingClientRect();
+        const current = `${rect.width}:${rect.height}:${main.scrollWidth}:${main.scrollHeight}`;
+        stable = current === previous ? stable + 1 : 0;
+        if (stable >= 3) return;
+        previous = current;
+      }
+      throw new Error('page layout did not settle for image export');
+    };
     try {
+      if (readerWidth || fullWidth) {
+        main.style.removeProperty('--am-reader-width');
+        main.removeAttribute('data-am-width-full');
+        dispatchEvent(new Event('am-reader-width'));
+        await settle();
+      }
       const rect = main.getBoundingClientRect();
       width = Math.max(1, Math.ceil(Math.max(rect.width, main.scrollWidth)));
       height = Math.max(1, Math.ceil(Math.max(rect.height, main.scrollHeight)));
@@ -3671,7 +3729,12 @@ if (panels.length > 1) {
     } finally {
       hideComments.remove();
       for (const el of live) el.classList.add('am-steps--live');
-      // A page that fits the window while they are hidden scrolls to the top, and the browser does not scroll it back.
+      if (readerWidth || fullWidth) {
+        if (readerWidth) main.style.setProperty('--am-reader-width', readerWidth);
+        main.toggleAttribute('data-am-width-full', fullWidth);
+        dispatchEvent(new Event('am-reader-width'));
+        await settle();
+      }
       window.scrollTo({ left, top, behavior: 'instant' });
     }
     const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -3813,6 +3876,107 @@ if (panels.length > 1) {
     else run(save, text.saved);
   });
 })();
+})();
+(() => {
+  const box = document.querySelector('main[data-am-resizable]');
+  const panel = document.querySelector('.am-width-panel'), handles = [...document.querySelectorAll('.am-width-handle')];
+  if (!box || !panel || !handles.length) return;
+  // A browser without popovers ignores the popover attribute, so the panel would stay open over the page; the edge handles still work.
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    panel.hidden = true;
+    document.querySelector('.am-width-trigger').hidden = true;
+  }
+  const cards = [...box.querySelectorAll('.am-panel')].filter(card => !card.parentElement.closest('.am-panel'));
+  let frame = 0;
+  function positionHandles() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (document.documentElement.classList.contains('am-ex')) return;
+      const outer = box.getBoundingClientRect();
+      const width = Math.round(outer.width);
+      if (range.valueAsNumber !== width || Number(range.max) !== max()) syncControls(width);
+      const rects = cards.map(card => card.getBoundingClientRect()).filter(rect => rect.width && rect.height);
+      if (!rects.length) rects.push(box.querySelector('.am-frame, .am-doc-body')?.getBoundingClientRect() ?? outer);
+      const top = Math.min(...rects.map(rect => rect.top));
+      const bottom = Math.max(...rects.map(rect => rect.bottom));
+      for (const handle of handles) {
+        const x = handle.dataset.side === 'left' ? Math.min(...rects.map(rect => rect.left)) : Math.max(...rects.map(rect => rect.right));
+        handle.style.left = `${x - outer.left - box.clientLeft}px`;
+        handle.style.top = `${top - outer.top - box.clientTop}px`;
+        handle.style.height = `${bottom - top}px`;
+      }
+    });
+  }
+  if (typeof ResizeObserver === 'function') {
+    const borders = new ResizeObserver(positionHandles);
+    for (const element of [box, ...cards]) borders.observe(element);
+  }
+  const range = panel.querySelector('[type=range]'), number = panel.querySelector('[type=number]');
+  const key = 'am-reader-width:' + (box.classList.contains('am-sheet') ? 'sheet' : 'doc');
+  const max = () => Math.max(1, document.documentElement.clientWidth);
+  const min = () => Math.max(1, Math.min(320, Math.floor(max() * 0.75)));
+  const clamp = n => Math.min(max(), Math.max(min(), n));
+  let state = null, drag = null, focusState = null;
+  const save = () => { try { if (state === null) localStorage.removeItem(key); else localStorage.setItem(key, String(state)); } catch {} };
+  function apply(value) {
+    state = value;
+    box.toggleAttribute('data-am-width-full', value === 'full');
+    if (typeof value === 'number') box.style.setProperty('--am-reader-width', clamp(value) + 'px');
+    else box.style.removeProperty('--am-reader-width');
+    dispatchEvent(new Event('am-reader-width'));
+    positionHandles();
+    syncControls(typeof value === 'number' ? Math.round(clamp(value)) : Math.round(box.getBoundingClientRect().width));
+  }
+  function syncControls(width) {
+    for (const input of [range, number]) { input.min = min(); input.max = max(); input.value = clamp(width); }
+    for (const h of handles) { h.hidden = max() < 344; h.setAttribute('aria-valuemin', min()); h.setAttribute('aria-valuemax', max()); h.setAttribute('aria-valuenow', clamp(width)); }
+  }
+  try { const v = localStorage.getItem(key); if (v === 'full') state = v; else if (v && Number.isFinite(Number(v)) && Number(v) > 0) state = Number(v); } catch {}
+  apply(state);
+  addEventListener('resize', () => apply(state));
+  range.addEventListener('input', () => apply(Number(range.value))); range.addEventListener('change', save);
+  number.addEventListener('change', () => { if (Number.isFinite(number.valueAsNumber)) { apply(clamp(number.valueAsNumber)); save(); } });
+  panel.querySelector('[data-width=full]').addEventListener('click', () => { apply('full'); save(); });
+  panel.querySelector('[data-width=reset]').addEventListener('click', () => { apply(null); save(); });
+  const end = cancel => {
+    if (!drag) return;
+    const old = drag.old;
+    drag = null;
+    document.body.classList.remove('am-width-drag');
+    if (cancel) apply(old); else { focusState = state; save(); }
+  };
+  window.addEventListener('pointermove', e => {
+    if (drag && e.pointerId === drag.pointerId) apply(clamp(drag.width + 2 * drag.direction * (e.clientX - drag.x)));
+  });
+  window.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pointerId) end(false); });
+  window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pointerId) end(true); });
+  window.addEventListener('blur', () => end(true));
+  for (const h of handles) {
+    h.addEventListener('pointerdown', e => {
+      if (drag || e.button !== 0 || e.pointerType === 'touch') return;
+      e.preventDefault();
+      h.focus({ preventScroll: true });
+      drag = { pointerId: e.pointerId, old: state, x: e.clientX, width: box.getBoundingClientRect().width, direction: h.dataset.side === 'right' ? 1 : -1 };
+      h.setPointerCapture(e.pointerId);
+      document.body.classList.add('am-width-drag');
+    });
+    h.addEventListener('focus', () => { focusState = state; });
+    h.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (drag) end(true); else { apply(focusState); save(); }
+        return;
+      }
+      if (!['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      if (drag) return;
+      const direction = (e.key === 'ArrowRight' ? 1 : -1) * (h.dataset.side === 'right' ? 1 : -1);
+      const next = e.key === 'Home' ? min() : e.key === 'End' ? max()
+        : box.getBoundingClientRect().width + direction * (e.shiftKey ? 64 : 16);
+      apply(clamp(next));
+      save();
+    });
+  }
 })();
 
 // ── Change markers: the Before / Changes / After switch ─────────────
