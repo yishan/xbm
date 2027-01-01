@@ -10,7 +10,7 @@ export function SiteFooter() {
             rel="noreferrer"
             className="underline-offset-4 hover:underline"
           >
-            TanStack Charts 1.0
+            TanStack Charts 1.6
           </a>{" "}
           (@tanstack/charts + @tanstack/charts/react) by TanStack —{" "}
           <a
