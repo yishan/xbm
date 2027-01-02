@@ -14,10 +14,6 @@ All demos deploy from one Vercel project, one path per app, on **https://li.yish
 | Demo | URL |
 | --- | --- |
 | Index (all demos) | https://li.yishan.app/ |
-| figures4papers | https://li.yishan.app/figures4papers/ |
-| transitions-dev | https://li.yishan.app/transitions-dev/ |
-| spectrum-ui | https://li.yishan.app/spectrum-ui/ |
-| obsidian-ui | https://li.yishan.app/obsidian-ui/ |
 
 New `apps/<slug>/` directories are picked up automatically at `https://li.yishan.app/<slug>/` as long as `vite.config.ts` sets `base: "/<slug>/"` (see `AGENTS.md`).
 
