@@ -9,7 +9,8 @@
       "tech": "figures4papers",
       "repo": "https://github.com/ChenLiu-1996/figures4papers",
       "slug": "figures4papers",
-      "built": "2026-09-24"
+      "built": "2026-09-24",
+      "removed": "2027-01-02"
     },
     {
       "id": "2098801944756154391",
@@ -21,7 +22,8 @@
       "slug": "transitions-dev",
       "folder": "all-bookmarks",
       "why": "High bubbling sentiment (~7.5k bookmarks); UI transitions for AI agents; strong screenshot/video demo fit",
-      "built": "2026-09-25"
+      "built": "2026-09-25",
+      "removed": "2027-01-02"
     },
     {
       "id": "2099784285775593630",
@@ -33,7 +35,8 @@
       "repo": "https://github.com/arihantcodes/spectrum-ui",
       "slug": "spectrum-ui",
       "why": "Animated shadcn/Tailwind/Motion component library for AI-agent UIs; strong screenshot/video demo fit",
-      "built": "2026-09-28"
+      "built": "2026-09-28",
+      "removed": "2027-01-02"
     },
     {
       "id": "2104101588466074028",
@@ -52,7 +55,8 @@
           "version": "upstream 19c858d (2026-10-31)",
           "changes": "Added Parallax Slider (portrait/full toggle, xbm screenshots) and Golden Gate 404, ported from ObsidianUI MIT source"
         }
-      ]
+      ],
+      "removed": "2027-01-02"
     },
     {
       "id": "2075195594797453646",
@@ -160,7 +164,8 @@
           "version": "skill v0.14.0",
           "changes": "跟进 SlideBlocks skill v0.14.0 视觉改版：用更大圆角、浮动阴影和入场动效重新渲染原有「Personal Agent 的发展现状」十页，文案不变。"
         }
-      ]
+      ],
+      "removed": "2027-01-02"
     },
     {
       "id": "2107141729111736483",
@@ -262,7 +267,8 @@
       "slug": "open-intelligent-ui",
       "folder": "unfiled",
       "why": "Agent answers with live components from your own design system; maps to Yishan's agent-UI product/UX work; approved 2026-10-10 20:27 with no-real-model tweak",
-      "built": "2026-10-11"
+      "built": "2026-10-11",
+      "removed": "2027-01-02"
     },
     {
       "id": "manual-focus-mk3-anatomy",
@@ -297,7 +303,8 @@
       "slug": "manimgx",
       "folder": "unfiled",
       "why": "Manim-compatible Rust+wgpu explainer engine; curated gallery of official scenes with code beside playback; approved 2026-10-15 20:07",
-      "built": "2026-10-15"
+      "built": "2026-10-15",
+      "removed": "2027-01-02"
     },
     {
       "id": "2111064619808948697",
@@ -319,7 +326,8 @@
       "slug": "grok",
       "folder": "own",
       "why": "Own content, not a bookmark: talk page on how Yishan uses Grok Bot",
-      "built": "2026-10-20"
+      "built": "2026-10-20",
+      "removed": "2027-01-02"
     },
     {
       "id": "2112245199808434614",
@@ -332,7 +340,8 @@
       "slug": "fx0",
       "folder": "unfiled",
       "why": "Vercel Labs mini v0 design agent; one brief across design.md presets + per-turn versions; approved 2026-10-21 22:10",
-      "built": "2026-10-21"
+      "built": "2026-10-21",
+      "removed": "2027-01-02"
     },
     {
       "id": "2113618712066711970",
@@ -344,7 +353,8 @@
       "slug": "agent-status",
       "folder": "unfiled",
       "built": "2026-10-25",
-      "why": "Agent status UX (state, approval, elapsed) — own-idea demo with credits meter; approved 2026-10-24 20:03"
+      "why": "Agent status UX (state, approval, elapsed) — own-idea demo with credits meter; approved 2026-10-24 20:03",
+      "removed": "2027-01-02"
     },
     {
       "id": "2112882320978104612",
@@ -356,7 +366,8 @@
       "slug": "agent-status",
       "folder": "unfiled",
       "built": "2026-10-25",
-      "why": "Credits/usage meter half of the agent-status demo; approved 2026-10-24 20:03"
+      "why": "Credits/usage meter half of the agent-status demo; approved 2026-10-24 20:03",
+      "removed": "2027-01-02"
     },
     {
       "id": "2114688757404447027",

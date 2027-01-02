@@ -159,8 +159,7 @@ export type SubjectId =
   | "monohud"
   | "animation-principles"
   | "tanstack-charts"
-  | "ui-sdk"
-  | "agent-status";
+  | "ui-sdk";
 
 export const SUBJECTS: readonly { id: SubjectId; label: string }[] = [
   { id: "board", label: "需求收件看板" },
@@ -169,7 +168,6 @@ export const SUBJECTS: readonly { id: SubjectId; label: string }[] = [
   { id: "animation-principles", label: "Animation Principles" },
   { id: "tanstack-charts", label: "TanStack Charts" },
   { id: "ui-sdk", label: "UI SDK" },
-  { id: "agent-status", label: "Agent Status" },
 ];
 
 export type ShotState = {

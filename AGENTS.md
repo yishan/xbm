@@ -9,7 +9,7 @@ Sticky tech-demo monorepo. Never create a new GitHub repo for a demo.
 - `skills/project-planning/` — planning skill (read before coding)
 - `skills/verify-xbm/` — verification skill (also linked as `.cursor/skills/verify-xbm` and `.claude/skills/verify-xbm`): build, health-check, drive, screenshot/video and sensitive-scan a demo with `bun scripts/verify.ts <slug>`; `features/<slug>.md` is the per-demo map
 - `tracking/seen-bookmarks.json` — proposed/built bookmark ids (do not re-propose)
-- `.github/workflows/deploy.yml` — on push to `main`, runs `bash scripts/build-all.sh` and deploys the assembled static site to Cloudflare Workers Static Assets (`xbm` -> `li.yishan.app`) via `cf deploy --prebuilt`; when new `apps/*` directories are added, calls yishan.li's deploy hook (secret `YISHAN_LI_DEPLOY_HOOK`) so its demo list refreshes. Do not edit per demo.
+- `.github/workflows/deploy.yml` — on push to `main`, runs `bash scripts/build-all.sh` and deploys the assembled static site to Cloudflare Workers Static Assets (`xbm` -> `li.yishan.app`) via `cf deploy --prebuilt`; when `apps/*` directories are added or removed, calls yishan.li's deploy hook (secret `YISHAN_LI_DEPLOY_HOOK`) so its demo list refreshes. Do not edit per demo.
 - `scripts/build-all.sh` + `scripts/build-all.ts` — **shared deploy setup** (one Cloudflare Worker `xbm`, custom domain `li.yishan.app`). `scripts/build-all.sh` builds every `apps/*/` with a `package.json` into `dist/<slug>/`, generates `dist/index.html`, and emits `.cloudflare/output/v1/` for `cf deploy --prebuilt`. Do not edit per demo.
 
 ## Hard rules

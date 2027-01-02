@@ -6,7 +6,7 @@ A live perspective-shot stage adapted from pritamux/ui-perspective-shots (MIT): 
 
 - `top` h1 "UI perspective shots"; theme button "Switch to light/dark theme"
 - `stage` role=img "Shot preview" (1920×1080 frame scaled to the column); buttons "Pause"/"Play" (hidden under reduced motion), "Copy shot" (aria-live "Copied"), "Reset" (only when the hash has settings)
-- `controls` select "Subject" (需求收件看板, TUFFUI, Monohud, Animation Principles, TanStack Charts, UI SDK, Agent Status); radiogroup "Preset" (Standard / Columns / Ticker); sliders Tilt, Rotation, Focal length, Aperture (f/1.4…f/16), Light falloff, Grain, Drift (hidden under reduced motion)
+- `controls` select "Subject" (需求收件看板, TUFFUI, Monohud, Animation Principles, TanStack Charts, UI SDK); radiogroup "Preset" (Standard / Columns / Ticker); sliders Tilt, Rotation, Focal length, Aperture (f/1.4…f/16), Light falloff, Grain, Drift (hidden under reduced motion)
 - `hash` s (subject), v (preset), tilt, rotation, focal, aperture, falloff, grain, drift — only non-default values
 - reduced motion: no animation frame loop, locked hold on the first target, static grain, frozen board
 

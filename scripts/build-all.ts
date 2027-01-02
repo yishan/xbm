@@ -22,7 +22,7 @@
  *
  * Used by Cloudflare Workers deployment (via scripts/build-all.sh + `cf deploy --prebuilt`). Run locally with:
  *   bash scripts/build-all.sh            # all apps
- *   bash scripts/build-all.sh obsidian-ui  # only some apps (index still lists built ones)
+ *   bash scripts/build-all.sh docu-md  # only some apps (index still lists built ones)
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { join, relative, resolve } from "node:path"

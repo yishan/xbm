@@ -1,7 +1,7 @@
 # Build every demo under apps/*/ and deploy the assembled static site to Cloudflare Workers
 # Static Assets (`xbm` -> https://li.yishan.app/) via `cf deploy --prebuilt`.
 #
-# After a successful Production deploy, if new top-level directories were added under apps/,
+# After a successful Production deploy, if top-level directories under apps/ were added or removed,
 # triggers yishan.li's deploy hook (secret YISHAN_LI_DEPLOY_HOOK) so its demo list refreshes.
 #
 # Required repo secrets:
@@ -66,7 +66,7 @@ jobs:
           fi
           cf deploy --prebuilt
 
-      - name: Detect new apps/ directories
+      - name: Detect added or removed apps/ directories
         id: detect
         env:
           BEFORE: ${{ github.event.before }}
@@ -80,11 +80,13 @@ jobs:
           git ls-tree -d --name-only "$PREV" apps/ 2>/dev/null | sort > /tmp/before.txt || true
           git ls-tree -d --name-only "$SHA" apps/ | sort > /tmp/after.txt
           NEW=$(comm -13 /tmp/before.txt /tmp/after.txt | tr '\n' ' ')
+          REMOVED=$(comm -23 /tmp/before.txt /tmp/after.txt | tr '\n' ' ')
+          NEW="$NEW $REMOVED"
           if [ -n "${NEW// /}" ]; then
-            echo "New app directories: $NEW"
+            echo "Changed app directories: $NEW"
             echo "new_apps=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No new app directories under apps/; skipping yishan.li rebuild"
+            echo "No added or removed app directories under apps/; skipping yishan.li rebuild"
             echo "new_apps=false" >> "$GITHUB_OUTPUT"
           fi
 
